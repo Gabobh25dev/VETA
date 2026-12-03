@@ -1,0 +1,32 @@
+Eje 2 | Experiencia, retención y crecimiento del cliente
+
+Encontrar oportunidades donde otros no ven clientes
+El reto pregunta de innovación
+¿Cómo podríamos identificar y priorizar nuevas oportunidades de captación de clientes en zonas o segmentos con potencial de inclusión financiera, utilizando datos para orientar decisiones comerciales más efectivas?
+Contexto / problemática
+El crecimiento comercial de una institución microfinanciera requiere identificar nuevos clientes y mercados con necesidades financieras que puedan ser atendidas mediante productos y servicios adecuados.
+La prospección comercial suele apoyarse en la experiencia de los analistas, las referencias de clientes y el conocimiento territorial. Aunque estos mecanismos son valiosos, pueden existir oportunidades que no resulten evidentes mediante los métodos tradicionales.
+El potencial de una zona o segmento depende de diversos factores, como la actividad económica, las características de los negocios, la presencia de entidades financieras y las necesidades de financiamiento.
+La combinación de información territorial, económica, comercial y señales digitales de los negocios puede ayudar a descubrir patrones, identificar necesidades potenciales y detectar oportunidades de crecimiento que actualmente podrían pasar inadvertidas.
+El desafío consiste en identificar y priorizar nuevas oportunidades de captación de clientes, generando información relevante que permita tomar mejores decisiones comerciales y ampliar el alcance de los servicios financieros.
+Resultado esperado
+Impulsar el crecimiento comercial de Caja Trujillo mediante la identificación y priorización de nuevas oportunidades de captación de clientes en zonas o segmentos poco explorados, mejorando la efectividad de la prospección, la toma de decisiones comerciales y la inclusión financiera.
+
+Datos e insumos
+Datos territoriales
+Datos demográficos
+Actividad económica
+Concentración de negocios
+Cobertura financiera
+Señales digitales públicas
+Fuentes públicas
+Datos sintéticos
+Nota: los datos son referenciales y no implican un compromiso de entrega por parte de Caja Trujillo.
+
+Riesgos
+La solución deberá utilizar información de manera responsable, respetando la protección de datos personales y las condiciones de acceso a las fuentes digitales. Deberá evitar criterios discriminatorios, exclusión injustificada de segmentos o inferencias sensibles sobre personas. Las señales identificadas deberán sustentarse en evidencia y no interpretarse automáticamente como necesidades financieras confirmadas, capacidad de pago o elegibilidad crediticia.
+
+Complejidad tecnológica
+La solución deberá incorporar capacidades tecnológicas avanzadas, como IA, agentes inteligentes, analítica predictiva, optimización o automatización avanzada, cuando aporten valor real al desafío.
+No será suficiente implementar únicamente chatbots genéricos, dashboards, formularios o automatizaciones básicas.
+Se deberá demostrar desarrollo funcional, integración tecnológica y valor diferencial frente a soluciones convencionales.
