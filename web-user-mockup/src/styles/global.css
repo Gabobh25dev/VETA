@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-brand-red: #fe1107;
+  --color-brand-red-pressed: #d40d04;
+  --color-brand-red-text: #c40a02;
+  --color-brand-red-soft: #ffe0de;
+  --color-ink: #1d1d1f;
+  --color-ink-2: #3a3330;
+  --color-muted: #5f6368;
+  --color-line: #d9d2cc;
+  --color-line-soft: #ededef;
+  --color-warn: #b45309;
+  --color-ok: #0f766e;
+  --color-surface: #f7f6f4;
+  --font-sans:
+    -apple-system, 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.ct-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  background: #fff;
+  border: 1.5px solid #8e8e95;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 150ms ease-out,
+    border-color 150ms ease-out;
+}
+
+.ct-checkbox:checked {
+  background: var(--color-brand-red);
+  border-color: var(--color-brand-red);
+}
+
+.ct-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+.ct-checkbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-brand-red-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
