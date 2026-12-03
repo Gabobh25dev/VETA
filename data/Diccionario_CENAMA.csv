@@ -1,0 +1,19 @@
+﻿Variable;Descripción;Tipo de dato;Tamaño;Recurso relacionado;Información Adicional 
+id_anonimo_cenama;Identificador anonimizada de la empresa o unidad económica;Alfanumérico;32;;Anonimización compleja
+anio;Año de origen de la información;Númerico;4;;Formato:aaaa
+departamento;Departamento donde se encuentra ubicado la unidad económica MIPYME;Texto;50;INEI, SUNAT;
+provincia;Provincia donde se encuentra ubicado la unidad económica MIPYME;Texto;150;INEI, SUNAT;
+distrito;Distrito donde se encuentra ubicado la unidad económica MIPYME;Texto;150;INEI, SUNAT;
+ano_inicio_op;Año de inicio de operaciones;Numerico;8;INEI, SUNAT;
+tipo_mercado;Tipo de mercado ;Texto;50;INEI;
+nro_puestos_fijos;Número de puestos con que cuenta el mercado;Texto;4;INEI;
+nro_puestos_funcionando;Número de puestos que se encuentran funcionando;Numerico;8;INEI;
+nro_socios_titular;Número de socios;Numerico;8;INEI;
+alumbrado_publico;Cuenta con alumbrado público (SI/NO);Texto;2;INEI;
+agua_red_publica;Cuenta con red pública de agua (SI/NO);Texto;2;INEI;
+alcantarillado_publico;Cuenta con alcantarillado público (SI/NO);Texto;2;INEI;
+contenedor_residuos_solidos;Cuenta con contenedores de residuos solidos (SI/NO);Texto;2;INEI;
+nro_trabajadores;Número de trabajadores;Numerico;8;INEI;"Para la variable ""nro_trabajadores"" los valores cero significan que no hubo trabajadores laborando de manera permanente o eventual."
+ingreso_mercado;Ingreso de mercado en soles;Numerico;8;INEI;"Para la variable ""ingreso_mercado"" los valores cero significan que no tuvieron ingresos por ningún tipo de fuente. 
+Los valores missing se representan con celdas vacías, signfican que la persona responsable del mercado se negó a responder la pregunta o no supo o no recordó la respuesta. "
+fec_creacion;Fecha de creación del dataset;Numerico;8;;Formato: aaaammdd
