@@ -91,7 +91,9 @@
     closeSheet()
   }
 
-  function handleSubmit(event: SubmitEvent) {
+  let isSubmitting = $state(false)
+
+  async function handleSubmit(event: SubmitEvent) {
     event.preventDefault()
     attempted = true
 
@@ -117,11 +119,33 @@
       fecha: new Date().toISOString()
     }
 
+    isSubmitting = true
+    try {
+      await fetch('/api/authorize', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+    } catch (err) {
+      console.warn('No se pudo contactar /api/authorize (modo standalone):', err)
+    } finally {
+      isSubmitting = false
+    }
+
     console.log('Datos del portal:', payload)
     isConnected = true
   }
 
-  function handleResetDemo() {
+  function handleNavigate() {
+    window.location.href = 'https://www.google.com'
+  }
+
+  async function handleResetDemo() {
+    try {
+      await fetch('/api/revoke', { method: 'POST' })
+    } catch {
+      // Modo standalone sin portal cautivo
+    }
     dni = ''
     fullName = ''
     termsAccepted = false
@@ -299,9 +323,10 @@
 
           <button
             type="submit"
-            class="mt-6 h-[54px] w-full rounded-[14px] border-0 bg-brand-red text-[17px] font-bold text-white transition-all duration-150 ease-out active:scale-[0.97] active:bg-brand-red-pressed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-red-soft"
+            disabled={isSubmitting}
+            class="mt-6 h-[54px] w-full rounded-[14px] border-0 bg-brand-red text-[17px] font-bold text-white transition-all duration-150 ease-out active:scale-[0.97] active:bg-brand-red-pressed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-red-soft disabled:opacity-60"
           >
-            Conectarme
+            {isSubmitting ? 'Conectando...' : 'Conectarme'}
           </button>
         </form>
 
@@ -378,10 +403,18 @@
 
         <button
           type="button"
-          onclick={handleResetDemo}
+          onclick={handleNavigate}
           class="mt-auto h-[54px] w-full rounded-[14px] border-0 bg-brand-red text-[17px] font-bold text-white transition-all duration-150 ease-out active:scale-[0.97] active:bg-brand-red-pressed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-red-soft sm:mt-7"
         >
           Navegar
+        </button>
+
+        <button
+          type="button"
+          onclick={handleResetDemo}
+          class="mt-3 border-0 bg-transparent text-xs font-medium text-muted underline underline-offset-2"
+        >
+          Desconectar sesión (demo)
         </button>
       </main>
     {/if}
