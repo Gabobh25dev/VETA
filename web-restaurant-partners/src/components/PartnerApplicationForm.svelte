@@ -40,7 +40,12 @@
   let email = $state('')
   let contactAuthorized = $state(false)
 
+  const API_BASE_URL =
+    import.meta.env.PUBLIC_API_URL || 'http://localhost:3000'
+
   let attempted = $state(false)
+  let isSubmitting = $state(false)
+  let submitError = $state('')
   let submittedData = $state<PartnerApplicationPayload | null>(null)
 
   const expectedDocLength = $derived(docType === 'RUC' ? 11 : 8)
@@ -106,9 +111,10 @@
     return `CT-ALI-${randomPart}`
   }
 
-  function handleSubmit(event: SubmitEvent) {
+  async function handleSubmit(event: SubmitEvent) {
     event.preventDefault()
     attempted = true
+    submitError = ''
 
     if (!formValid) {
       const firstInvalid = document.querySelector<HTMLElement>(
@@ -135,9 +141,32 @@
       fechaRegistro: new Date().toISOString()
     }
 
-    console.log('Solicitud de restaurante aliado:', payload)
-    submittedData = payload
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    isSubmitting = true
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/partner-applications`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })
+
+      if (!response.ok) {
+        const errBody = await response.json().catch(() => null)
+        const msg = Array.isArray(errBody?.message)
+          ? errBody.message.join('. ')
+          : errBody?.message || 'No se pudo registrar tu solicitud. Intenta nuevamente.'
+        submitError = msg
+        return
+      }
+
+      const saved = (await response.json()) as PartnerApplicationPayload
+      submittedData = saved
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } catch {
+      submitError =
+        'No se pudo conectar con el servidor de Caja Trujillo. Verifica que el backend esté activo.'
+    } finally {
+      isSubmitting = false
+    }
   }
 
   function handleReset() {
@@ -765,11 +794,21 @@
             {/if}
           </div>
 
+          {#if submitError}
+            <p
+              role="alert"
+              class="m-0 rounded-xl border border-warn/30 bg-[#FFF5F5] px-4 py-3 text-[13px] font-medium text-warn"
+            >
+              {submitError}
+            </p>
+          {/if}
+
           <button
             type="submit"
-            class="mt-2 h-[54px] w-full rounded-[14px] border-0 bg-brand-red text-[17px] font-bold text-white transition-all duration-150 ease-out active:scale-[0.97] active:bg-brand-red-pressed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-red-soft"
+            disabled={isSubmitting}
+            class="mt-2 h-[54px] w-full rounded-[14px] border-0 bg-brand-red text-[17px] font-bold text-white transition-all duration-150 ease-out active:scale-[0.97] active:bg-brand-red-pressed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-red-soft disabled:opacity-60"
           >
-            Enviar solicitud de alianza
+            {isSubmitting ? 'Enviando solicitud...' : 'Enviar solicitud de alianza'}
           </button>
         </form>
 
