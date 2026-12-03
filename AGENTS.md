@@ -108,8 +108,8 @@ El consentimiento para **fines adicionales** (prospección comercial y evaluaci�
 ## 7. Documentos de Referencia en el Repositorio
 
 - `docs/desafio.txt` — Bases oficiales del reto.
-- `docs/experto - caja trujillo.txt` — Entrevista con Wilson (Director de Datos de Caja Trujillo).
-- `docs/asesor - cajaton.txt` — Sesión de mentoría inicial.
+- `docs/mentorias/experto - caja trujillo.txt` — Entrevista con Wilson (Director de Datos de Caja Trujillo).
+- `docs/mentorias/asesor - cajaton.txt` — Sesión de mentoría inicial.
 - `docs/idea-formalizada.txt` — Formalización del flujo de portal cautivo y app.
-- `docs/asesor-casi-legal.txt` — Revisión preliminar de riesgos operativos y legales.
-- `docs/asesoria-abogado.txt` — Asesoría legal formal (consentimiento con fines adicionales, 4 principios, partner telco, ROI y benchmarking).
+- `docs/mentorias/asesor-casi-legal.txt` — Revisión preliminar de riesgos operativos y legales.
+- `docs/mentorias/asesoria-abogado.txt` — Asesoría legal formal (consentimiento con fines adicionales, 4 principios, partner telco, ROI y benchmarking).
