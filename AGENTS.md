@@ -64,7 +64,7 @@ El consentimiento para **fines adicionales** (prospección comercial y evaluaci�
 - **Frontend:** Astro
 - **Backend:** NestJS
 - **Base de datos:** PostgreSQL
-- **Almacenamiento (archivos/media):** Cloudflare R2
+- **Almacenamiento (archivos/media):** Cloudflare R2 (URL pública del bucket: `https://caja-cdn.eddux.dev`)
 - **Infraestructura de internet / router físico:** Se verá después (no es parte del alcance inmediato del prototipo).
 
 ### Página 1: Registro / Logueo de Usuario (Portal Cautivo Wi-Fi)
