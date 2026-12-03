@@ -58,14 +58,20 @@ El consentimiento para **fines adicionales** (prospección comercial y evaluaci�
 
 ---
 
-## 4. Alcance Funcional de la Aplicación (3 Páginas)
+## 4. Stack Tecnológico y Alcance Funcional (3 Páginas)
 
-> **Nota técnica:** No asumir stack tecnológico por ahora. Definir la tecnología recién cuando el usuario lo indique.
+### Stack del Prototipo Funcional
+- **Frontend:** Astro
+- **Backend:** NestJS
+- **Base de datos:** PostgreSQL
+- **Almacenamiento (archivos/media):** Cloudflare R2
+- **Infraestructura de internet / router físico:** Se verá después (no es parte del alcance inmediato del prototipo).
 
 ### Página 1: Registro / Logueo de Usuario (Portal Cautivo Wi-Fi)
 - Experiencia pensada para conectarse directamente a la red `"Caja Trujillo Gratis"`.
 - **Sin selector de ubicación para el usuario:** El usuario no elige en qué ciudad, mercado o local está; simplemente se conecta a la red (la ubicación proviene automáticamente del punto de acceso/router).
-- **Conexión gratis (tiempo limitado, ej. 2 horas):** Se habilita completando un **formulario** con datos básicos (Nombre, DNI) + **consentimiento explícito** para fines adicionales (desmarcado por defecto) + acceso a Política de Privacidad y opción de cancelación/revocatoria. Muestra publicidad/branding de Caja Trujillo.
+- **Conexión gratis (tiempo limitado, ej. 2 horas):** Se habilita completando un **formulario** con datos básicos (**Nombre, DNI y Fecha de nacimiento**) + **consentimiento explícito** para fines adicionales (desmarcado por defecto) + acceso a Política de Privacidad y opción de cancelación/revocatoria. Muestra publicidad/branding de Caja Trujillo.
+- **Verificación de identidad real (RENIEC):** La validación del usuario se realiza contrastando **DNI + Fecha de nacimiento** (Caja Trujillo sí cuenta con acceso a la **API de RENIEC** para validar que se trata de un usuario real y evitar suplantación).
 - **Acceso ilimitado:** No se obtiene mediante un segundo registro en el portal web, sino **registrándose en la aplicación oficial de Caja Trujillo** (el portal invita/redirige a la app para evitar reconectarse cada 2 horas).
 
 ### Página 2: Asociación de Restaurantes (Formulario B2B tipo Rappi)
@@ -88,7 +94,7 @@ El consentimiento para **fines adicionales** (prospección comercial y evaluaci�
 
 | Fuente | Estado | URL / Acceso | Uso |
 | :--- | :---: | :--- | :--- |
-| **CENAMA (INEI / PRODUCE)** | Verificado (CSV público) | Ficha: https://www.datosabiertos.gob.pe/dataset/censo-nacional-de-mercado-de-abastos-cenama-2016-ministerio-de-la-producci%C3%B3n-produce <br> CSV: https://www.datosabiertos.gob.pe/sites/default/files/dat_cenamav3.csv | Mercados de abastos del Perú (ubicación, n° de puestos, puestos activos, socios, trabajadores). *Nota: descargar desde navegador (WAF bloquea `curl`).* |
+| **CENAMA (INEI / PRODUCE)** | Descargado localmente (`data/dat_cenamav3.csv` y `data/Diccionario_CENAMA.csv`) | Ficha: https://www.datosabiertos.gob.pe/dataset/censo-nacional-de-mercado-de-abastos-cenama-2016-ministerio-de-la-producci%C3%B3n-produce <br> CSV: https://www.datosabiertos.gob.pe/sites/default/files/dat_cenamav3.csv | Mercados de abastos del Perú (2,612 mercados en total; **99 mercados y 13,343 puestos activos** en la provincia de Trujillo). |
 | **INEI — SIGE** | Parcial (visor web sin CSV) | https://sige.inei.gob.pe/sige/ | Referencia de concentración comercial por distritos de Trujillo. |
 | **Datos internos Caja Trujillo** | Sintéticos para demo | — | Cartera actual, agencias, historial RCC/riesgo (`AAA`–`C`) para cruce tras consentimiento. |
 
