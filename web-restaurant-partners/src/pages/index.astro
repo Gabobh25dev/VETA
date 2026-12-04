@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
-import FloatingCta from '@/components/FloatingCta.svelte'
 import SavingsCalculator from '@/components/SavingsCalculator.svelte'
 import SiteHeader from '@/components/SiteHeader.svelte'
 import { PARTNER_FAQS, PRIVACY_POLICY_URL } from '@/constants/partners'
@@ -128,7 +127,7 @@ import { PARTNER_FAQS, PRIVACY_POLICY_URL } from '@/constants/partners'
           </p>
         </div>
 
-        <figure class='mx-auto mt-10 mb-0 max-w-5xl'>
+        <figure class='relative mx-auto mt-10 mb-0 max-w-5xl'>
           <img
             src='/assets/como-funciona-ilustracion.jpg'
             alt='Ilustración editorial de un módem adicional que divide la conexión del restaurante en una red privada con candado para el POS y una red Wi-Fi gratuita para los comensales en sus mesas'
@@ -137,6 +136,32 @@ import { PARTNER_FAQS, PRIVACY_POLICY_URL } from '@/constants/partners'
             loading='lazy'
             class='block w-full rounded-[16px]'
           />
+
+          <div
+            class='mt-5 flex justify-center md:absolute md:top-[76%] md:left-[23%] md:mt-0 md:-translate-x-1/2'
+          >
+            <a
+              href='/afiliacion'
+              class='router-cta-motion group inline-flex items-center gap-2.5 rounded-full bg-brand-red-cta px-6 py-3.5 text-sm font-bold text-white no-underline transition-colors hover:bg-brand-red-pressed sm:text-[15px]'
+            >
+              <span>Afiliar mi local</span>
+              <svg
+                width='16'
+                height='16'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2.5'
+                stroke-linecap='round'
+                stroke-linejoin='round'
+                class='router-cta-arrow'
+                aria-hidden='true'
+              >
+                <path d='M5 12h14'></path>
+                <path d='m12 5 7 7-7 7'></path>
+              </svg>
+            </a>
+          </div>
         </figure>
 
         <!-- Clean 3-column editorial legend (NO boxed cards, NO icon tiles) -->
@@ -368,7 +393,4 @@ import { PARTNER_FAQS, PRIVACY_POLICY_URL } from '@/constants/partners'
       </a>
     </div>
   </footer>
-
-  <!-- Corner Floating CTA when Hero CTA scrolls out of view -->
-  <FloatingCta client:load />
 </BaseLayout>

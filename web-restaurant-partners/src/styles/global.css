@@ -148,6 +148,58 @@
   animation: flowDash 1.4s linear infinite;
 }
 
+/* Eye-catching motion for CTA under the router illustration (clean shadow, no red blur) */
+@keyframes routerCtaFloat {
+  0%,
+  56%,
+  100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  64% {
+    transform: translateY(-6px) scale(1.04) rotate(-1.4deg);
+  }
+  72% {
+    transform: translateY(-2px) scale(1.03) rotate(1.4deg);
+  }
+  80% {
+    transform: translateY(-5px) scale(1.035) rotate(-0.8deg);
+  }
+  88% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes routerArrowNudge {
+  0%,
+  56%,
+  100% {
+    transform: translateX(0);
+  }
+  68% {
+    transform: translateX(6px);
+  }
+  76% {
+    transform: translateX(2px);
+  }
+  84% {
+    transform: translateX(6px);
+  }
+}
+
+.router-cta-motion {
+  box-shadow: 0 6px 14px rgba(28, 22, 21, 0.18);
+  animation: routerCtaFloat 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.router-cta-motion:hover,
+.router-cta-motion:focus-visible {
+  animation-play-state: paused;
+}
+
+.router-cta-arrow {
+  animation: routerArrowNudge 2.6s ease-in-out infinite;
+}
+
 .ct-checkbox {
   appearance: none;
   -webkit-appearance: none;
@@ -200,7 +252,9 @@ details > summary::-webkit-details-marker {
     scroll-behavior: auto;
   }
 
-  .flow-dash {
+  .flow-dash,
+  .router-cta-motion,
+  .router-cta-arrow {
     animation: none;
   }
 
