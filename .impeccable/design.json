@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "name": "VETA — Restaurantes Aliados (Caja Trujillo)",
+  "world": "Sello de Alianza Trujillana",
+  "seedReference": "seed:1e888c5417de1edc",
+  "sourceStylesheet": "web-restaurant-partners/src/styles/global.css",
+  "tokens": {
+    "colors": {
+      "brand-red": "#f81719",
+      "brand-red-cta": "#d91416",
+      "brand-red-pressed": "#b80f12",
+      "brand-red-deep": "#b80f12",
+      "brand-red-soft": "#fdeceb",
+      "brand-gold": "#f7b828",
+      "gold-soft": "#fef6e1",
+      "gold-deep": "#7a4d00",
+      "canvas": "#faf8f5",
+      "surface": "#ffffff",
+      "surface-warm": "#f3efe9",
+      "ink": "#1c1615",
+      "ink-2": "#3a302e",
+      "muted": "#574b48",
+      "line": "#dfd8d1",
+      "line-soft": "#efeae4",
+      "ok": "#0f6e56",
+      "ok-soft": "#ebf7f4",
+      "warn": "#9a3412",
+      "warn-soft": "#fff1eb"
+    },
+    "fonts": {
+      "display": "'Bricolage Grotesque', system-ui, -apple-system, sans-serif",
+      "sans": "'Work Sans', system-ui, -apple-system, sans-serif"
+    },
+    "shadows": {
+      "hero-panel": "0 24px 48px rgba(28, 22, 21, 0.28)",
+      "floating-cta": "0 14px 30px rgba(28, 22, 21, 0.28)",
+      "placard": "0 20px 40px rgba(28, 22, 21, 0.10)"
+    },
+    "focus": {
+      "outline": "2.5px solid #d91416",
+      "outlineOffset": "2px"
+    },
+    "motion": {
+      "easeOut": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "reducedMotionGuarded": true
+    }
+  }
+}
