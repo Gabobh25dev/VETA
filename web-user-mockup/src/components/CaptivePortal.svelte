@@ -5,14 +5,15 @@
 
   interface PortalPayload {
     dni: string
-    nombre: string
+    fechaNacimiento: string
     terminos: boolean
     publicidad: boolean
     fecha: string
   }
 
   let dni = $state('')
-  let fullName = $state('')
+  let birthDate = $state('')
+  let verifiedFirstName = $state('')
   let termsAccepted = $state(false)
   let marketingOptIn = $state(false)
 
@@ -23,22 +24,28 @@
   let isConnected = $state(false)
 
   let dniInputEl: HTMLInputElement | undefined = $state()
-  let nameInputEl: HTMLInputElement | undefined = $state()
+  let birthInputEl: HTMLInputElement | undefined = $state()
   let modalRef: TermsModal | undefined = $state()
   let lastFocusedEl: HTMLElement | null = null
 
+  const maxAdultDate = (() => {
+    const d = new Date()
+    d.setFullYear(d.getFullYear() - 18)
+    return d.toISOString().slice(0, 10)
+  })()
+
   const dniOk = $derived(/^\d{8}$/.test(dni))
-  const nameOk = $derived(
-    fullName.trim().split(/\s+/).filter(Boolean).length >= 2
+  const birthDateOk = $derived(
+    /^\d{4}-\d{2}-\d{2}$/.test(birthDate) && birthDate <= maxAdultDate
   )
 
   const showDniError = $derived(attempted && !dniOk)
-  const showNameError = $derived(attempted && !nameOk)
+  const showBirthDateError = $derived(attempted && !birthDateOk)
   const showTermsError = $derived(
-    attempted && dniOk && nameOk && !termsAccepted && !isSheetOpen
+    attempted && dniOk && birthDateOk && !termsAccepted && !isSheetOpen
   )
 
-  const firstName = $derived(fullName.trim().split(/\s+/)[0] || '')
+  const firstName = $derived(verifiedFirstName || 'bienvenido')
   const heroTitle = $derived(isConnected ? 'Ya tienes Wi-Fi' : 'Bienvenido')
 
   function handleDniInput(event: Event) {
@@ -98,11 +105,11 @@
     event.preventDefault()
     attempted = true
 
-    if (!dniOk || !nameOk) {
+    if (!dniOk || !birthDateOk) {
       if (!dniOk) {
         dniInputEl?.focus()
       } else {
-        nameInputEl?.focus()
+        birthInputEl?.focus()
       }
       return
     }
@@ -114,7 +121,7 @@
 
     const payload: PortalPayload = {
       dni,
-      nombre: fullName.trim(),
+      fechaNacimiento: birthDate,
       terminos: true,
       publicidad: marketingOptIn,
       fecha: new Date().toISOString()
@@ -133,6 +140,9 @@
         serverError =
           result.error || 'No pudimos validar tus datos. Inténtalo otra vez.'
         return
+      }
+      if (result.primerNombre) {
+        verifiedFirstName = result.primerNombre
       }
     } catch (err) {
       // Sin portal-server (pnpm dev): se mantiene el modo demo.
@@ -155,7 +165,8 @@
       // Modo standalone sin portal cautivo
     }
     dni = ''
-    fullName = ''
+    birthDate = ''
+    verifiedFirstName = ''
     termsAccepted = false
     marketingOptIn = false
     hasReadTerms = false
@@ -269,29 +280,29 @@
 
           <div class="mt-4">
             <label
-              for="name"
+              for="birthDate"
               class="mb-1.5 block text-sm font-semibold text-ink"
             >
-              Nombres y apellidos
+              Fecha de nacimiento
             </label>
             <input
-              bind:this={nameInputEl}
-              id="name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              placeholder="Como figura en tu DNI"
-              bind:value={fullName}
-              aria-describedby="nameError"
-              aria-invalid={showNameError ? 'true' : 'false'}
-              class="h-[52px] w-full rounded-xl border border-line bg-white px-4 text-[17px] text-ink outline-none transition-all duration-150 ease-out placeholder:text-[#76767D] focus:border-brand-red focus:ring-3 focus:ring-brand-red-soft aria-[invalid=true]:border-warn"
+              bind:this={birthInputEl}
+              id="birthDate"
+              name="birthDate"
+              type="date"
+              max={maxAdultDate}
+              autocomplete="bday"
+              bind:value={birthDate}
+              aria-describedby="birthDateError"
+              aria-invalid={showBirthDateError ? 'true' : 'false'}
+              class="h-[52px] w-full rounded-xl border border-line bg-white px-4 text-[17px] text-ink outline-none transition-all duration-150 ease-out focus:border-brand-red focus:ring-3 focus:ring-brand-red-soft aria-[invalid=true]:border-warn"
             />
-            {#if showNameError}
+            {#if showBirthDateError}
               <p
-                id="nameError"
+                id="birthDateError"
                 class="mt-1.5 mb-0 text-[13px] font-medium text-warn"
               >
-                Ingresa tu nombre y al menos un apellido.
+                Ingresa tu fecha de nacimiento (debes ser mayor de 18 años).
               </p>
             {/if}
           </div>

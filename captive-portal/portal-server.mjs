@@ -25,6 +25,27 @@ const FACTILIZA_TOKEN = process.env.FACTILIZA_TOKEN || '';
 const FACTILIZA_TIMEOUT_MS = Number(process.env.FACTILIZA_TIMEOUT_MS || 6000);
 
 const IPV4_SUBNET_RE = /^10\.42\.0\.(\d{1,3})$/;
+const authorizedUntil = new Map();
+
+function parseTimeoutMs(spec) {
+  const m = /^(\d+)([smhd])$/.exec(spec.trim());
+  if (!m) return 2 * 3600 * 1000;
+  const val = Number(m[1]);
+  const mult = { s: 1000, m: 60_000, h: 3_600_000, d: 86_400_000 }[m[2]];
+  return val * mult;
+}
+
+const SESSION_TIMEOUT_MS = parseTimeoutMs(SESSION_TIMEOUT);
+
+function isAuthorized(ip) {
+  const exp = authorizedUntil.get(ip);
+  if (!exp) return false;
+  if (Date.now() >= exp) {
+    authorizedUntil.delete(ip);
+    return false;
+  }
+  return true;
+}
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -63,6 +84,7 @@ function authorizeIp(ip) {
     const element = `{ ${ip} timeout ${SESSION_TIMEOUT} }`;
     execFile('nft', ['add', 'element', 'inet', 'captive', 'authorized_clients', element], (err, stdout, stderr) => {
       if (err) return reject(new Error(stderr || err.message));
+      authorizedUntil.set(ip, Date.now() + SESSION_TIMEOUT_MS);
       resolve(stdout);
     });
   });
@@ -78,6 +100,7 @@ function revokeIp(ip) {
       if (err && !String(stderr).includes('No such file or directory')) {
         return reject(new Error(stderr || err.message));
       }
+      authorizedUntil.delete(ip);
       resolve(stdout);
     });
   });
@@ -104,11 +127,39 @@ function maskDni(dni) {
   return String(dni || '').replace(/^(\d{2})\d{4}(\d{2})$/, '$1****$2');
 }
 
-// Consulta RENIEC vía Factiliza y compara el nombre escrito con el registrado.
-// Regla: cada palabra escrita debe existir en RENIEC, con al menos un nombre y un apellido.
-async function verifyDni(dni, nombre) {
+function normalizeDate(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  // YYYY-MM-DD (o ISO con T...)
+  let m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/.exec(s);
+  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  // DD/MM/YYYY o DD-MM-YYYY
+  m = /^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/.exec(s);
+  if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  return null;
+}
+
+function isAdult(isoDate) {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const now = new Date();
+  let age = now.getFullYear() - y;
+  const monthDiff = now.getMonth() + 1 - m;
+  if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < d)) age--;
+  return age >= 18 && age <= 115;
+}
+
+// Consulta RENIEC vía Factiliza y valida DNI + Fecha de nacimiento.
+// Devuelve el nombre oficial de RENIEC para saludar al usuario sin que tenga que escribirlo.
+async function verifyDniByBirthDate(dni, fechaNacimientoRaw) {
   if (!/^\d{8}$/.test(String(dni || ''))) {
     throw new ValidationError('Ingresa un DNI de 8 dígitos.', 400);
+  }
+  const typedDate = normalizeDate(fechaNacimientoRaw);
+  if (!typedDate) {
+    throw new ValidationError('Ingresa una fecha de nacimiento válida.', 400);
+  }
+  if (!isAdult(typedDate)) {
+    throw new ValidationError('Debes ser mayor de 18 años para conectarte.', 400);
   }
   if (!FACTILIZA_TOKEN) {
     throw new ValidationError('El validador de DNI no está configurado (falta FACTILIZA_TOKEN).', 503);
@@ -132,19 +183,32 @@ async function verifyDni(dni, nombre) {
     throw new ValidationError('No encontramos ese DNI en RENIEC. Revisa el número.', 422);
   }
 
-  const { nombres, apellido_paterno, apellido_materno } = body.data;
-  const givenNames = new Set(normalizeName(nombres));
-  const surnames = new Set(normalizeName(`${apellido_paterno} ${apellido_materno}`));
-  const typed = normalizeName(nombre);
+  const d = body.data;
+  const reniecBirthRaw =
+    d.fecha_nacimiento || d.fechaNacimiento || d.fec_nacimiento || d.nacimiento || null;
 
-  const allMatch = typed.length >= 2 && typed.every((w) => givenNames.has(w) || surnames.has(w));
-  const hasGiven = typed.some((w) => givenNames.has(w));
-  const hasSurname = typed.some((w) => surnames.has(w));
-
-  if (!allMatch || !hasGiven || !hasSurname) {
-    throw new ValidationError('El nombre no coincide con el DNI. Escríbelo como figura en tu DNI.', 422);
+  if (reniecBirthRaw) {
+    const reniecDate = normalizeDate(reniecBirthRaw);
+    if (reniecDate && reniecDate !== typedDate) {
+      throw new ValidationError(
+        'La fecha de nacimiento no coincide con el DNI registrado en RENIEC.',
+        422,
+      );
+    }
+  } else {
+    console.warn(`[RENIEC] Factiliza validó DNI=${maskDni(dni)} sin campo fecha_nacimiento en el plan actual.`);
   }
-  return true;
+
+  const fullName =
+    d.nombre_completo ||
+    [d.nombres, d.apellido_paterno, d.apellido_materno].filter(Boolean).join(' ').trim() ||
+    'Usuario Caja Trujillo';
+  const rawFirst = (d.nombres || fullName).trim().split(/\s+/)[0] || '';
+  const primerNombre = rawFirst
+    ? rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1).toLowerCase()
+    : '';
+
+  return { nombre: fullName, primerNombre, fechaNacimiento: typedDate };
 }
 
 function readBody(req) {
@@ -183,6 +247,21 @@ function serveStatic(pathname, res) {
   const ext = path.extname(fullPath).toLowerCase();
   const mime = MIME_TYPES[ext] || 'application/octet-stream';
   const cacheControl = ext === '.html' ? 'no-store' : 'public, max-age=3600';
+
+  // Elimina enlaces externos a Google Fonts en el HTML del portal cautivo para carga instantánea sin internet
+  if (ext === '.html') {
+    const html = fs
+      .readFileSync(fullPath, 'utf8')
+      .replace(/<link[^>]+fonts\.(?:googleapis|gstatic)\.com[^>]*>/gi, '');
+    res.writeHead(200, {
+      'Content-Type': mime,
+      'Cache-Control': cacheControl,
+      'Content-Length': Buffer.byteLength(html),
+    });
+    res.end(html);
+    return true;
+  }
+
   res.writeHead(200, {
     'Content-Type': mime,
     'Cache-Control': cacheControl,
@@ -195,6 +274,21 @@ const server = http.createServer(async (req, res) => {
   const clientIp = getClientIp(req);
   const host = (req.headers.host || '').split(':')[0];
   const url = new URL(req.url || '/', `http://${GATEWAY_IP}:${PORT}`);
+
+  // 0. RFC 8910 Captive Portal API (Android 11+ / iOS 14+ abren el portal al instante)
+  if (req.method === 'GET' && url.pathname === '/capport') {
+    const authed = isAuthorized(clientIp);
+    const body = JSON.stringify(
+      authed
+        ? { captive: false, 'seconds-remaining': Math.max(0, Math.floor((authorizedUntil.get(clientIp) - Date.now()) / 1000)) }
+        : { captive: true, 'user-portal-url': `http://${GATEWAY_IP}:${PORT}/` }
+    );
+    res.writeHead(200, {
+      'Content-Type': 'application/captive+json',
+      'Cache-Control': 'no-store',
+    });
+    return res.end(body);
+  }
 
   // 1. Chequeos de conectividad (Android/iOS/Windows) o dominios externos -> 302 al portal oficial
   const isPortalHost = host === GATEWAY_IP || host === 'localhost' || host === '127.0.0.1';
@@ -221,25 +315,26 @@ const server = http.createServer(async (req, res) => {
         throw new ValidationError('Acepta los términos para conectarte.', 400);
       }
 
-      await verifyDni(String(data.dni || '').trim(), data.nombre);
+      const birthInput = data.fechaNacimiento || data.fecha_nacimiento || '';
+      const verified = await verifyDniByBirthDate(String(data.dni || '').trim(), birthInput);
 
       const targetIp = isJson && data.ip ? data.ip : clientIp;
       await authorizeIp(targetIp);
 
       console.log(
-        `[AUTH OK] IP=${targetIp} | DNI=${maskDni(data.dni)} validado en RENIEC | Terminos=${Boolean(data.terminos)} | Publicidad=${Boolean(data.publicidad)} | Timeout=${SESSION_TIMEOUT}`
+        `[AUTH OK] IP=${targetIp} | DNI=${maskDni(data.dni)} validado en RENIEC (fecha nac.) | Terminos=${Boolean(data.terminos)} | Publicidad=${Boolean(data.publicidad)} | Timeout=${SESSION_TIMEOUT}`
       );
 
       // Reenvía el evento en vivo al backend de Caja Trujillo (sin bloquear la liberación del Wi-Fi)
-      if (data.dni && data.nombre) {
+      if (data.dni) {
         fetch(`${VETA_API_URL}/api/wifi-sessions`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             hotspotCodigo: HOTSPOT_CODE,
-            dni: String(data.dni),
-            nombre: String(data.nombre),
-            fechaNacimiento: data.fecha_nacimiento || data.fechaNacimiento || null,
+            dni: String(data.dni).trim(),
+            nombre: verified.nombre,
+            fechaNacimiento: verified.fechaNacimiento,
             terminos: Boolean(data.terminos ?? true),
             publicidad: Boolean(data.publicidad ?? data.consentimiento),
           }),
@@ -249,7 +344,15 @@ const server = http.createServer(async (req, res) => {
       }
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
-      return res.end(JSON.stringify({ ok: true, ip: targetIp, timeout: SESSION_TIMEOUT }));
+      return res.end(
+        JSON.stringify({
+          ok: true,
+          ip: targetIp,
+          timeout: SESSION_TIMEOUT,
+          nombre: verified.nombre,
+          primerNombre: verified.primerNombre,
+        }),
+      );
     } catch (err) {
       console.error(`[AUTH ERR] IP=${clientIp}:`, err.message);
       res.writeHead(err instanceof ValidationError ? err.status : 400, { 'Content-Type': 'application/json' });

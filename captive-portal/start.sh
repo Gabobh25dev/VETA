@@ -69,8 +69,9 @@ table inet captive {
         iifname "${WAN_IFACE}" oifname "${AP_IFACE}" ct state established,related accept
         # Permite salir a internet SOLO a clientes en @authorized_clients
         iifname "${AP_IFACE}" oifname "${WAN_IFACE}" ip saddr @authorized_clients accept
-        # Bloquea TODO lo demás que venga del Wi-Fi (HTTPS 443, WhatsApp, TikTok, etc.)
-        iifname "${AP_IFACE}" drop
+        # Rechaza al instante (TCP RST / ICMP) en vez de DROP silencioso para evitar cuelgues de 30s
+        iifname "${AP_IFACE}" meta l4proto tcp reject with tcp reset
+        iifname "${AP_IFACE}" reject with icmpx type admin-prohibited
     }
 
     chain postrouting {
