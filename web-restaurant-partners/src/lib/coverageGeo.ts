@@ -253,33 +253,34 @@ export function getSimulatedPenetrationRate(
 ): number {
   const d = normalizeDeptKey(dept)
   if (d === 'LIMA' || d === 'CALLAO') {
-    // Historic Lima Norte / Centro stronghold vs. under-penetrated Lima Sur / Este expansion
-    return lat > -12.07 ? 0.68 : 0.21
+    // Historic Lima Norte / Centro stronghold vs. under-penetrated Lima Sur-Este expansion
+    return lat > -12.11 ? 0.7 : 0.18
   }
   const byDept: Record<string, number> = {
-    'LA LIBERTAD': 0.74,
-    LAMBAYEQUE: 0.71,
-    PIURA: 0.69,
-    ANCASH: 0.67,
-    CAJAMARCA: 0.68,
+    // Consolidated strongholds (high current penetration -> Blue)
+    'LA LIBERTAD': 0.76,
+    LAMBAYEQUE: 0.72,
+    PIURA: 0.7,
+    ANCASH: 0.68,
+    CAJAMARCA: 0.69,
     TUMBES: 0.66,
     AMAZONAS: 0.64,
-    LORETO: 0.65, // Yurimaguas real agency only
-    // Expansion corridors (real agencies exist <= 2h, high business density, low current penetration)
-    AREQUIPA: 0.16,
+    LORETO: 0.65,
+    ICA: 0.61,
+    HUANUCO: 0.58,
+    PUNO: 0.56,
+    TACNA: 0.59,
+    MOQUEGUA: 0.57,
+    PASCO: 0.55,
+    APURIMAC: 0.54,
+    'SAN MARTIN': 0.58,
+    // True Top Strategic Expansion Corridors (real agencies <= 2h, high business density, very low penetration -> Green)
+    AREQUIPA: 0.15,
     CUSCO: 0.14,
-    JUNIN: 0.18,
-    ICA: 0.19,
-    PUNO: 0.15,
-    TACNA: 0.18,
-    AYACUCHO: 0.17,
-    'SAN MARTIN': 0.24,
-    HUANUCO: 0.21,
-    APURIMAC: 0.15,
-    MOQUEGUA: 0.2,
-    PASCO: 0.22
+    JUNIN: 0.17,
+    AYACUCHO: 0.16
   }
-  return byDept[d] ?? 0.2
+  return byDept[d] ?? 0.58
 }
 
 /**
@@ -556,38 +557,8 @@ export function computeNetOpportunity(
       continue
     }
 
-    // CASE B: True Strategic Opportunity Pole (High density >= 90 businesses AND low penetration <= 38%)
-    if (negociosTotales >= 90 && penetracionPct <= 38 && brechaNeta >= 75) {
-      negociosSinCubrir += brechaNeta
-      const weight = Math.min(1, Math.max(0.25, Math.log1p(brechaNeta) / 6.8))
-      const label =
-        brechaNeta >= 1000
-          ? `+${(brechaNeta / 1000).toFixed(1)}k`
-          : `+${brechaNeta}`
-
-      gapFeatures.push({
-        type: 'Feature',
-        properties: {
-          nombreZona,
-          brechaNeta,
-          label,
-          weight,
-          negociosTotales,
-          restaurantes: c.restaurantes,
-          mercados: c.mercados,
-          clientesActuales: clientesEstimados,
-          penetracionPct,
-          agencia: coverage.agencyName,
-          modo: coverage.mode,
-          travelMinutes: coverage.travelMinutes,
-          departamento: c.departamento || coverage.agencyDepartment
-        },
-        geometry: {
-          type: 'Point',
-          coordinates: [Number(lon.toFixed(5)), Number(lat.toFixed(5))]
-        }
-      })
-
+    // CASE B: True Strategic Opportunity Pole (High density >= 180 businesses AND low penetration <= 30%)
+    if (negociosTotales >= 180 && penetracionPct <= 30 && brechaNeta >= 150) {
       zones.push({
         key,
         nombreZona,
@@ -607,19 +578,77 @@ export function computeNetOpportunity(
     }
   }
 
+  // Deduplicate green opportunity poles by region/proximity (keep the #1 strongest pole per department, max 6 nationwide)
   zones.sort((a, b) => b.brechaNeta - a.brechaNeta)
+  const seenGapDepts = new Set<string>()
+  const topStrategicZones: NetOpportunitySummary['topZones'] = []
+
+  for (const z of zones) {
+    const dKey = normalizeDeptKey(z.departamento)
+    if (seenGapDepts.has(dKey)) continue
+    seenGapDepts.add(dKey)
+    topStrategicZones.push(z)
+    if (topStrategicZones.length >= 6) break
+  }
+
+  for (const z of topStrategicZones) {
+    negociosSinCubrir += z.brechaNeta
+    const weight = Math.min(1, Math.max(0.35, Math.log1p(z.brechaNeta) / 6.8))
+    const label =
+      z.brechaNeta >= 1000
+        ? `+${(z.brechaNeta / 1000).toFixed(1)}k`
+        : `+${z.brechaNeta}`
+
+    gapFeatures.push({
+      type: 'Feature',
+      properties: {
+        nombreZona: z.nombreZona,
+        brechaNeta: z.brechaNeta,
+        label,
+        weight,
+        negociosTotales: z.negociosTotales,
+        restaurantes: z.restaurantes,
+        mercados: z.mercados,
+        clientesActuales: z.clientesActuales,
+        penetracionPct: z.penetracionPct,
+        agencia: z.agencia,
+        modo: z.modo,
+        travelMinutes: z.travelMinutes,
+        departamento: z.departamento
+      },
+      geometry: {
+        type: 'Point',
+        coordinates: [Number(z.lon.toFixed(5)), Number(z.lat.toFixed(5))]
+      }
+    })
+  }
+
+  // Also deduplicate blue consolidated hubs to 1 clean marker per department so labels never overlap
+  coveredFeatures.sort(
+    (a, b) =>
+      Number(b.properties.negociosTotales || 0) -
+      Number(a.properties.negociosTotales || 0)
+  )
+  const seenBlueDepts = new Set<string>()
+  const cleanCoveredFeatures: SimplePointFeature[] = []
+  for (const f of coveredFeatures) {
+    const dKey = normalizeDeptKey(String(f.properties.departamento || ''))
+    if (seenBlueDepts.has(dKey)) continue
+    seenBlueDepts.add(dKey)
+    cleanCoveredFeatures.push(f)
+  }
 
   return {
     geojson: { type: 'FeatureCollection', features: gapFeatures },
-    coveredGeojson: { type: 'FeatureCollection', features: coveredFeatures },
+    coveredGeojson: { type: 'FeatureCollection', features: cleanCoveredFeatures },
     totals: {
       negociosEnCobertura,
       clientesActuales: totalSimulatedClients,
       negociosSinCubrir,
       polosOportunidad: gapFeatures.length,
-      polosCubiertos: coveredFeatures.length
+      polosCubiertos: cleanCoveredFeatures.length
     },
-    topZones: zones.slice(0, 18)
+    topZones: topStrategicZones
   }
 }
 

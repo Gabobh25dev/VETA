@@ -867,7 +867,7 @@
               }
             })
 
-            // 2-hour policy coverage circles (ultra-clean low opacity so overlapping cities never turn opaque)
+            // 2-hour policy coverage circles in neutral warm slate (so GREEN is reserved exclusively for Net Opportunity poles!)
             map.addLayer({
               id: 'cobertura-2h-fill',
               type: 'fill',
@@ -878,9 +878,9 @@
                   ['get', 'modo'],
                   'Fluvial',
                   '#0D7D8C',
-                  '#0F6E56'
+                  '#6E625D'
                 ],
-                'fill-opacity': 0.03
+                'fill-opacity': 0.02
               }
             })
             map.addLayer({
@@ -893,11 +893,11 @@
                   ['get', 'modo'],
                   'Fluvial',
                   '#0D7D8C',
-                  '#0F6E56'
+                  '#786C67'
                 ],
-                'line-width': 1,
+                'line-width': 0.9,
                 'line-dasharray': [3, 3],
-                'line-opacity': 0.42
+                'line-opacity': 0.34
               }
             })
 
@@ -1525,7 +1525,7 @@
       {#if showCoverage2h}
         <span class="inline-flex items-center gap-1.5">
           <span
-            class="h-2.5 w-2.5 rounded-full border border-dashed border-ok bg-ok/20"
+            class="h-2.5 w-2.5 rounded-full border border-dashed border-[#786C67] bg-[#786C67]/15"
           ></span>
           Terrestre ≤ 2h (~90 km)
         </span>
