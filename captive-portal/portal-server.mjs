@@ -18,7 +18,7 @@ const PORT = Number(process.env.PORTAL_PORT || 8080);
 const GATEWAY_IP = process.env.GATEWAY_IP || '10.42.0.1';
 const SESSION_TIMEOUT = process.env.SESSION_TIMEOUT || '2h';
 const VETA_API_URL = (process.env.VETA_API_URL || 'https://caja-api.eddux.dev').replace(/\/$/, '');
-const HOTSPOT_CODE = process.env.HOTSPOT_CODE || 'HS-TRU-HERM-01';
+const HOTSPOT_CODE = process.env.HOTSPOT_CODE || 'HS-TRU-UPAO-01';
 
 const FACTILIZA_URL = 'https://api.factiliza.com/v1/dni/info';
 const FACTILIZA_TOKEN = process.env.FACTILIZA_TOKEN || '';
