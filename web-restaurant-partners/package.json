@@ -15,11 +15,14 @@
     "@astrojs/svelte": "^7.0.0",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.7.0",
+    "leaflet": "^1.9.4",
+    "lucide-svelte": "^1.0.1",
     "svelte": "^5.28.0",
     "tailwindcss": "^4.1.0"
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "^0.5.3",
+    "@types/leaflet": "^1.9.23",
     "oxfmt": "latest",
     "oxlint": "latest",
     "typescript": "^5.8.0"
