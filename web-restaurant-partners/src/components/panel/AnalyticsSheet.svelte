@@ -361,7 +361,7 @@
         Usuarios conectados ahora
       </span>
       <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
-        {overview ? formatNumber(overview.kpis.usuariosConectadosAhora) : '—'}
+        {overview?.kpis.usuariosConectadosAhora != null ? formatNumber(overview.kpis.usuariosConectadosAhora) : '—'}
       </p>
       <p class="mt-1 mb-0 text-[11px] font-semibold text-ok tabular-nums">
         {overview ? 'En vivo · concurrentes en la red' : 'Cargando...'}
@@ -373,10 +373,10 @@
         Usuarios que no son clientes
       </span>
       <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
-        {overview ? `${overview.kpis.porcentajeNoClientesPct}%` : '—'}
+        {overview?.kpis.porcentajeNoClientesPct != null ? `${overview.kpis.porcentajeNoClientesPct}%` : '—'}
       </p>
       <p class="mt-1 mb-0 text-[11px] text-muted tabular-nums">
-        {overview
+        {overview?.kpis.usuariosNoClientes != null
           ? `${formatNumber(overview.kpis.usuariosNoClientes)} de ${formatNumber(overview.kpis.usuariosConConsentimiento)} sin productos vigentes`
           : 'Cargando...'}
       </p>
@@ -387,7 +387,7 @@
         Tiempo promedio de permanencia
       </span>
       <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
-        {overview ? formatMinutes(overview.kpis.dwellTimePromedioMin) : '—'}
+        {overview?.kpis.dwellTimePromedioMin != null ? formatMinutes(overview.kpis.dwellTimePromedioMin) : '—'}
       </p>
       <p class="mt-1 mb-0 text-[11px] text-muted tabular-nums">
         {overview ? 'Por usuario único al día' : 'Cargando...'}
