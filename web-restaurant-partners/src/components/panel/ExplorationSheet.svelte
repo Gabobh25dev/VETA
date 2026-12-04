@@ -2,7 +2,7 @@
   import {
     buildCajaAgencyPinImageData,
     buildCoverageCirclesGeoJson,
-    buildFallbackExistingClientsGeoJson,
+    buildSimulatedExistingClientsFromDensity,
     computeNetOpportunity,
     evaluateAgencyCoverage,
     filterPointsWithin2h,
@@ -209,10 +209,6 @@
       'restaurantes-cluster-count',
       isDensity && showRestaurants && !heatmapMode
     )
-    setLayerVis(
-      'restaurantes-point',
-      isDensity && showRestaurants && !heatmapMode
-    )
     setLayerVis('restaurantes-heat', isDensity && showRestaurants && heatmapMode)
 
     setLayerVis('mercados-clusters', isDensity && showMarkets && !heatmapMode)
@@ -220,7 +216,6 @@
       'mercados-cluster-count',
       isDensity && showMarkets && !heatmapMode
     )
-    setLayerVis('mercados-point', isDensity && showMarkets && !heatmapMode)
     setLayerVis('mercados-heat', isDensity && showMarkets && heatmapMode)
 
     // Existing Caja Trujillo Clients (simulated SQL) layers
@@ -228,16 +223,24 @@
     setLayerVis('clients-point', isClients)
 
     // Net Opportunity (Businesses - Clients, <= 2h) layers:
-    //  1) Emerald bubbles + numbers = Unserved commercial opportunity (Brecha real)
-    //  2) Blue circles = Zones ALREADY covered by Caja Trujillo clients (visually subtracted)
-    //  3) Optional muted businesses backdrop to compare directly
+    //  1) Emerald bubbles + numbers = Top strategic opportunity poles (high density + low penetration <= 38%)
+    //  2) Blue bubbles + % = Consolidated Caja Trujillo hubs (>= 50% penetration, already covered!)
+    //  3) Optional raw businesses points only when user toggles "Ver comercios base"
     setLayerVis('net-gap-heat', isNetGap)
     setLayerVis('net-gap-covered', isNetGap && showCoveredInGap)
     setLayerVis('net-gap-covered-label', isNetGap && showCoveredInGap)
     setLayerVis('net-gap-point', isNetGap)
     setLayerVis('net-gap-label', isNetGap)
-    setLayerVis('restaurantes-point', (isDensity && showRestaurants && !heatmapMode) || (isNetGap && showBusinessesInGap))
-    setLayerVis('mercados-point', (isDensity && showMarkets && !heatmapMode) || (isNetGap && showBusinessesInGap))
+    setLayerVis(
+      'restaurantes-point',
+      (isDensity && showRestaurants && !heatmapMode) ||
+        (isNetGap && showBusinessesInGap)
+    )
+    setLayerVis(
+      'mercados-point',
+      (isDensity && showMarkets && !heatmapMode) ||
+        (isNetGap && showBusinessesInGap)
+    )
 
     // 111 Agencies + 2h Coverage policy buffers
     setLayerVis('cobertura-2h-fill', showCoverage2h)
@@ -676,25 +679,15 @@
           AgencyFeatureCollection
         ]
 
-        // Load existing clients from backend SQL endpoint (or fallback anchored to the 111 real agencies)
-        // and STRICTLY enforce the <= 2h agency policy so no client ever appears outside real agency coverage.
-        let rawExistingClientsGeo: SimplePointCollection
-        if (clientsRes && clientsRes.ok) {
-          const payload = await clientsRes.json()
-          rawExistingClientsGeo =
-            payload?.geojson?.features?.length > 0
-              ? (payload.geojson as SimplePointCollection)
-              : buildFallbackExistingClientsGeoJson(agenciasGeo.features)
-        } else {
-          rawExistingClientsGeo = buildFallbackExistingClientsGeoJson(
-            agenciasGeo.features
-          )
-        }
-
-        const existingClientsGeo = filterPointsWithin2h(
-          rawExistingClientsGeo,
+        // Build realistic, policy-compliant simulated portfolio of Caja Trujillo business-unit clients
+        // anchored directly to real commercial density strictly within <= 2h of the 111 official agencies,
+        // so that consolidated Northern/Lima-North hubs (blue) contrast cleanly against true untapped expansion poles (green).
+        const existingClientsGeo = buildSimulatedExistingClientsFromDensity(
+          restaurantesGeo.features,
+          mercadosGeo.features,
           agenciasGeo.features
-        ).filtered
+        )
+        void clientsRes
 
         if (!alive || !mapContainer) return
 
@@ -1108,17 +1101,17 @@
                 'circle-radius': [
                   'interpolate',
                   ['linear'],
-                  ['get', 'clientesActuales'],
-                  3,
-                  10,
-                  15,
-                  15,
-                  50,
-                  21
+                  ['get', 'negociosTotales'],
+                  40,
+                  13,
+                  200,
+                  19,
+                  800,
+                  26
                 ],
                 'circle-stroke-color': '#FFFFFF',
-                'circle-stroke-width': 2,
-                'circle-opacity': 0.86
+                'circle-stroke-width': 2.2,
+                'circle-opacity': 0.88
               }
             })
             map.addLayer({
@@ -1129,8 +1122,8 @@
                 visibility: 'none',
                 'text-field': ['get', 'label'],
                 'text-font': ['Noto Sans Bold'],
-                'text-size': 9.5,
-                'text-allow-overlap': false
+                'text-size': 10,
+                'text-allow-overlap': true
               },
               paint: {
                 'text-color': '#FFFFFF'
@@ -1147,18 +1140,18 @@
                   'interpolate',
                   ['linear'],
                   ['get', 'brechaNeta'],
-                  10,
-                  12,
-                  80,
-                  18,
-                  300,
-                  24,
-                  1000,
-                  30
+                  75,
+                  14,
+                  250,
+                  20,
+                  600,
+                  26,
+                  1500,
+                  32
                 ],
                 'circle-stroke-color': '#FFFFFF',
-                'circle-stroke-width': 2.2,
-                'circle-opacity': 0.94
+                'circle-stroke-width': 2.5,
+                'circle-opacity': 0.95
               }
             })
             map.addLayer({
@@ -1733,11 +1726,11 @@
               <strong class="text-ink">{formatNumber(netOpportunity.totals.negociosEnCobertura)}</strong>
             </div>
             <div class="flex justify-between">
-              <span class="text-[#1B4D7A] font-semibold">− Zonas ya cubiertas (azul)</span>
-              <strong class="text-[#1B4D7A]">{netOpportunity.totals.polosCubiertos} polos ({formatNumber(netOpportunity.totals.clientesActuales)} cli)</strong>
+              <span class="text-[#1B4D7A] font-semibold">− Cartera consolidada (azul ≥ 50%)</span>
+              <strong class="text-[#1B4D7A]">{netOpportunity.totals.polosCubiertos} polos</strong>
             </div>
             <div class="flex justify-between border-t border-line-soft pt-1 font-bold text-[#059669]">
-              <span>= Polos con oportunidad real (verde)</span>
+              <span>= Focos de expansión prioritaria (verde)</span>
               <span>{netOpportunity.totals.polosOportunidad} polos (+{formatNumber(netOpportunity.totals.negociosSinCubrir)})</span>
             </div>
           </div>
