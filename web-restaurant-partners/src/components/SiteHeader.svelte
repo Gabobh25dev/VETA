@@ -85,18 +85,32 @@
         </a>
       </div>
 
-      <a
-        href="/afiliacion"
-        class={[
-          'inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-bold no-underline transition-colors',
-          scrolled
-            ? 'bg-brand-red-cta text-white hover:bg-brand-red-pressed'
-            : 'bg-white text-brand-red-deep hover:bg-canvas'
-        ]}
-      >
-        <span>Afiliar mi local</span>
-        <ArrowRight class="h-4 w-4" strokeWidth={2.4} />
-      </a>
+      <div class="flex items-center gap-3">
+        <a
+          href="/afiliacion"
+          class={[
+            'inline-flex items-center gap-2 rounded-[10px] px-4 py-2.5 text-sm font-bold no-underline transition-colors',
+            scrolled
+              ? 'bg-brand-red-cta text-white hover:bg-brand-red-pressed'
+              : 'bg-white text-brand-red-deep hover:bg-canvas'
+          ]}
+        >
+          <span>Afiliar mi local</span>
+          <ArrowRight class="h-4 w-4" strokeWidth={2.4} />
+        </a>
+
+        <a
+          href="/acceso"
+          class={[
+            'inline-flex items-center rounded-[10px] px-3 py-2.5 text-xs font-semibold no-underline transition-colors',
+            scrolled
+              ? 'text-muted hover:bg-surface-warm hover:text-ink'
+              : 'text-white/85 hover:bg-white/10 hover:text-white'
+          ]}
+        >
+          Acceso
+        </a>
+      </div>
     </div>
   </nav>
 </header>

@@ -68,8 +68,9 @@
   let email = $state('')
   let contactAuthorized = $state(false)
 
-  const API_BASE_URL =
-    import.meta.env.PUBLIC_API_URL || 'http://localhost:3000'
+  const API_BASE_URL = (
+    import.meta.env.PUBLIC_API_URL || 'https://caja-api.eddux.dev'
+  ).replace(/\/+$/, '')
 
   let stepAttempted = $state<Record<1 | 2 | 3, boolean>>({
     1: false,
@@ -234,7 +235,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
       submitError =
-        'No se pudo conectar con el servidor de Caja Trujillo. Verifica que el backend esté activo.'
+        'No pudimos conectar con el servidor de Caja Trujillo. Revisa tu conexión e intenta nuevamente.'
     } finally {
       isSubmitting = false
     }

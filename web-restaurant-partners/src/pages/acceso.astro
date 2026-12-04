@@ -1,0 +1,11 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import StaffWorkbench from '@/components/panel/StaffWorkbench.svelte'
+---
+
+<BaseLayout
+  title='Acceso Interno · Panel VETA Caja Trujillo'
+  description='Panel operativo y analítico interno de Caja Trujillo para exploración nacional, analítica histórica VETA y monitoreo en vivo.'
+>
+  <StaffWorkbench client:load />
+</BaseLayout>
