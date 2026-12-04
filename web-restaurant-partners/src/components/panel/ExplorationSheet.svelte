@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
     CDN_BASE_URL,
+    createCartoLightStyle,
     formatNumber,
     titleCaseEs,
     type DepartamentoSummary,
@@ -373,8 +374,7 @@
 
         const map = new maplibregl.Map({
           container: mapContainer,
-          style:
-            'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+          style: createCartoLightStyle(true),
           center: [-75.4, -9.3],
           zoom: 4.8,
           minZoom: 4,
@@ -386,8 +386,11 @@
         )
         mapInstance = map
 
-        map.on('load', () => {
-          if (!alive) return
+        let layersReady = false
+        const setupLayers = () => {
+          if (!alive || layersReady) return
+          layersReady = true
+          try {
 
           map.addSource('departamentos', {
             type: 'geojson',
@@ -571,7 +574,7 @@
             filter: ['has', 'point_count'],
             layout: {
               'text-field': ['get', 'point_count_abbreviated'],
-              'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
+              'text-font': ['Noto Sans Bold'],
               'text-size': 11
             },
             paint: {
@@ -620,7 +623,7 @@
             filter: ['has', 'point_count'],
             layout: {
               'text-field': ['get', 'point_count_abbreviated'],
-              'text-font': ['Open Sans Bold', 'Arial Unicode MS Bold'],
+              'text-font': ['Noto Sans Bold'],
               'text-size': 11
             },
             paint: {
@@ -642,8 +645,16 @@
 
           attachMapInteractions(map)
           syncLayerVisibility()
-          loading = false
-        })
+          } finally {
+            loading = false
+          }
+        }
+
+        map.on('style.load', setupLayers)
+        map.on('load', setupLayers)
+        if (map.isStyleLoaded()) {
+          setupLayers()
+        }
       } catch (err) {
         loadError =
           err instanceof Error

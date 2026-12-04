@@ -1,6 +1,7 @@
 <script lang="ts">
   import {
     API_BASE_URL,
+    createCartoLightStyle,
     formatNumber,
     formatShortDate,
     formatSoles,
@@ -118,7 +119,7 @@
     if (mapContainer) {
       const map = new maplibregl.Map({
         container: mapContainer,
-        style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+        style: createCartoLightStyle(false),
         center: [-76.8, -9.2],
         zoom: 5.2
       })
@@ -128,8 +129,10 @@
       )
       mapInstance = map
 
-      map.on('load', () => {
-        if (!alive) return
+      let initialized = false
+      const setupHotspotsMap = () => {
+        if (!alive || initialized) return
+        initialized = true
         map.addSource('veta-hotspots', {
           type: 'geojson',
           data: { type: 'FeatureCollection', features: [] }
@@ -223,7 +226,13 @@
 
         mapReady = true
         syncHeatmapSource()
-      })
+      }
+
+      map.on('style.load', setupHotspotsMap)
+      map.on('load', setupHotspotsMap)
+      if (map.isStyleLoaded()) {
+        setupHotspotsMap()
+      }
     }
 
     return () => {
@@ -297,7 +306,7 @@
       disabled={loading}
       class="inline-flex h-8 items-center gap-1.5 rounded-[8px] border border-line bg-surface px-3 text-xs font-bold text-ink transition-colors hover:border-ink disabled:opacity-50"
     >
-      <RefreshCw class={['h-3.5 w-3.5', loading && 'animate-spin']} />
+      <RefreshCw class={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
       <span>Actualizar</span>
     </button>
   </div>

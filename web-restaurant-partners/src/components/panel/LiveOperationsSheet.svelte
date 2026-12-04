@@ -173,7 +173,7 @@
         disabled={loading}
         class="inline-flex h-8 items-center gap-1.5 rounded-[8px] bg-brand-red-cta px-3 text-xs font-bold text-white transition-colors hover:bg-brand-red-pressed disabled:opacity-60"
       >
-        <RefreshCw class={['h-3.5 w-3.5', loading && 'animate-spin']} />
+        <RefreshCw class={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} />
         <span>Refrescar</span>
       </button>
     </div>

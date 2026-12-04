@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { API_BASE_URL } from '@/lib/vetaApi'
   import {
     ArrowLeft,
     BarChart3,
@@ -26,16 +25,6 @@
   let authError = $state('')
 
   let activeSheet = $state<SheetId>('exploracion')
-  let apiHealthy = $state<boolean | null>(null)
-
-  async function checkApiHealth() {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/health`)
-      apiHealthy = res.ok
-    } catch {
-      apiHealthy = false
-    }
-  }
 
   onMount(() => {
     try {
@@ -44,13 +33,16 @@
       isAuthenticated = false
     }
     hydrated = true
-    void checkApiHealth()
   })
 
   function handleLogin(event: SubmitEvent) {
     event.preventDefault()
     authError = ''
-    if (passwordInput.trim() === DEFAULT_PASSWORD) {
+    const form = event.currentTarget as HTMLFormElement
+    const rawValue = String(
+      new FormData(form).get('staffPassword') ?? passwordInput ?? ''
+    )
+    if (rawValue.trim() === DEFAULT_PASSWORD) {
       isAuthenticated = true
       passwordInput = ''
       try {
@@ -58,10 +50,9 @@
       } catch {
         // ignore storage restrictions
       }
-      void checkApiHealth()
       return
     }
-    authError = 'Contraseña incorrecta. Para pruebas utiliza "admin".'
+    authError = 'Contraseña incorrecta. Intenta nuevamente.'
   }
 
   function handleLogout() {
@@ -170,7 +161,11 @@
                 type={showPassword ? 'text' : 'password'}
                 autocomplete="current-password"
                 placeholder="Ingresa tu contraseña"
-                bind:value={passwordInput}
+                value={passwordInput}
+                oninput={(e) => {
+                  passwordInput = e.currentTarget.value
+                  authError = ''
+                }}
                 aria-invalid={authError ? 'true' : 'false'}
                 class="h-11 w-full rounded-[10px] border border-line bg-surface pr-11 pl-3.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-brand-red-cta aria-[invalid=true]:border-warn"
               />
@@ -203,15 +198,6 @@
             Ingresar al panel
           </button>
         </form>
-
-        <div
-          class="mt-5 flex items-center justify-between border-t border-line-soft pt-4 text-xs text-muted"
-        >
-          <span>Entorno de demostración</span>
-          <span class="font-semibold text-ink">
-            Clave por defecto: <code class="rounded bg-surface-warm px-1.5 py-0.5 font-mono text-ink">admin</code>
-          </span>
-        </div>
       </div>
     </main>
   </div>
@@ -246,23 +232,6 @@
         </div>
 
         <div class="flex items-center gap-2 sm:gap-3">
-          <span
-            class={[
-              'hidden items-center rounded-md border px-2.5 py-1 text-[11px] font-semibold sm:inline-flex',
-              apiHealthy === true
-                ? 'border-ok/25 bg-ok-soft text-ok'
-                : apiHealthy === false
-                  ? 'border-warn/30 bg-warn-soft text-warn'
-                  : 'border-line bg-surface-warm text-muted'
-            ]}
-          >
-            {apiHealthy === true
-              ? 'API conectada'
-              : apiHealthy === false
-                ? 'API sin respuesta'
-                : 'Verificando API...'}
-          </span>
-
           <a
             href="/"
             class="inline-flex items-center gap-1.5 rounded-[8px] border border-line bg-surface px-3 py-1.5 text-xs font-semibold text-ink no-underline transition-colors hover:border-ink"
@@ -304,10 +273,7 @@
             ]}
           >
             <Icon
-              class={[
-                'h-4 w-4 flex-none',
-                isActive ? 'text-brand-red-deep' : 'text-muted group-hover:text-ink'
-              ]}
+              class={`h-4 w-4 flex-none ${isActive ? 'text-brand-red-deep' : 'text-muted group-hover:text-ink'}`}
               strokeWidth={2.2}
             />
             <div>
