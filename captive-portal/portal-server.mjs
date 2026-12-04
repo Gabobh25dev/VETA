@@ -5,11 +5,22 @@ import { fileURLToPath } from 'node:url';
 import { execFile } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+// Carga captive-portal/.env (sudo no pasa las variables del usuario).
+try {
+  process.loadEnvFile(path.join(__dirname, '.env'));
+} catch {
+  // Sin .env: se usan las variables del entorno.
+}
 const DIST_DIR = process.env.DIST_DIR || path.resolve(__dirname, '../web-user-mockup/dist');
 
 const PORT = Number(process.env.PORTAL_PORT || 8080);
 const GATEWAY_IP = process.env.GATEWAY_IP || '10.42.0.1';
 const SESSION_TIMEOUT = process.env.SESSION_TIMEOUT || '2h';
+
+const FACTILIZA_URL = 'https://api.factiliza.com/v1/dni/info';
+const FACTILIZA_TOKEN = process.env.FACTILIZA_TOKEN || '';
+const FACTILIZA_TIMEOUT_MS = Number(process.env.FACTILIZA_TIMEOUT_MS || 6000);
 
 const IPV4_SUBNET_RE = /^10\.42\.0\.(\d{1,3})$/;
 
@@ -68,6 +79,70 @@ function revokeIp(ip) {
       resolve(stdout);
     });
   });
+}
+
+class ValidationError extends Error {
+  constructor(message, status = 422) {
+    super(message);
+    this.status = status;
+  }
+}
+
+function normalizeName(text) {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase()
+    .replace(/[^A-ZÑ ]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+function maskDni(dni) {
+  return String(dni || '').replace(/^(\d{2})\d{4}(\d{2})$/, '$1****$2');
+}
+
+// Consulta RENIEC vía Factiliza y compara el nombre escrito con el registrado.
+// Regla: cada palabra escrita debe existir en RENIEC, con al menos un nombre y un apellido.
+async function verifyDni(dni, nombre) {
+  if (!/^\d{8}$/.test(String(dni || ''))) {
+    throw new ValidationError('Ingresa un DNI de 8 dígitos.', 400);
+  }
+  if (!FACTILIZA_TOKEN) {
+    throw new ValidationError('El validador de DNI no está configurado (falta FACTILIZA_TOKEN).', 503);
+  }
+
+  let response;
+  try {
+    response = await fetch(`${FACTILIZA_URL}/${dni}`, {
+      headers: { Authorization: `Bearer ${FACTILIZA_TOKEN}`, Accept: 'application/json' },
+      signal: AbortSignal.timeout(FACTILIZA_TIMEOUT_MS),
+    });
+  } catch {
+    throw new ValidationError('No pudimos validar tu DNI en este momento. Inténtalo otra vez.', 502);
+  }
+
+  const body = await response.json().catch(() => ({}));
+  if (response.status === 401 || response.status === 403) {
+    throw new ValidationError('El validador de DNI rechazó el token configurado.', 503);
+  }
+  if (!response.ok || !body.success || !body.data) {
+    throw new ValidationError('No encontramos ese DNI en RENIEC. Revisa el número.', 422);
+  }
+
+  const { nombres, apellido_paterno, apellido_materno } = body.data;
+  const givenNames = new Set(normalizeName(nombres));
+  const surnames = new Set(normalizeName(`${apellido_paterno} ${apellido_materno}`));
+  const typed = normalizeName(nombre);
+
+  const allMatch = typed.length >= 2 && typed.every((w) => givenNames.has(w) || surnames.has(w));
+  const hasGiven = typed.some((w) => givenNames.has(w));
+  const hasSurname = typed.some((w) => surnames.has(w));
+
+  if (!allMatch || !hasGiven || !hasSurname) {
+    throw new ValidationError('El nombre no coincide con el DNI. Escríbelo como figura en tu DNI.', 422);
+  }
+  return true;
 }
 
 function readBody(req) {
@@ -140,18 +215,24 @@ const server = http.createServer(async (req, res) => {
         ? JSON.parse(rawBody || '{}')
         : Object.fromEntries(new URLSearchParams(rawBody));
 
+      if (!data.terminos) {
+        throw new ValidationError('Acepta los términos para conectarte.', 400);
+      }
+
+      await verifyDni(String(data.dni || '').trim(), data.nombre);
+
       const targetIp = isJson && data.ip ? data.ip : clientIp;
       await authorizeIp(targetIp);
 
       console.log(
-        `[AUTH OK] IP=${targetIp} | Nombre="${data.nombre || ''}" | DNI=${data.dni || ''} | Terminos=${Boolean(data.terminos)} | Publicidad=${Boolean(data.publicidad)} | Timeout=${SESSION_TIMEOUT}`
+        `[AUTH OK] IP=${targetIp} | DNI=${maskDni(data.dni)} validado en RENIEC | Terminos=${Boolean(data.terminos)} | Publicidad=${Boolean(data.publicidad)} | Timeout=${SESSION_TIMEOUT}`
       );
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ ok: true, ip: targetIp, timeout: SESSION_TIMEOUT }));
     } catch (err) {
       console.error(`[AUTH ERR] IP=${clientIp}:`, err.message);
-      res.writeHead(400, { 'Content-Type': 'application/json' });
+      res.writeHead(err instanceof ValidationError ? err.status : 400, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ ok: false, error: err.message }));
     }
   }
@@ -184,6 +265,10 @@ const server = http.createServer(async (req, res) => {
 if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
   console.error(`[ERROR] No se encontró el build de Astro en ${DIST_DIR}. Ejecuta 'pnpm build' en web-user-mockup.`);
   process.exit(1);
+}
+
+if (!FACTILIZA_TOKEN) {
+  console.warn('[AVISO] FACTILIZA_TOKEN no está definido: el portal rechazará todas las conexiones. Crea captive-portal/.env');
 }
 
 server.listen(PORT, '0.0.0.0', () => {
