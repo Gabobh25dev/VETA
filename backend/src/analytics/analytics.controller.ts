@@ -1,6 +1,7 @@
-import { Controller, Get, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query } from '@nestjs/common';
 import type { HotspotType } from '../hotspots/hotspot.entity';
 import { AnalyticsService } from './analytics.service';
+import { LivePresenceDto } from './dto/live-presence.dto';
 
 @Controller('analytics')
 export class AnalyticsController {
@@ -17,6 +18,19 @@ export class AnalyticsController {
       departamento,
       tipo,
     });
+  }
+
+  @Get('live-presence')
+  getLivePresence(
+    @Query('departamento') departamento?: string,
+    @Query('tipo') tipo?: HotspotType,
+  ) {
+    return this.service.getLivePresence({ departamento, tipo });
+  }
+
+  @Post('live-presence')
+  reportLivePresence(@Body() body: LivePresenceDto) {
+    return this.service.reportLivePresence(body);
   }
 
   @Get('hotspots')

@@ -62,9 +62,29 @@ const CLIENT_RUBROS = [
   'Panadería y cafetería',
 ];
 
+const LIVE_TTL_MS = 15_000;
+
+export interface LivePresencePayload {
+  hotspotCodigo: string;
+  online: boolean;
+  activeConnections: number;
+  clients?: Array<{ ip: string; nombre?: string }>;
+}
+
+interface LiveHotspotState {
+  hotspotCodigo: string;
+  departamento: string | null;
+  tipo: HotspotType | null;
+  online: boolean;
+  activeConnections: number;
+  clients: Array<{ ip: string; nombre?: string }>;
+  lastSeenMs: number;
+}
+
 @Injectable()
 export class AnalyticsService implements OnModuleInit {
   private readonly logger = new Logger(AnalyticsService.name);
+  private readonly livePresenceMap = new Map<string, LiveHotspotState>();
 
   constructor(
     @InjectRepository(Hotspot)
@@ -76,6 +96,89 @@ export class AnalyticsService implements OnModuleInit {
     @InjectRepository(ExistingClient)
     private readonly existingClientRepo: Repository<ExistingClient>,
   ) {}
+
+  async reportLivePresence(payload: LivePresencePayload) {
+    const code = (payload.hotspotCodigo || 'HS-TRU-HERM-01').trim();
+    const online = Boolean(payload.online);
+    const active = online ? Math.max(0, Math.floor(Number(payload.activeConnections) || 0)) : 0;
+
+    let existing = this.livePresenceMap.get(code);
+    let departamento = existing?.departamento ?? null;
+    let tipo = existing?.tipo ?? null;
+    if (!departamento || !tipo) {
+      const hs = await this.hotspotRepo.findOneBy({ codigo: code });
+      if (hs) {
+        departamento = hs.departamento;
+        tipo = hs.tipo;
+      }
+    }
+
+    this.livePresenceMap.set(code, {
+      hotspotCodigo: code,
+      departamento,
+      tipo,
+      online,
+      activeConnections: active,
+      clients: online && Array.isArray(payload.clients) ? payload.clients : [],
+      lastSeenMs: Date.now(),
+    });
+
+    return this.getLivePresence();
+  }
+
+  getLivePresence(filters?: { departamento?: string; tipo?: HotspotType }) {
+    const now = Date.now();
+    const hotspots: Array<{
+      hotspotCodigo: string;
+      departamento: string | null;
+      tipo: HotspotType | null;
+      online: boolean;
+      activeConnections: number;
+      clients: Array<{ ip: string; nombre?: string }>;
+      lastSeen: string;
+    }> = [];
+
+    let totalConectadosAhora = 0;
+    let hotspotsOnline = 0;
+
+    for (const state of this.livePresenceMap.values()) {
+      if (
+        filters?.departamento &&
+        state.departamento &&
+        state.departamento.toUpperCase() !== filters.departamento.toUpperCase()
+      ) {
+        continue;
+      }
+      if (filters?.tipo && state.tipo && state.tipo !== filters.tipo) {
+        continue;
+      }
+
+      const isFresh = now - state.lastSeenMs <= LIVE_TTL_MS;
+      const online = state.online && isFresh;
+      const activeConnections = online ? state.activeConnections : 0;
+
+      if (online) hotspotsOnline += 1;
+      totalConectadosAhora += activeConnections;
+
+      hotspots.push({
+        hotspotCodigo: state.hotspotCodigo,
+        departamento: state.departamento,
+        tipo: state.tipo,
+        online,
+        activeConnections,
+        clients: online ? state.clients : [],
+        lastSeen: new Date(state.lastSeenMs).toISOString(),
+      });
+    }
+
+    return {
+      totalConectadosAhora,
+      hotspotsOnline,
+      ttlSegundos: LIVE_TTL_MS / 1000,
+      hotspots,
+      timestamp: new Date(now).toISOString(),
+    };
+  }
 
   async onModuleInit() {
     await this.seedIfEmpty();
@@ -338,24 +441,12 @@ export class AnalyticsService implements OnModuleInit {
 
     const sessions = await qb.orderBy('s.createdAt', 'ASC').getMany();
 
-    // Usuarios conectados ahora (dato real del portal): sesiones cuya ventana (inicio + duración) sigue abierta.
+    // Usuarios conectados ahora en tiempo real (reportados por el hotspot vía heartbeat con TTL de 15s).
     const nowMs = Date.now();
-    const liveQb = this.sessionRepo
-      .createQueryBuilder('s')
-      .innerJoin('s.hotspot', 'h')
-      .where('s.createdAt >= :liveSince', { liveSince: new Date(nowMs - 24 * 3_600_000) });
-    if (filters.departamento) {
-      liveQb.andWhere('UPPER(h.departamento) = UPPER(:dep)', { dep: filters.departamento });
-    }
-    if (filters.tipo) {
-      liveQb.andWhere('h.tipo = :tipo', { tipo: filters.tipo });
-    }
-    const liveSessions = await liveQb.getMany();
-    const concurrentDnis = new Set(
-      liveSessions
-        .filter((s) => s.createdAt.getTime() + s.duracionMinutos * 60_000 > nowMs)
-        .map((s) => s.dni),
-    );
+    const livePresence = this.getLivePresence({
+      departamento: filters.departamento,
+      tipo: filters.tipo,
+    });
 
     // Minutos conectados por usuario y día (para el dwell time).
     const minutosPorDia = new Map<string, Map<string, number>>();
@@ -589,7 +680,8 @@ export class AnalyticsService implements OnModuleInit {
         registradosAppCajaTrujillo: appDnis.size,
         prospectosCalificadosAAA_A: qualifiedLeadsDnis.size,
         margenPotencialEstimadoSoles: totalMargenPotencial,
-        usuariosConectadosAhora: concurrentDnis.size,
+        usuariosConectadosAhora: livePresence.totalConectadosAhora,
+        hotspotsOnlineAhora: livePresence.hotspotsOnline,
         usuariosNoClientes: noClientes,
         porcentajeNoClientesPct: consentDnis.size
           ? Math.round((noClientes / consentDnis.size) * 100)
