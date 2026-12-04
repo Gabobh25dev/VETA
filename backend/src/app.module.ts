@@ -1,9 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AnalyticsModule } from './analytics/analytics.module';
 import { AppController } from './app.controller';
+import { Hotspot } from './hotspots/hotspot.entity';
 import { PartnerApplication } from './partner-applications/partner-application.entity';
 import { PartnerApplicationsModule } from './partner-applications/partner-applications.module';
+import { WifiSession } from './wifi-sessions/wifi-session.entity';
 
 @Module({
   imports: [
@@ -20,11 +23,12 @@ import { PartnerApplicationsModule } from './partner-applications/partner-applic
         username: config.get<string>('POSTGRES_USER', 'veta'),
         password: config.get<string>('POSTGRES_PASSWORD', 'veta_secret'),
         database: config.get<string>('POSTGRES_DB', 'veta_db'),
-        entities: [PartnerApplication],
+        entities: [PartnerApplication, Hotspot, WifiSession],
         synchronize: true,
       }),
     }),
     PartnerApplicationsModule,
+    AnalyticsModule,
   ],
   controllers: [AppController],
 })
