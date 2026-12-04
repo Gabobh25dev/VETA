@@ -6,6 +6,40 @@ export const CDN_BASE_URL = (
   import.meta.env.PUBLIC_CDN_URL || 'https://caja-cdn.eddux.dev'
 ).replace(/\/+$/, '')
 
+export const MAP_API_KEY = (import.meta.env.PUBLIC_MAP_API_KEY || '').trim()
+
+export function createCartoLightStyle(includeGlyphs = false) {
+  const qs = MAP_API_KEY ? `?key=${encodeURIComponent(MAP_API_KEY)}` : ''
+  return {
+    version: 8 as const,
+    ...(includeGlyphs
+      ? {
+          glyphs:
+            'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf'
+        }
+      : {}),
+    sources: {
+      'carto-light': {
+        type: 'raster' as const,
+        tiles: [
+          `https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png${qs}`
+        ],
+        tileSize: 256,
+        attribution: '&copy; OpenStreetMap &copy; CARTO'
+      }
+    },
+    layers: [
+      {
+        id: 'carto-light-layer',
+        type: 'raster' as const,
+        source: 'carto-light',
+        minzoom: 0,
+        maxzoom: 19
+      }
+    ]
+  }
+}
+
 export interface DepartamentoSummary {
   ccdd: string
   departamento: string
