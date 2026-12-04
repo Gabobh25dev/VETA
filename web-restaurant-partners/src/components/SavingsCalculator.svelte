@@ -179,22 +179,40 @@
 
       <div class="space-y-5 p-6 sm:p-8">
         {#if !hasInternet}
-          <div
-            class="flex items-start justify-between gap-4 rounded-[12px] bg-gold-soft p-4"
-          >
-            <div>
-              <p class="m-0 text-sm font-bold text-ink">
-                Apoyo en instalación inicial (70%)
+          <div class="border-b border-line-soft pb-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <p class="m-0 text-xs font-bold tracking-wide text-muted uppercase">
+                Instalación inicial (pago único)
               </p>
-              <p class="mt-0.5 mb-0 text-xs text-gold-deep">
-                Caja Trujillo cubre S/ {installSupport} · Tú solo cubres S/ {ownerInstallPays}
-              </p>
+              <span
+                class="rounded-full bg-ok-soft px-2.5 py-0.5 text-[11px] font-bold text-ok"
+              >
+                70% cubierto
+              </span>
             </div>
-            <span
-              class="shrink-0 whitespace-nowrap font-display text-lg font-extrabold text-gold-deep tabular-nums"
-            >
-              -S/ {installSupport}
-            </span>
+
+            <div class="mt-3 grid grid-cols-2 gap-3">
+              <div class="rounded-[10px] bg-canvas px-3.5 py-3">
+                <span class="block text-xs font-medium text-muted">
+                  Tú solo pagas
+                </span>
+                <span
+                  class="mt-0.5 block font-display text-xl font-extrabold text-ink tabular-nums"
+                >
+                  S/ {ownerInstallPays}
+                </span>
+              </div>
+              <div class="rounded-[10px] bg-ok-soft/75 px-3.5 py-3">
+                <span class="block text-xs font-medium text-ok">
+                  Caja Trujillo cubre
+                </span>
+                <span
+                  class="mt-0.5 block font-display text-xl font-extrabold text-ok tabular-nums"
+                >
+                  S/ {installSupport}
+                </span>
+              </div>
+            </div>
           </div>
         {/if}
 

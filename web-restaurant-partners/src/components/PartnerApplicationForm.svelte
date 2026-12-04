@@ -3,26 +3,18 @@
     BUSINESS_CATEGORIES_META,
     CAPACITY_OPTIONS,
     PERU_REGIONS,
-    PRIVACY_POLICY_URL,
-    type CategoryIconKey
+    PRIVACY_POLICY_URL
   } from '@/constants/partners'
   import {
     ArrowLeft,
     ArrowRight,
     Check,
     CheckCircle2,
-    Coffee,
-    Croissant,
-    CupSoda,
-    Fish,
-    Flame,
     MapPin,
     Phone,
     ShieldCheck,
-    Soup,
     Store,
     Users,
-    Utensils,
     Wifi,
     WifiOff
   } from 'lucide-svelte'
@@ -151,7 +143,7 @@
     suggestedDistrict?: string
     suggestedRegion?: string
   }) {
-    if (payload.suggestedRegion && !region) {
+    if (payload.suggestedRegion) {
       region = payload.suggestedRegion
     }
     if (payload.suggestedDistrict) {
@@ -267,17 +259,6 @@
     submitError = ''
     submittedData = null
     window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
-
-  const iconComponents: Record<CategoryIconKey, typeof Utensils> = {
-    utensils: Utensils,
-    flame: Flame,
-    fish: Fish,
-    'cup-soda': CupSoda,
-    coffee: Coffee,
-    soup: Soup,
-    croissant: Croissant,
-    store: Store
   }
 
   const stepsMeta = [
@@ -399,7 +380,7 @@
                 }}
                 disabled={item.id > step}
                 class={[
-                  'flex w-full flex-col items-center gap-1.5 rounded-[12px] border-[1.5px] px-2 py-2.5 text-center transition-colors disabled:cursor-default sm:flex-row sm:gap-2.5 sm:px-3 sm:text-left',
+                  'flex w-full flex-col items-center gap-1.5 rounded-[12px] border-[1.5px] px-2 py-2.5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-red-cta/35 disabled:cursor-default sm:flex-row sm:gap-2.5 sm:px-3 sm:text-left',
                   isCurrent
                     ? 'border-ink bg-surface text-ink'
                     : isDone
@@ -477,18 +458,17 @@
                 {/if}
               </div>
 
-              <!-- Visual Category Grid with Icons -->
+              <!-- Visual Photographic Category Grid -->
               <div>
-                <span class="mb-2 block text-sm font-bold text-ink">
+                <span class="mb-2.5 block text-sm font-bold text-ink">
                   Rubro gastronómico
                 </span>
                 <div
-                  class="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+                  class="grid grid-cols-2 gap-3 sm:grid-cols-4"
                   role="radiogroup"
                   aria-label="Rubro gastronómico"
                 >
                   {#each BUSINESS_CATEGORIES_META as item (item.value)}
-                    {@const Icon = iconComponents[item.icon]}
                     {@const selected = category === item.value}
                     <button
                       type="button"
@@ -496,33 +476,40 @@
                       aria-checked={selected}
                       onclick={() => (category = item.value)}
                       class={[
-                        'flex flex-col items-start gap-2 rounded-[12px] border-[1.5px] p-3 text-left transition-colors',
+                        'group relative aspect-[4/3] overflow-hidden rounded-[12px] border-2 p-0 text-left transition-all',
                         selected
-                          ? 'border-brand-red-cta bg-brand-red-soft text-brand-red-deep'
-                          : 'border-line bg-canvas/60 text-ink hover:border-ink/40'
+                          ? 'border-brand-red-cta ring-2 ring-brand-red-cta/25'
+                          : 'border-transparent hover:border-ink/40'
                       ]}
                     >
-                      <span
-                        class={[
-                          'flex h-8 w-8 items-center justify-center rounded-lg',
-                          selected
-                            ? 'bg-brand-red-cta text-white'
-                            : 'bg-surface text-ink-2'
-                        ]}
+                      <img
+                        src={item.image}
+                        alt={item.value}
+                        loading="lazy"
+                        class="block h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+                      />
+                      <div
+                        class="pointer-events-none absolute inset-0"
+                        style={selected
+                          ? 'background: linear-gradient(180deg, rgba(217,20,22,0.22) 0%, rgba(20,14,12,0.78) 65%, rgba(20,14,12,0.94) 100%);'
+                          : 'background: linear-gradient(180deg, rgba(20,14,12,0.04) 28%, rgba(20,14,12,0.72) 68%, rgba(20,14,12,0.93) 100%);'}
                         aria-hidden="true"
-                      >
-                        <Icon class="h-4 w-4" strokeWidth={2.2} />
-                      </span>
-                      <div>
-                        <span class="block text-[13px] leading-tight font-bold">
+                      ></div>
+
+                      {#if selected}
+                        <span
+                          class="absolute top-2 right-2 flex h-6 w-6 items-center justify-center rounded-full bg-brand-red-cta text-white shadow-sm"
+                          aria-hidden="true"
+                        >
+                          <Check class="h-3.5 w-3.5" strokeWidth={3} />
+                        </span>
+                      {/if}
+
+                      <div class="absolute inset-x-0 bottom-0 p-2.5">
+                        <span class="block font-display text-sm leading-tight font-extrabold text-white">
                           {item.shortLabel}
                         </span>
-                        <span
-                          class={[
-                            'mt-0.5 block text-[11px] leading-tight',
-                            selected ? 'text-brand-red-deep/85' : 'text-muted'
-                          ]}
-                        >
+                        <span class="mt-0.5 block text-[11px] leading-tight text-white/85">
                           {item.hint}
                         </span>
                       </div>
@@ -621,6 +608,12 @@
             </p>
 
             <div class="mt-6 space-y-6">
+              <!-- Interactive Leaflet Map FIRST so placing the pin immediately fills fields below -->
+              <PeruMapPicker
+                selectedRegion={region}
+                onLocationPicked={handleMapLocation}
+              />
+
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
@@ -645,7 +638,7 @@
                   </select>
                   {#if stepAttempted[2] && !regionOk}
                     <p class="mt-1.5 mb-0 text-[13px] font-semibold text-warn">
-                      Selecciona tu región.
+                      Selecciona tu región o toca el mapa.
                     </p>
                   {/if}
                 </div>
@@ -661,7 +654,7 @@
                     id="district"
                     name="district"
                     type="text"
-                    placeholder="Ej. Miraflores, Trujillo, Yanahuara"
+                    placeholder="Se completa desde el mapa o escríbelo"
                     bind:value={district}
                     aria-invalid={stepAttempted[2] && !districtOk
                       ? 'true'
@@ -675,12 +668,6 @@
                   {/if}
                 </div>
               </div>
-
-              <!-- Interactive Leaflet Map of Peru -->
-              <PeruMapPicker
-                selectedRegion={region}
-                onLocationPicked={handleMapLocation}
-              />
 
               <div>
                 <label
@@ -1050,19 +1037,32 @@
         </div>
 
         <div
-          class="rounded-[16px] border border-ink bg-ink p-5 text-white"
+          class="rounded-[16px] border border-brand-red-cta/20 bg-brand-red-soft/65 p-5 text-ink"
         >
-          <div class="flex items-center gap-2 text-brand-gold">
-            <ShieldCheck class="h-5 w-5" strokeWidth={2.2} />
-            <span class="font-display text-sm font-extrabold">
+          <div class="flex items-center gap-2 text-brand-red-deep">
+            <ShieldCheck class="h-5 w-5" strokeWidth={2.3} />
+            <span class="font-display text-base font-extrabold">
               Apoyo 70% y red separada
             </span>
           </div>
-          <p class="mt-2 mb-0 text-[13px] leading-relaxed text-white/85">
+          <p class="mt-2.5 mb-0 text-[13px] leading-relaxed text-ink-2">
             Conservas tu operador actual con un módem adicional que protege tu
-            POS. Caja Trujillo cubre el 70% mensual (y el 70% de instalación
-            inicial si aún no tienes internet).
+            POS y tu clave privada.
           </p>
+          <ul class="mt-3.5 mb-0 list-none space-y-2 p-0 text-xs font-medium text-ink-2">
+            <li class="flex items-start gap-2">
+              <Check class="mt-0.5 h-3.5 w-3.5 flex-none text-brand-red-deep" strokeWidth={2.8} />
+              <span>Caja Trujillo cubre el 70% de tu recibo mensual.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <Check class="mt-0.5 h-3.5 w-3.5 flex-none text-brand-red-deep" strokeWidth={2.8} />
+              <span>Si aún no tienes internet, cubrimos 70% de instalación inicial.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <Check class="mt-0.5 h-3.5 w-3.5 flex-none text-brand-red-deep" strokeWidth={2.8} />
+              <span>Cumplimiento estricto de la Ley N° 29733.</span>
+            </li>
+          </ul>
         </div>
       </div>
     </aside>
