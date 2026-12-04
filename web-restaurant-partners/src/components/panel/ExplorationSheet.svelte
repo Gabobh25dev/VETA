@@ -372,6 +372,7 @@
         if (!alive || !mapContainer) return
         resumen = resumenData
 
+        maplibregl.setWorkerUrl('/assets/maplibre-gl-worker.mjs')
         const map = new maplibregl.Map({
           container: mapContainer,
           style: createCartoLightStyle(true),

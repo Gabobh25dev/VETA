@@ -117,6 +117,7 @@
   onMount(() => {
     let alive = true
     if (mapContainer) {
+      maplibregl.setWorkerUrl('/assets/maplibre-gl-worker.mjs')
       const map = new maplibregl.Map({
         container: mapContainer,
         style: createCartoLightStyle(false),
