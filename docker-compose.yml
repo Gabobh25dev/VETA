@@ -15,7 +15,7 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-
+  
   api:
     build:
       context: ./backend
