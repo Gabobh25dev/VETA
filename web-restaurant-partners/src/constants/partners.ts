@@ -19,6 +19,7 @@ export interface BusinessCategoryMeta {
   shortLabel: string
   hint: string
   icon: CategoryIconKey
+  image: string
 }
 
 export interface PeruRegionMeta {
@@ -59,49 +60,57 @@ export const BUSINESS_CATEGORIES_META: BusinessCategoryMeta[] = [
     value: 'Restaurante / Menú',
     shortLabel: 'Restaurante',
     hint: 'Menú diario o carta',
-    icon: 'utensils'
+    icon: 'utensils',
+    image: '/assets/rubros/restaurante.jpg'
   },
   {
     value: 'Pollería',
     shortLabel: 'Pollería',
     hint: 'Brasas y parrillas',
-    icon: 'flame'
+    icon: 'flame',
+    image: '/assets/rubros/polleria.jpg'
   },
   {
     value: 'Cevichería / Marisquería',
     shortLabel: 'Cevichería',
     hint: 'Pescados y mariscos',
-    icon: 'fish'
+    icon: 'fish',
+    image: '/assets/rubros/cevicheria.jpg'
   },
   {
     value: 'Juguería / Sanguchería',
     shortLabel: 'Juguería',
     hint: 'Jugos y sánguches',
-    icon: 'cup-soda'
+    icon: 'cup-soda',
+    image: '/assets/rubros/jugueria.jpg'
   },
   {
     value: 'Cafetería / Fuente de soda',
     shortLabel: 'Cafetería',
     hint: 'Café y postres',
-    icon: 'coffee'
+    icon: 'coffee',
+    image: '/assets/rubros/cafeteria.jpg'
   },
   {
     value: 'Chifa / Comida rápida',
     shortLabel: 'Chifa / Fast',
     hint: 'Wok y comida rápida',
-    icon: 'soup'
+    icon: 'soup',
+    image: '/assets/rubros/chifa.jpg'
   },
   {
     value: 'Panadería / Pastelería',
     shortLabel: 'Panadería',
     hint: 'Panes y pastelería',
-    icon: 'croissant'
+    icon: 'croissant',
+    image: '/assets/rubros/panaderia.jpg'
   },
   {
     value: 'Otro negocio gastronómico',
     shortLabel: 'Otro local',
     hint: 'Gastronomía y salón',
-    icon: 'store'
+    icon: 'store',
+    image: '/assets/rubros/otro.jpg'
   }
 ]
 
