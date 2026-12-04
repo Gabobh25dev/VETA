@@ -624,11 +624,6 @@
           {/each}
         </div>
       </div>
-
-      <div class="mt-5 border-t border-line-soft pt-3.5 text-[11px] text-muted">
-        Datos internos simulados con fines de demostración para Inteligencia de
-        Negocios de Caja Trujillo.
-      </div>
     </section>
   </div>
 

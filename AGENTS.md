@@ -28,9 +28,24 @@ La estrategia se basa en **Wi-Fi gratuito patrocinado por Caja Trujillo** como c
 
 ### Frente 2: Restaurantes / Negocios Aliados (Modelo tipo Zoox/Purple + Afiliación tipo Rappi)
 - **Mecánica:** Los dueños de restaurantes, pollerías o juguerías se postulan voluntariamente mediante una web de afiliación B2B.
-- **Despliegue de bajo costo:** Se instala un equipo/portal cautivo gestionado montado **sobre el internet que el restaurante ya paga** (creando una red separada y segura para clientes que no expone la clave privada ni afecta su POS).
+- **Despliegue de bajo costo:** Se instala un equipo/portal cautivo gestionado montado **sobre el internet que el restaurante contrata y paga** (creando una red separada y segura para clientes que no expone la clave privada ni afecta su POS). Si el negocio no tiene internet, se afilia mediante una alianza con Claro (por conversar).
+- **Subvención:** Caja Trujillo paga el **70 %** del internet del restaurante desde el primer mes. El portal en la nube lo asume Caja Trujillo y queda fuera del cálculo de ROI del proyecto. Tampoco se cuentan la integración con RENIEC y el portal cautivo, el panel (alojado en Caja Trujillo) ni la revisión legal, porque los pone la Caja; el montaje del programa queda en S/ 1,500 (solo marketing: marca y lanzamiento). El gasto fijo del programa es de S/ 500 al mes (repuestos, reposición y movilidad); el técnico de soporte lo pondría Claro como partner (por confirmar).
+- **Cuenta y app:** El negocio abre una cuenta en Caja Trujillo, descarga la app y ahí recibe la subvención (condición por validar con el área legal).
+- **Beneficio en ahorro:** Tras 6 meses de convenio y si es rentable, acceso a un plazo fijo preferencial (tasa por definir). **No** ofrecer mejores tasas de crédito.
 - **Propuesta de valor para el restaurante:** Ofrece Wi-Fi gratis seguro para sus clientes + cartel brandeado + beneficio/subsidio parcial de Caja Trujillo.
 - **Doble ganancia para Caja Trujillo:** Se capta al **dueño del restaurante** como negocio aliado/prospecto y se captan los **datos con consentimiento de los clientes** que se conectan.
+
+### Equipos de referencia (opción B, sin cotización formal)
+- **Restaurante (aprox. S/ 374):** un router MikroTik hAP lite con portal cautivo, sin UPS.
+- **Zona de mercado (aprox. S/ 3,724):** router MikroTik hEX con portal, switch básico y 6 antenas TP-Link EAP110-Outdoor, sin UPS.
+- Falta probarlos (portal, separación del POS, cobertura, saturación) y confirmar la homologación MTC.
+
+### Expansión
+**Fase inicial:** 50 restaurantes y 3 zonas de mercado; la proyección sube a 70 y 90 restaurantes en los años 2 y 3.
+
+**Embudo base por restaurante (supuestos sin medir):** 100 clientes al día, 5 días por semana, 4 semanas (2,000 visitas, 500 personas distintas); 20 % usa el wifi y 20 % de ellos se registra con consentimiento = 20 registros nuevos al mes.
+
+Se empieza con mercados y restaurantes; otros rubros se evalúan solo cuando el modelo esté comprobado. Los números (cantidad de negocios, proyección) y el benchmark de Brasil, México y Colombia son clave para el jurado.
 
 ### Zonas / Enfoques Descartados (No proponer)
 - **Hospitales:** Descartados por riesgo ético y reputacional.
@@ -52,6 +67,12 @@ El consentimiento para **fines adicionales** (prospección comercial y evaluaci�
   4. **Derecho de Cancelación / Revocatoria:** Ofrecer un mecanismo visible para revocar el consentimiento en cualquier momento.
 - **Riesgos del reto:** Evitar criterios discriminatorios o inferencias sensibles automáticas. Las señales captadas indican oportunidad comercial, no elegibilidad ni aprobación crediticia automática.
 
+### Ubicación y banco de datos
+- La **ubicación es dato personal** (D.S. N° 016-2024-JUS): declararla en el consentimiento, tomarla solo del punto de acceso y mostrar mapas de calor agregados, sin rastrear personas.
+- El banco de datos de prospectos debe **ampliar su alcance** ante la Autoridad Nacional de Protección de Datos Personales, indicando en qué país y servicio se almacena.
+- Caja Trujillo debería ser la titular de los datos; si un tercero los capta, el consentimiento debe cubrir la transferencia.
+- El bucket público de R2 es solo para imágenes y marca; **nunca** datos de usuarios.
+
 ### Relación Empresa → Negocio (B2B — Asociación de Restaurantes)
 - La Ley 29733 protege a personas naturales, por lo que la relación empresa–empresa tiene menor fricción.
 - Para cubrir restaurantes que operan como persona natural con negocio (RUC 10), el formulario B2B incluye un check estándar de autorización de contacto comercial al enviar la solicitud voluntaria.
@@ -65,7 +86,7 @@ El consentimiento para **fines adicionales** (prospección comercial y evaluaci�
 - **Backend:** NestJS
 - **Base de datos:** PostgreSQL
 - **Almacenamiento (archivos/media):** Cloudflare R2 (URL pública del bucket: `https://caja-cdn.eddux.dev`)
-- **Infraestructura de internet / router físico:** Se verá después (no es parte del alcance inmediato del prototipo).
+- **Infraestructura de internet / router físico:** Hay equipos de referencia (sección 2), pero su instalación no es parte del alcance inmediato del prototipo.
 
 ### Página 1: Registro / Logueo de Usuario (Portal Cautivo Wi-Fi)
 - Experiencia pensada para conectarse directamente a la red `"Caja Trujillo Gratis"`.
