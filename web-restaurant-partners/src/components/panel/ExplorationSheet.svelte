@@ -71,6 +71,8 @@
   let showMarkets = $state(true)
   let showAgencies = $state(true)
   let showCoverage2h = $state(true)
+  let showCoveredInGap = $state(true)
+  let showBusinessesInGap = $state(false)
   let onlyWithin2h = $state(false)
   let showPolygons = $state(true)
   let heatmapMode = $state(false)
@@ -225,14 +227,22 @@
     setLayerVis('clients-heat', isClients)
     setLayerVis('clients-point', isClients)
 
-    // Net Opportunity (Businesses - Clients, <= 2h) layers
+    // Net Opportunity (Businesses - Clients, <= 2h) layers:
+    //  1) Emerald bubbles + numbers = Unserved commercial opportunity (Brecha real)
+    //  2) Blue circles = Zones ALREADY covered by Caja Trujillo clients (visually subtracted)
+    //  3) Optional muted businesses backdrop to compare directly
     setLayerVis('net-gap-heat', isNetGap)
+    setLayerVis('net-gap-covered', isNetGap && showCoveredInGap)
+    setLayerVis('net-gap-covered-label', isNetGap && showCoveredInGap)
     setLayerVis('net-gap-point', isNetGap)
+    setLayerVis('net-gap-label', isNetGap)
+    setLayerVis('restaurantes-point', (isDensity && showRestaurants && !heatmapMode) || (isNetGap && showBusinessesInGap))
+    setLayerVis('mercados-point', (isDensity && showMarkets && !heatmapMode) || (isNetGap && showBusinessesInGap))
 
     // 111 Agencies + 2h Coverage policy buffers
     setLayerVis('cobertura-2h-fill', showCoverage2h)
     setLayerVis('cobertura-2h-line', showCoverage2h)
-    setLayerVis('agencias-pin', showAgencies)
+    setLayerVis('agencias-pin', showAgencies && !isNetGap)
 
     // Administrative boundaries
     setLayerVis('dept-fill', showPolygons && !selectedDept && isDensity)
@@ -354,6 +364,7 @@
       'mercados-point',
       'agencias-pin',
       'clients-point',
+      'net-gap-covered',
       'net-gap-point'
     ]
 
@@ -490,8 +501,8 @@
         .addTo(map)
     })
 
-    // Net Opportunity cell popup
-    map.on('click', 'net-gap-point', (e) => {
+    // Already Covered Zone popup (Blue circle in Net Gap mode)
+    map.on('click', 'net-gap-covered', (e) => {
       const feature = e.features?.[0]
       if (!feature || feature.geometry.type !== 'Point') return
       const p = feature.properties ?? {}
@@ -500,13 +511,38 @@
         .setLngLat(feature.geometry.coordinates as [number, number])
         .setHTML(
           `<div style="font-family:'Work Sans',sans-serif;color:#1C1615;">
-            <div style="font-size:10px;font-weight:700;color:#0F6E56;text-transform:uppercase;">Zona de Oportunidad Neta (≤ 2h)</div>
-            <div style="font-size:14px;font-weight:700;margin-top:2px;">Brecha estimada: ${formatNumber(Number(p.brechaNeta))} pts</div>
+            <div style="font-size:10px;font-weight:700;color:#1B4D7A;text-transform:uppercase;">Zona ya cubierta por Caja Trujillo (simulado)</div>
+            <div style="font-size:14px;font-weight:700;margin-top:2px;">${p.agencia || 'Polo cubierto'}</div>
             <div style="font-size:12px;color:#3A302E;margin-top:6px;">
-              <strong>${formatNumber(Number(p.restaurantes))}</strong> restaurantes · <strong>${formatNumber(Number(p.mercados))}</strong> mercados<br/>
-              Clientes Caja actuales en zona: <strong>${formatNumber(Number(p.clientesActuales))}</strong>
+              Clientes actuales en zona: <strong>${formatNumber(Number(p.clientesActuales))}</strong><br/>
+              Negocios mapeados: <strong>${formatNumber(Number(p.negociosTotales))}</strong> (${formatNumber(Number(p.restaurantes))} rest · ${formatNumber(Number(p.mercados))} merc)
             </div>
-            <div style="margin-top:6px;padding-top:6px;border-top:1px solid #EAE2D9;font-size:11px;color:#574B48;">
+            <div style="display:inline-block;margin-top:7px;padding:3px 7px;border-radius:6px;background:#E8F1F8;color:#1B4D7A;font-size:11px;font-weight:700;">
+              Penetración estimada: ${p.penetracionPct}% (descontada de la brecha)
+            </div>
+          </div>`
+        )
+        .addTo(map)
+    })
+
+    // Net Opportunity pole popup (Emerald bubble)
+    map.on('click', 'net-gap-point', (e) => {
+      const feature = e.features?.[0]
+      if (!feature || feature.geometry.type !== 'Point') return
+      const p = feature.properties ?? {}
+      activePopup?.remove()
+      activePopup = new maplibregl.Popup({ offset: 14, maxWidth: '295px' })
+        .setLngLat(feature.geometry.coordinates as [number, number])
+        .setHTML(
+          `<div style="font-family:'Work Sans',sans-serif;color:#1C1615;">
+            <div style="font-size:10px;font-weight:700;color:#059669;text-transform:uppercase;">Oportunidad Neta · Brecha sin cubrir (≤ 2h)</div>
+            <div style="font-size:15px;font-weight:800;margin-top:2px;">${p.nombreZona || p.agencia} (${titleCaseEs(String(p.departamento || ''))})</div>
+            <div style="margin-top:7px;padding:7px 9px;border-radius:8px;background:#ECFDF5;border:1px solid #A7F3D0;font-size:12px;color:#065F46;">
+              <div><strong>${formatNumber(Number(p.negociosTotales))}</strong> negocios (${formatNumber(Number(p.restaurantes))} rest · ${formatNumber(Number(p.mercados))} merc)</div>
+              <div><strong>− ${formatNumber(Number(p.clientesActuales))}</strong> clientes Caja actuales (penetración ${p.penetracionPct}%)</div>
+              <div style="margin-top:4px;padding-top:4px;border-top:1px solid #A7F3D0;font-weight:800;">= +${formatNumber(Number(p.brechaNeta))} negocios potenciales libres</div>
+            </div>
+            <div style="margin-top:6px;font-size:11px;color:#574B48;">
               Atendible desde <strong>${p.agencia}</strong> (~${formatTravelDuration(Number(p.travelMinutes))}, ${p.modo})
             </div>
           </div>`
@@ -572,6 +608,8 @@
     void showMarkets
     void showAgencies
     void showCoverage2h
+    void showCoveredInGap
+    void showBusinessesInGap
     void showPolygons
     void heatmapMode
     void selectedDept
@@ -742,6 +780,10 @@
               type: 'geojson',
               data: netGapResult.geojson
             })
+            map.addSource('net-gap-covered-src', {
+              type: 'geojson',
+              data: netGapResult.coveredGeojson
+            })
             map.addSource('restaurantes', {
               type: 'geojson',
               data: restaurantesGeo,
@@ -832,7 +874,7 @@
               }
             })
 
-            // 2-hour policy coverage circles (Terrestrial vs Fluvial)
+            // 2-hour policy coverage circles (ultra-clean low opacity so overlapping cities never turn opaque)
             map.addLayer({
               id: 'cobertura-2h-fill',
               type: 'fill',
@@ -845,7 +887,7 @@
                   '#0D7D8C',
                   '#0F6E56'
                 ],
-                'fill-opacity': 0.1
+                'fill-opacity': 0.03
               }
             })
             map.addLayer({
@@ -860,9 +902,9 @@
                   '#0D7D8C',
                   '#0F6E56'
                 ],
-                'line-width': 1.2,
-                'line-dasharray': [3, 2],
-                'line-opacity': 0.65
+                'line-width': 1,
+                'line-dasharray': [3, 3],
+                'line-opacity': 0.42
               }
             })
 
@@ -1014,7 +1056,7 @@
               }
             })
 
-            // Mode 3: Net Opportunity (Businesses - Existing Clients, strictly <= 2h)
+            // Mode 3: Net Opportunity (Crystal-clear contrast: Blue = Already Covered, Emerald = Real Net Gap <= 2h)
             map.addLayer({
               id: 'net-gap-heat',
               type: 'heatmap',
@@ -1027,35 +1069,71 @@
                   ['linear'],
                   ['zoom'],
                   4,
-                  1.1,
+                  0.7,
                   12,
-                  2.6
+                  1.5
                 ],
                 'heatmap-radius': [
                   'interpolate',
                   ['linear'],
                   ['zoom'],
                   4,
-                  20,
+                  24,
                   12,
-                  36
+                  40
                 ],
-                'heatmap-opacity': 0.85,
+                'heatmap-opacity': 0.42,
                 'heatmap-color': [
                   'interpolate',
                   ['linear'],
                   ['heatmap-density'],
                   0,
-                  'rgba(15,110,86,0)',
-                  0.2,
-                  'rgba(16,185,129,0.45)',
-                  0.5,
-                  'rgba(247,184,40,0.78)',
-                  0.8,
-                  'rgba(217,20,22,0.9)',
+                  'rgba(5,150,105,0)',
+                  0.35,
+                  'rgba(16,185,129,0.42)',
+                  0.75,
+                  'rgba(5,150,105,0.72)',
                   1,
-                  '#7A080A'
+                  '#047857'
                 ]
+              }
+            })
+            map.addLayer({
+              id: 'net-gap-covered',
+              type: 'circle',
+              source: 'net-gap-covered-src',
+              layout: { visibility: 'none' },
+              paint: {
+                'circle-color': '#1B4D7A',
+                'circle-radius': [
+                  'interpolate',
+                  ['linear'],
+                  ['get', 'clientesActuales'],
+                  3,
+                  10,
+                  15,
+                  15,
+                  50,
+                  21
+                ],
+                'circle-stroke-color': '#FFFFFF',
+                'circle-stroke-width': 2,
+                'circle-opacity': 0.86
+              }
+            })
+            map.addLayer({
+              id: 'net-gap-covered-label',
+              type: 'symbol',
+              source: 'net-gap-covered-src',
+              layout: {
+                visibility: 'none',
+                'text-field': ['get', 'label'],
+                'text-font': ['Noto Sans Bold'],
+                'text-size': 9.5,
+                'text-allow-overlap': false
+              },
+              paint: {
+                'text-color': '#FFFFFF'
               }
             })
             map.addLayer({
@@ -1064,31 +1142,38 @@
               source: 'net-gap',
               layout: { visibility: 'none' },
               paint: {
-                'circle-color': [
-                  'interpolate',
-                  ['linear'],
-                  ['get', 'brechaNeta'],
-                  1,
-                  '#0F6E56',
-                  20,
-                  '#F7B828',
-                  80,
-                  '#D91416'
-                ],
+                'circle-color': '#059669',
                 'circle-radius': [
                   'interpolate',
                   ['linear'],
                   ['get', 'brechaNeta'],
-                  1,
-                  4,
-                  40,
-                  9,
-                  200,
-                  15
+                  10,
+                  12,
+                  80,
+                  18,
+                  300,
+                  24,
+                  1000,
+                  30
                 ],
-                'circle-stroke-color': '#1C1615',
-                'circle-stroke-width': 1.2,
-                'circle-opacity': 0.88
+                'circle-stroke-color': '#FFFFFF',
+                'circle-stroke-width': 2.2,
+                'circle-opacity': 0.94
+              }
+            })
+            map.addLayer({
+              id: 'net-gap-label',
+              type: 'symbol',
+              source: 'net-gap',
+              layout: {
+                visibility: 'none',
+                'text-field': ['get', 'label'],
+                'text-font': ['Noto Sans Bold'],
+                'text-size': 10.5,
+                'text-allow-overlap': true
+              },
+              paint: {
+                'text-color': '#FFFFFF'
               }
             })
 
@@ -1297,19 +1382,21 @@
       <div
         class="flex flex-wrap items-center gap-1.5 rounded-[12px] border border-line bg-surface/95 p-1.5 shadow-[0_4px_14px_rgba(28,22,21,0.08)] backdrop-blur-sm"
       >
-        <button
-          type="button"
-          onclick={() => (showAgencies = !showAgencies)}
-          class={[
-            'inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-xs font-bold transition-colors',
-            showAgencies
-              ? 'border-brand-red-cta bg-brand-red-soft text-brand-red-deep'
-              : 'border-line bg-surface text-muted hover:text-ink'
-          ]}
-        >
-          <Building2 class="h-3.5 w-3.5" />
-          <span>Agencias ({agenciesList.length || 111})</span>
-        </button>
+        {#if analysisMode !== 'net_gap'}
+          <button
+            type="button"
+            onclick={() => (showAgencies = !showAgencies)}
+            class={[
+              'inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-xs font-bold transition-colors',
+              showAgencies
+                ? 'border-brand-red-cta bg-brand-red-soft text-brand-red-deep'
+                : 'border-line bg-surface text-muted hover:text-ink'
+            ]}
+          >
+            <Building2 class="h-3.5 w-3.5" />
+            <span>Agencias ({agenciesList.length || 111})</span>
+          </button>
+        {/if}
 
         <button
           type="button"
@@ -1322,8 +1409,37 @@
           ]}
         >
           <Radar class="h-3.5 w-3.5" />
-          <span>Cobertura 2h</span>
+          <span>Límite 2h</span>
         </button>
+
+        {#if analysisMode === 'net_gap'}
+          <button
+            type="button"
+            onclick={() => (showCoveredInGap = !showCoveredInGap)}
+            class={[
+              'inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-xs font-bold transition-colors',
+              showCoveredInGap
+                ? 'border-[#1B4D7A] bg-[#E8F1F8] text-[#1B4D7A]'
+                : 'border-line bg-surface text-muted hover:text-ink'
+            ]}
+          >
+            <span>Ya cubierto por Caja (azul)</span>
+          </button>
+
+          <button
+            type="button"
+            onclick={() => (showBusinessesInGap = !showBusinessesInGap)}
+            class={[
+              'inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-xs font-bold transition-colors',
+              showBusinessesInGap
+                ? 'border-brand-red-cta bg-brand-red-soft text-brand-red-deep'
+                : 'border-line bg-surface text-muted hover:text-ink'
+            ]}
+          >
+            <Utensils class="h-3.5 w-3.5" />
+            <span>Ver comercios base</span>
+          </button>
+        {/if}
 
         {#if analysisMode === 'density'}
           <button
@@ -1403,7 +1519,7 @@
     <div
       class="pointer-events-none absolute bottom-3 left-3 z-10 flex max-w-[calc(100%-64px)] flex-wrap items-center gap-x-3.5 gap-y-1.5 rounded-[10px] border border-line bg-surface/95 px-3 py-2 text-[11px] font-semibold text-ink shadow-sm"
     >
-      {#if showAgencies}
+      {#if showAgencies && analysisMode !== 'net_gap'}
         <span class="inline-flex items-center gap-1.5">
           <img
             src="/assets/logo-caja-trujillo.png"
@@ -1445,9 +1561,15 @@
         </span>
       {:else}
         <span class="inline-flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-full bg-ok"></span>
-          Oportunidad Neta (Negocios − Clientes, ≤ 2h)
+          <span class="h-3 w-3 rounded-full border-2 border-white bg-[#059669] shadow-xs"></span>
+          Brecha / Oportunidad real (hay negocios, faltan clientes Caja ≤ 2h)
         </span>
+        {#if showCoveredInGap}
+          <span class="inline-flex items-center gap-1.5">
+            <span class="h-3 w-3 rounded-full border-2 border-white bg-[#1B4D7A] shadow-xs"></span>
+            Ya cubierto por Caja Trujillo (descontado)
+          </span>
+        {/if}
       {/if}
     </div>
 
@@ -1602,11 +1724,30 @@
     <!-- Scrollable Ranking Table -->
     <div class="flex-1 overflow-y-auto p-3 sm:p-4">
       {#if analysisMode === 'net_gap' && netOpportunity}
+        <!-- Crystal-clear subtraction equation summary -->
+        <div class="mb-3 rounded-[10px] border border-line bg-canvas p-3 text-xs">
+          <div class="font-bold text-ink">Cálculo de brecha (dentro de ≤ 2h)</div>
+          <div class="mt-2 space-y-1 text-[11px] tabular-nums">
+            <div class="flex justify-between">
+              <span class="text-muted">Negocios dentro de cobertura ≤ 2h</span>
+              <strong class="text-ink">{formatNumber(netOpportunity.totals.negociosEnCobertura)}</strong>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-[#1B4D7A] font-semibold">− Zonas ya cubiertas (azul)</span>
+              <strong class="text-[#1B4D7A]">{netOpportunity.totals.polosCubiertos} polos ({formatNumber(netOpportunity.totals.clientesActuales)} cli)</strong>
+            </div>
+            <div class="flex justify-between border-t border-line-soft pt-1 font-bold text-[#059669]">
+              <span>= Polos con oportunidad real (verde)</span>
+              <span>{netOpportunity.totals.polosOportunidad} polos (+{formatNumber(netOpportunity.totals.negociosSinCubrir)})</span>
+            </div>
+          </div>
+        </div>
+
         <div
           class="mb-2 flex items-center justify-between px-1 text-[11px] font-bold tracking-wide text-muted uppercase"
         >
-          <span>Zonas de mayor brecha ({netOpportunity.topZones.length})</span>
-          <span>Brecha neta</span>
+          <span>Polos de mayor brecha ({netOpportunity.topZones.length})</span>
+          <span>Sin cubrir</span>
         </div>
 
         <div class="space-y-1.5">
@@ -1617,15 +1758,15 @@
             )}
             <button
               type="button"
-              onclick={() => focusPoint(zone.lon, zone.lat, 12)}
+              onclick={() => focusPoint(zone.lon, zone.lat, 12.2)}
               class="w-full rounded-[8px] border border-transparent px-2.5 py-2 text-left transition-colors hover:border-line hover:bg-canvas"
             >
               <div class="flex items-baseline justify-between gap-2">
                 <span class="truncate text-xs font-bold text-ink">
-                  {zone.agencia}
+                  {zone.nombreZona} · {titleCaseEs(zone.departamento)}
                 </span>
                 <span
-                  class="shrink-0 text-xs font-extrabold text-ok tabular-nums"
+                  class="shrink-0 text-xs font-extrabold text-[#059669] tabular-nums"
                 >
                   +{formatNumber(zone.brechaNeta)}
                 </span>
@@ -1634,19 +1775,17 @@
                 class="mt-1 flex items-center justify-between gap-2 text-[11px] text-muted tabular-nums"
               >
                 <span class="truncate">
-                  {titleCaseEs(zone.departamento)} · {zone.modo} (~{formatTravelDuration(
-                    zone.travelMinutes
-                  )})
+                  {zone.negociosTotales} negocios · {zone.clientesActuales} cli Caja ({zone.penetracionPct}%)
                 </span>
                 <span class="shrink-0">
-                  {zone.restaurantes} rest · {zone.mercados} merc · {zone.clientesActuales} cli
+                  ~{formatTravelDuration(zone.travelMinutes)}
                 </span>
               </div>
               <div
                 class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-surface-warm"
               >
                 <div
-                  class="h-full rounded-full bg-ok"
+                  class="h-full rounded-full bg-[#059669]"
                   style={`width: ${pct}%`}
                 ></div>
               </div>

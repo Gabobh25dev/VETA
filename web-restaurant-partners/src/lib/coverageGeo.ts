@@ -328,15 +328,26 @@ export function buildFallbackExistingClientsGeoJson(
 
 export interface NetOpportunitySummary {
   geojson: SimplePointCollection
+  coveredGeojson: SimplePointCollection
+  totals: {
+    negociosEnCobertura: number
+    clientesActuales: number
+    negociosSinCubrir: number
+    polosOportunidad: number
+    polosCubiertos: number
+  }
   topZones: Array<{
     key: string
+    nombreZona: string
     departamento: string
     agencia: string
     modo: 'Fluvial' | 'Terrestre'
     travelMinutes: number
     restaurantes: number
     mercados: number
+    negociosTotales: number
     clientesActuales: number
+    penetracionPct: number
     brechaNeta: number
     lon: number
     lat: number
@@ -344,8 +355,10 @@ export interface NetOpportunitySummary {
 }
 
 /**
- * Computes Net Commercial Opportunity = (Restaurants + Weighted Markets) - Existing Caja Trujillo Clients,
- * strictly intersected with the <= 2h agency coverage policy.
+ * Computes Net Commercial Opportunity = (Commercial Density within <= 2h) - (Existing Caja Trujillo Clients).
+ * Produces two crystal-clear layers so users immediately see:
+ *  1) `coveredGeojson` (Blue): zones where Caja Trujillo ALREADY has strong client presence (subtracted out)
+ *  2) `geojson` (Emerald): high-density commercial poles within <= 2h with LOW/ZERO Caja Trujillo penetration (the real Net Gap)
  */
 export function computeNetOpportunity(
   restaurants: SimplePointFeature[],
@@ -353,7 +366,8 @@ export function computeNetOpportunity(
   existingClients: SimplePointFeature[],
   agencies: AgencyFeature[]
 ): NetOpportunitySummary {
-  const CELL_DEG = 0.045 // ~5 km grid cells
+  // ~12 km urban corridor grid so national view shows clear commercial poles instead of 1,500 overlapping dots
+  const CELL_DEG = 0.11
 
   const cells = new Map<
     string,
@@ -421,20 +435,35 @@ export function computeNetOpportunity(
     }
   }
 
+  let validClientsCount = 0
   for (const f of existingClients) {
     const [lon, lat] = f.geometry.coordinates
-    // Only count existing clients that comply with the <= 2h agency rule
     const cov = evaluateAgencyCoverage(lon, lat, agencies)
     if (!cov || !cov.withinPolicy) continue
+    validClientsCount += 1
+
     const k = keyFor(lon, lat)
-    const c = cells.get(k)
-    if (c) {
-      c.clientes += 1
+    let c = cells.get(k)
+    if (!c) {
+      c = {
+        sumLon: lon,
+        sumLat: lat,
+        count: 1,
+        restaurantes: 0,
+        mercados: 0,
+        clientes: 0,
+        departamento: String(f.properties?.departamento || cov.agencyDepartment)
+      }
+      cells.set(k, c)
     }
+    c.clientes += 1
   }
 
-  const features: SimplePointFeature[] = []
+  const gapFeatures: SimplePointFeature[] = []
+  const coveredFeatures: SimplePointFeature[] = []
   const zones: NetOpportunitySummary['topZones'] = []
+  let negociosEnCobertura = 0
+  let negociosSinCubrir = 0
 
   for (const [key, c] of cells.entries()) {
     const lon = c.sumLon / c.count
@@ -442,52 +471,111 @@ export function computeNetOpportunity(
     const coverage = evaluateAgencyCoverage(lon, lat, agencies)
     if (!coverage || !coverage.withinPolicy) continue
 
-    // Commercial demand minus existing client saturation (areas already covered by Caja Trujillo clients are subtracted out)
-    const demandaBruta = c.restaurantes + c.mercados * 5
-    const brechaNeta = Math.max(0, Math.round(demandaBruta - c.clientes * 12))
-    if (brechaNeta <= 0) continue
+    const negociosTotales = c.restaurantes + c.mercados
+    negociosEnCobertura += negociosTotales
 
-    const weight = Math.min(1, Math.max(0.12, Math.log1p(brechaNeta) / 5.5))
+    // Each existing client represents ~15 covered SMEs/business units in the corridor for contrast clarity
+    const coberturaEstimada = c.clientes * 15
+    const penetracionPct =
+      negociosTotales > 0
+        ? Math.min(100, Math.round((coberturaEstimada / negociosTotales) * 100))
+        : c.clientes > 0
+          ? 100
+          : 0
+    const brechaNeta = Math.max(0, negociosTotales - coberturaEstimada)
 
-    features.push({
-      type: 'Feature',
-      properties: {
-        brechaNeta,
-        weight,
-        restaurantes: c.restaurantes,
-        mercados: c.mercados,
-        clientesActuales: c.clientes,
+    // 1. Zones where Caja Trujillo already has active simulated clients -> show on Covered (Blue) layer
+    if (c.clientes >= 3) {
+      coveredFeatures.push({
+        type: 'Feature',
+        properties: {
+          clientesActuales: c.clientes,
+          negociosTotales,
+          restaurantes: c.restaurantes,
+          mercados: c.mercados,
+          penetracionPct,
+          agencia: coverage.agencyName,
+          departamento: c.departamento || coverage.agencyDepartment,
+          label: `${c.clientes} cli`
+        },
+        geometry: {
+          type: 'Point',
+          coordinates: [Number(lon.toFixed(5)), Number(lat.toFixed(5))]
+        }
+      })
+    }
+
+    // 2. Real Net Opportunity Poles: significant business density (>= 12 businesses or >= 2 markets)
+    //    AND low Caja Trujillo penetration (penetracionPct < 45% and brechaNeta >= 10)
+    if (
+      (negociosTotales >= 12 || c.mercados >= 2) &&
+      penetracionPct < 45 &&
+      brechaNeta >= 10
+    ) {
+      negociosSinCubrir += brechaNeta
+      const weight = Math.min(1, Math.max(0.2, Math.log1p(brechaNeta) / 6.2))
+      const label =
+        brechaNeta >= 1000
+          ? `+${(brechaNeta / 1000).toFixed(1)}k`
+          : `+${brechaNeta}`
+
+      const nombreZona = coverage.agencyName.replace(/^Agencia\s+/i, '')
+
+      gapFeatures.push({
+        type: 'Feature',
+        properties: {
+          nombreZona,
+          brechaNeta,
+          label,
+          weight,
+          negociosTotales,
+          restaurantes: c.restaurantes,
+          mercados: c.mercados,
+          clientesActuales: c.clientes,
+          penetracionPct,
+          agencia: coverage.agencyName,
+          modo: coverage.mode,
+          travelMinutes: coverage.travelMinutes,
+          departamento: c.departamento || coverage.agencyDepartment
+        },
+        geometry: {
+          type: 'Point',
+          coordinates: [Number(lon.toFixed(5)), Number(lat.toFixed(5))]
+        }
+      })
+
+      zones.push({
+        key,
+        nombreZona,
+        departamento: c.departamento || coverage.agencyDepartment,
         agencia: coverage.agencyName,
         modo: coverage.mode,
         travelMinutes: coverage.travelMinutes,
-        departamento: c.departamento || coverage.agencyDepartment
-      },
-      geometry: {
-        type: 'Point',
-        coordinates: [Number(lon.toFixed(5)), Number(lat.toFixed(5))]
-      }
-    })
-
-    zones.push({
-      key,
-      departamento: c.departamento || coverage.agencyDepartment,
-      agencia: coverage.agencyName,
-      modo: coverage.mode,
-      travelMinutes: coverage.travelMinutes,
-      restaurantes: c.restaurantes,
-      mercados: c.mercados,
-      clientesActuales: c.clientes,
-      brechaNeta,
-      lon,
-      lat
-    })
+        restaurantes: c.restaurantes,
+        mercados: c.mercados,
+        negociosTotales,
+        clientesActuales: c.clientes,
+        penetracionPct,
+        brechaNeta,
+        lon,
+        lat
+      })
+    }
   }
 
   zones.sort((a, b) => b.brechaNeta - a.brechaNeta)
 
   return {
-    geojson: { type: 'FeatureCollection', features },
-    topZones: zones.slice(0, 18)
+    geojson: { type: 'FeatureCollection', features: gapFeatures },
+    coveredGeojson: { type: 'FeatureCollection', features: coveredFeatures },
+    totals: {
+      negociosEnCobertura,
+      clientesActuales: validClientsCount,
+      negociosSinCubrir,
+      polosOportunidad: gapFeatures.length,
+      polosCubiertos: coveredFeatures.length
+    },
+    topZones: zones.slice(0, 24)
   }
 }
 
