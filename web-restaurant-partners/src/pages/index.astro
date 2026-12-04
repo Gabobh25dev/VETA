@@ -8,7 +8,7 @@ import { PARTNER_FAQS } from '@/constants/partners'
 
 <BaseLayout
   title='Restaurantes Aliados · Wi-Fi Gratis Caja Trujillo'
-  description='Ofrece Wi-Fi gratis en tu restaurante en cualquier región del Perú con un nuevo módem en red separada sobre tu proveedor actual. Caja Trujillo paga el 70% de tu recibo de internet.'
+  description='Ofrece Wi-Fi gratis en tu restaurante en cualquier región del Perú con un nuevo módem en red separada sobre tu proveedor actual. Caja Trujillo financia el 70% de tu recibo de internet.'
 >
   <SiteHeader client:load />
 
@@ -47,7 +47,7 @@ import { PARTNER_FAQS } from '@/constants/partners'
         <h1
           class='m-0 font-display text-[38px] leading-[1.03] font-extrabold text-white sm:text-[56px] lg:text-[64px]'
         >
-          Wi-Fi gratis para tus clientes. Pagamos el 70% de tu recibo de internet.
+          Wi-Fi gratis para tus clientes. <span class='gold-highlight-hover'>Financiamos el 70%</span> de tu recibo de internet.
         </h1>
 
         <p class='mt-6 mb-0 max-w-[50ch] text-lg leading-relaxed text-white/95 sm:text-xl'>
@@ -202,93 +202,359 @@ import { PARTNER_FAQS } from '@/constants/partners'
       </div>
     </section>
 
-    <!-- SECTION 3: THREE EDITORIAL PHOTO STORIES (Clean typography, ZERO icon tiles!) -->
-    <section class='bg-surface py-24 sm:py-32'>
-      <div class='mx-auto max-w-6xl space-y-24 px-5 sm:space-y-32 sm:px-8'>
-        <!-- Story 1: POS & Private Password Protection -->
-        <div class='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16'>
-          <div class='photo-frame rounded-[16px] border border-line lg:col-span-6'>
+    <!-- SECTION 3: PASOS PARA AFILIARTE (Rojo institucional Caja Trujillo + Botón blanco grande al registro oficial) -->
+    <section
+      id='pasos'
+      class='border-t-4 border-brand-gold text-white py-24 sm:py-28'
+      style='background: linear-gradient(155deg, #D91416 0%, #B80F12 65%, #9B0B0E 100%);'
+    >
+      <div class='mx-auto max-w-6xl px-5 sm:px-8'>
+        <div class='grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16'>
+          <!-- Left: Editorial 4-step journey in crisp white & brand gold -->
+          <div class='lg:col-span-7'>
+            <h2
+              class='m-0 font-display text-3xl leading-[1.08] font-extrabold text-white sm:text-5xl'
+            >
+              Pasos para afiliar tu restaurante
+            </h2>
+            <p class='mt-4 mb-0 max-w-[54ch] text-base leading-relaxed text-white/90 sm:text-lg'>
+              En cuatro pasos claros activas el Wi-Fi gratuito en tu salón y
+              empiezas a recibir tu subvención mensual directo en tu cuenta Caja Trujillo.
+            </p>
+
+            <ol class='mt-10 mb-0 list-none divide-y divide-white/20 border-y border-white/25 p-0'>
+              <li class='grid grid-cols-[44px_1fr] gap-4 py-6 sm:grid-cols-[56px_1fr]'>
+                <span class='font-display text-2xl leading-none font-extrabold text-brand-gold tabular-nums sm:text-3xl'>
+                  01
+                </span>
+                <div>
+                  <h3 class='m-0 font-display text-lg font-extrabold text-white sm:text-xl'>
+                    Envía tu postulación
+                  </h3>
+                  <p class='mt-1.5 mb-0 text-[15px] leading-relaxed text-white/85'>
+                    Completa los datos de tu local y ubica tu restaurante en el
+                    mapa en menos de 2 minutos.
+                  </p>
+                </div>
+              </li>
+
+              <li class='grid grid-cols-[44px_1fr] gap-4 py-6 sm:grid-cols-[56px_1fr]'>
+                <span class='font-display text-2xl leading-none font-extrabold text-brand-gold tabular-nums sm:text-3xl'>
+                  02
+                </span>
+                <div>
+                  <h3 class='m-0 font-display text-lg font-extrabold text-white sm:text-xl'>
+                    Abre tu cuenta y descarga la app de Caja Trujillo
+                  </h3>
+                  <p class='mt-1.5 mb-0 text-[15px] leading-relaxed text-white/85'>
+                    El abono mensual de tu subvención de internet se realiza
+                    directamente en tu cuenta de ahorros a través del aplicativo
+                    oficial de Caja Trujillo.
+                  </p>
+                  <div class='mt-4'>
+                    <a
+                      href='https://www.cajatrujillo.com.pe/canaleselectronicos_aplicativomovil.html'
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      class='group inline-flex items-center gap-2.5 rounded-[14px] bg-white px-6 py-3.5 text-sm font-extrabold text-brand-red-deep no-underline shadow-[0_12px_28px_rgba(28,22,21,0.22)] transition-colors hover:bg-brand-gold hover:text-ink focus-visible:outline-white sm:text-[15px]'
+                    >
+                      <span>Ir al registro oficial de Caja Trujillo</span>
+                      <svg
+                        width='18'
+                        height='18'
+                        viewBox='0 0 24 24'
+                        fill='none'
+                        stroke='currentColor'
+                        stroke-width='2.5'
+                        stroke-linecap='round'
+                        stroke-linejoin='round'
+                        class='transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                        aria-hidden='true'
+                      >
+                        <path d='M7 17 17 7'></path>
+                        <path d='M7 7h10v10'></path>
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </li>
+
+              <li class='grid grid-cols-[44px_1fr] gap-4 py-6 sm:grid-cols-[56px_1fr]'>
+                <span class='font-display text-2xl leading-none font-extrabold text-brand-gold tabular-nums sm:text-3xl'>
+                  03
+                </span>
+                <div>
+                  <h3 class='m-0 font-display text-lg font-extrabold text-white sm:text-xl'>
+                    Validación de cobertura (≤ 2h) e instalación
+                  </h3>
+                  <p class='mt-1.5 mb-0 text-[15px] leading-relaxed text-white/85'>
+                    Confirmamos que tu negocio esté dentro del radio de atención
+                    de una de nuestras 111 agencias e instalamos el router con
+                    red separada — o coordinamos tu alta nueva con
+                    <a
+                      href='https://www.claro.com.pe/empresas/'
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      class='font-bold text-brand-gold underline transition-opacity hover:opacity-85'
+                    >Claro y 10% de descuento total adicional</a>.
+                  </p>
+                </div>
+              </li>
+
+              <li class='grid grid-cols-[44px_1fr] gap-4 py-6 sm:grid-cols-[56px_1fr]'>
+                <span class='font-display text-2xl leading-none font-extrabold text-brand-gold tabular-nums sm:text-3xl'>
+                  04
+                </span>
+                <div>
+                  <h3 class='m-0 font-display text-lg font-extrabold text-white sm:text-xl'>
+                    Activa tu Wi-Fi Aliado y acumula beneficios
+                  </h3>
+                  <p class='mt-1.5 mb-0 text-[15px] leading-relaxed text-white/85'>
+                    Tus clientes navegan gratis con señalética brandeada en tus
+                    mesas y al cumplir 6 meses accedes a tasa preferencial en
+                    ahorro pasivo / Depósito a Plazo Fijo.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Right: Clickable Claro Card + Postular mi restaurante CTA -->
+          <div class='flex flex-col gap-5 lg:col-span-5'>
+            <a
+              href='https://www.claro.com.pe/empresas/'
+              target='_blank'
+              rel='noopener noreferrer'
+              class='photo-frame group block overflow-hidden rounded-[16px] bg-surface text-ink no-underline shadow-[0_20px_48px_rgba(28,22,21,0.26)] transition-transform duration-200 hover:-translate-y-0.5'
+            >
+              <img
+                src='/assets/convenio-claro-router.jpg'
+                alt='Router Wi-Fi blanco de doble antena instalado de forma ordenada sobre una repisa de madera en un restaurante peruano'
+                width='1408'
+                height='768'
+                loading='lazy'
+                class='block aspect-[16/10] w-full object-cover'
+              />
+              <div class='border-t border-line p-5'>
+                <div class='flex items-center justify-between gap-3'>
+                  <div class='flex items-center gap-2.5'>
+                    <span class='inline-flex items-center rounded-[8px] bg-brand-red-cta px-2.5 py-1'>
+                      <img
+                        src='/assets/logo-caja-trujillo.png'
+                        alt='Caja Trujillo'
+                        width='84'
+                        height='29'
+                        class='block h-4 w-auto'
+                      />
+                    </span>
+                    <span class='text-xs font-extrabold text-muted'>+</span>
+                    <img
+                      src='/assets/logo-claro.svg'
+                      alt='Claro'
+                      width='32'
+                      height='32'
+                      class='h-8 w-8 rounded-full'
+                    />
+                    <span class='text-xs font-extrabold text-brand-red-deep'>
+                      Convenio alta nueva
+                    </span>
+                  </div>
+                  <svg
+                    width='16'
+                    height='16'
+                    viewBox='0 0 24 24'
+                    fill='none'
+                    stroke='currentColor'
+                    stroke-width='2.4'
+                    stroke-linecap='round'
+                    stroke-linejoin='round'
+                    class='flex-none text-brand-red-deep transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5'
+                    aria-hidden='true'
+                  >
+                    <path d='M7 17 17 7'></path>
+                    <path d='M7 7h10v10'></path>
+                  </svg>
+                </div>
+                <p class='mt-3 mb-0 text-sm leading-relaxed text-ink-2'>
+                  ¿Aún no tienes servicio de internet en tu local? Al afiliarte
+                  con <strong class='font-bold text-ink'>Claro</strong> desde
+                  nuestro formulario obtienes un
+                  <strong class='font-bold text-brand-red-deep'>10% de descuento adicional en total</strong>,
+                  sumado al apoyo del 70% y al equipo gestionado sin costo.
+                </p>
+                <span class='mt-3 inline-block text-xs font-extrabold text-brand-red-deep underline'>
+                  Ver planes de Claro Empresas Perú
+                </span>
+              </div>
+            </a>
+
+            <!-- Primary Postular CTA placed right below Claro card -->
+            <a
+              href='/afiliacion'
+              class='group inline-flex w-full items-center justify-center gap-3 rounded-[14px] bg-brand-gold px-8 py-4.5 text-base font-extrabold text-ink no-underline shadow-[0_16px_36px_rgba(28,22,21,0.24)] transition-colors hover:bg-white hover:text-brand-red-deep focus-visible:outline-white sm:text-lg'
+            >
+              <span>Postular mi restaurante</span>
+              <svg
+                width='18'
+                height='18'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2.5'
+                stroke-linecap='round'
+                stroke-linejoin='round'
+                class='transition-transform duration-150 group-hover:translate-x-0.5'
+                aria-hidden='true'
+              >
+                <path d='M5 12h14'></path>
+                <path d='m12 5 7 7-7 7'></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BENEFICIO PRINCIPAL (Gran protagonismo: +0.5% ahorro pasivo + requisito 6 meses) -->
+    <section id='beneficios' class='border-b border-line bg-canvas py-24 sm:py-28'>
+      <div class='mx-auto max-w-6xl px-5 sm:px-8'>
+        <div class='grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16'>
+          <div class='photo-frame rounded-[18px] border border-line bg-surface shadow-[0_20px_48px_rgba(28,22,21,0.08)] lg:col-span-6'>
             <img
-              src='/assets/dueno-pos-seguro.jpg'
-              alt='Dueño de restaurante peruano cobrando con tarjeta en un terminal POS en su barra de madera'
+              src='/assets/app-ahorro-caja.jpg'
+              alt='Dueña de restaurante peruano revisando su abono mensual y ahorros desde su celular en la barra de su local'
               width='1408'
               height='768'
               loading='lazy'
-              class='block aspect-[16/11] w-full object-cover'
+              class='block aspect-[4/3] w-full object-cover'
             />
           </div>
 
           <div class='lg:col-span-6'>
+            <div class='mb-4 inline-flex flex-wrap items-center gap-3'>
+              <span
+                class='inline-flex items-center rounded-[8px] bg-brand-red-cta px-3 py-1.5'
+              >
+                <img
+                  src='/assets/logo-caja-trujillo.png'
+                  alt='Caja Trujillo'
+                  width='104'
+                  height='36'
+                  class='block h-5 w-auto'
+                />
+              </span>
+              <span class='text-xs font-extrabold tracking-wide text-ok uppercase'>
+                Beneficio exclusivo de ahorro pasivo
+              </span>
+            </div>
+
             <h2
-              class='m-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
+              class='m-0 font-display text-3xl leading-[1.08] font-extrabold text-ink sm:text-[44px]'
             >
-              Tu POS y tu clave privada nunca se exponen
+              Abono mensual directo y <span class='gold-highlight-hover'>mejor tasa</span> en tu ahorro pasivo
             </h2>
 
-            <p class='mt-4 mb-0 max-w-[50ch] text-base leading-relaxed text-muted sm:text-lg'>
+            <p class='mt-4 mb-0 max-w-[52ch] text-base leading-relaxed text-muted sm:text-lg'>
+              Cada mes depositamos el 70% de tu recibo de internet directamente
+              en tu <strong class='font-semibold text-ink'>cuenta de ahorros Caja Trujillo</strong>,
+              y premiamos tu permanencia en el programa con una tasa superior
+              en tus ahorros.
+            </p>
+
+            <!-- High-visibility Benefit vs. Requirement Grid -->
+            <div class='mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2'>
+              <div class='rounded-[16px] border-2 border-brand-red-cta bg-surface p-5 shadow-[0_12px_28px_rgba(217,20,22,0.08)]'>
+                <span class='block text-xs font-extrabold tracking-wide text-brand-red-deep uppercase'>
+                  Tu beneficio financiero
+                </span>
+                <span class='mt-2 block font-display text-4xl leading-none font-extrabold text-brand-red-cta tabular-nums sm:text-5xl'>
+                  +0.5%
+                </span>
+                <p class='mt-2.5 mb-0 text-sm leading-snug font-semibold text-ink'>
+                  Tasa preferencial adicional en tu ahorro pasivo o Depósito a
+                  Plazo Fijo sobre el tarifario regular.
+                </p>
+              </div>
+
+              <div class='rounded-[16px] border-2 border-brand-gold bg-gold-soft/75 p-5'>
+                <span class='block text-xs font-extrabold tracking-wide text-gold-deep uppercase'>
+                  Requisito único
+                </span>
+                <span class='mt-2 block font-display text-4xl leading-none font-extrabold text-ink tabular-nums sm:text-5xl'>
+                  6 meses
+                </span>
+                <p class='mt-2.5 mb-0 text-sm leading-snug font-semibold text-ink-2'>
+                  De afiliación activa con tu cuenta Caja Trujillo y el Wi-Fi
+                  Aliado operando en tu restaurante.
+                </p>
+              </div>
+            </div>
+
+            <!-- Included Operational Extras -->
+            <div class='mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-line pt-4 text-sm text-ink-2'>
+              <span>
+                <strong class='font-bold text-ink'>Incluido sin costo:</strong>
+                router gestionado y cartel acrílico
+              </span>
+              <a
+                href='https://www.claro.com.pe/empresas/'
+                target='_blank'
+                rel='noopener noreferrer'
+                class='font-bold text-brand-red-deep underline'
+              >
+                Alta nueva con Claro (+10% desc. total)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4B: TWO SUPPORTING OPERATIONAL BENEFITS (Secondary rank below the main benefit) -->
+    <section class='bg-surface py-16 sm:py-20'>
+      <div class='mx-auto max-w-6xl px-5 sm:px-8'>
+        <div class='grid grid-cols-1 gap-8 md:grid-cols-2 lg:gap-10'>
+          <article class='flex flex-col'>
+            <div class='photo-frame rounded-[14px] border border-line'>
+              <img
+                src='/assets/dueno-pos-seguro.jpg'
+                alt='Dueño de restaurante peruano cobrando con tarjeta en un terminal POS en su barra de madera'
+                width='1408'
+                height='768'
+                loading='lazy'
+                class='block aspect-[16/10] w-full object-cover'
+              />
+            </div>
+            <h3 class='mt-5 mb-0 font-display text-xl leading-snug font-extrabold text-ink sm:text-2xl'>
+              Tu POS y tu clave privada nunca se exponen
+            </h3>
+            <p class='mt-2 mb-0 text-[15px] leading-relaxed text-muted'>
               Cada vez que compartes la contraseña de tu local, saturas tu caja
               y arriesgas tus equipos. Con el módem adicional, tus ventas siguen
               operando aparte sin que nadie necesite tu clave.
             </p>
-          </div>
-        </div>
+          </article>
 
-        <!-- Story 2: Better Dining Experience for Customers -->
-        <div class='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16'>
-          <div class='order-2 lg:order-1 lg:col-span-6'>
-            <h2
-              class='m-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
-            >
+          <article class='flex flex-col'>
+            <div class='photo-frame rounded-[14px] border border-line'>
+              <img
+                src='/assets/clientes-cevicheria-mesa.jpg'
+                alt='Tres amigos en una cevichería luminosa del Perú compartiendo ceviche, chicha morada y revisando un celular en la mesa'
+                width='1408'
+                height='768'
+                loading='lazy'
+                class='block aspect-[16/10] w-full object-cover'
+              />
+            </div>
+            <h3 class='mt-5 mb-0 font-display text-xl leading-snug font-extrabold text-ink sm:text-2xl'>
               Tus comensales se conectan al instante y disfrutan más tu salón
-            </h2>
-
-            <p class='mt-4 mb-0 max-w-[50ch] text-base leading-relaxed text-muted sm:text-lg'>
+            </h3>
+            <p class='mt-2 mb-0 text-[15px] leading-relaxed text-muted'>
               Sin interrumpir a tus mozos pidiendo contraseñas. Tus clientes
               ven la red gratuita, aceptan las condiciones bajo la Ley N° 29733
               y navegan cómodos mientras disfrutan tu carta.
             </p>
-          </div>
-
-          <div class='photo-frame order-1 rounded-[16px] border border-line lg:order-2 lg:col-span-6'>
-            <img
-              src='/assets/clientes-cevicheria-mesa.jpg'
-              alt='Tres amigos en una cevichería luminosa del Perú compartiendo ceviche, chicha morada y revisando un celular en la mesa'
-              width='1408'
-              height='768'
-              loading='lazy'
-              class='block aspect-[16/11] w-full object-cover'
-            />
-          </div>
-        </div>
-
-        <!-- Story 3: Tabletop Signage + Support Even Without Internet -->
-        <div class='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16'>
-          <div class='photo-frame rounded-[16px] border border-line lg:col-span-6'>
-            <img
-              src='/assets/restaurante-aliado-salon.jpg'
-              alt='Mesa de madera en restaurante aliado con cartel acrílico oficial Wi-Fi Gratis Caja Trujillo junto a un café y un smartphone'
-              width='1408'
-              height='768'
-              loading='lazy'
-              class='block aspect-[16/11] w-full object-cover'
-            />
-          </div>
-
-          <div class='lg:col-span-6'>
-            <h2
-              class='m-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
-            >
-              ¿Aún no tienes internet en tu local? También te respaldamos
-            </h2>
-
-            <p class='mt-4 mb-0 max-w-[50ch] text-base leading-relaxed text-muted sm:text-lg'>
-              Contrata el servicio con el operador que prefieras en tu ciudad y
-              Caja Trujillo cubre el <strong class='font-semibold text-ink'>70% del costo de instalación inicial</strong>
-              y el <strong class='font-semibold text-ink'>70% de tu recibo mensual</strong>,
-              además de entregarte el módem adicional y el cartel acrílico para
-              tus mesas.
-            </p>
-          </div>
+          </article>
         </div>
       </div>
     </section>

@@ -18,9 +18,9 @@ Caja Trujillo entrega un módem adicional que se instala sobre el internet que y
 
 Mantienes a tu operador de internet actual. Caja Trujillo no es proveedor de internet ni reemplaza a tu operador. 
 
-Caja Trujillo cubre el 70% de tu recibo mensual de internet y tú pagas el 30% restante. Si tu local todavía no tiene internet, puedes contratarlo con el operador que elijas y Caja Trujillo cubre el 70% de la instalación inicial y el 70% del recibo mensual. 
+Caja Trujillo cubre el 70% de tu recibo mensual de internet mediante abono directo en tu cuenta de ahorros Caja Trujillo y tú pagas el 30% restante. Si tu local todavía no tiene internet, puedes contratarlo con el operador que elijas (o mediante el convenio Caja Trujillo + Claro para acceder a un 10% de descuento adicional en total) y Caja Trujillo cubre el 70% de la instalación inicial y el 70% del recibo mensual. Al cumplir 6 meses de afiliación activa, tu negocio accede a una tasa preferencial de +0.5% adicional en productos de ahorro pasivo o Depósito a Plazo Fijo sobre el tarifario regular.
 
-El programa está disponible para restaurantes, pollerías, cevicherías, juguerías, cafeterías, chifas, panaderías y otros negocios gastronómicos en cualquier región del Perú. 
+El programa está disponible para restaurantes, pollerías, cevicherías, juguerías, cafeterías, chifas, panaderías y otros negocios gastronómicos en el Perú ubicados dentro del radio de cobertura de hasta 2 horas (terrestre o fluvial) de cualquiera de las 111 agencias oficiales de Caja Trujillo. 
 
 # 3. Qué datos usamos 
 

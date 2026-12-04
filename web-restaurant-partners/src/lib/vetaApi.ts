@@ -191,6 +191,7 @@ export interface PartnerApplicationItem {
   direccion: string
   aforoEstimado: string
   tieneInternetPropio: boolean
+  interesConvenioClaro?: boolean
   telefono: string
   correo: string | null
   autorizaContactoComercial: boolean
@@ -202,6 +203,7 @@ export interface PartnerStatsResponse {
   total: number
   conInternetPropio: number
   sinInternetPropio: number
+  conInteresClaro?: number
   porEstado: Record<string, number>
   porDistrito: Record<string, number>
   porRubro: Record<string, number>

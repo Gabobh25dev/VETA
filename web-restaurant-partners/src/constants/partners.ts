@@ -143,28 +143,28 @@ export const CAPACITY_OPTIONS: CapacityMeta[] = [
 
 export const PARTNER_FAQS: PartnerFaq[] = [
   {
-    question: '¿El programa aplica en todo el Perú o solo en Trujillo?',
+    question: '¿El programa aplica en todo el Perú y cómo se valida la cobertura?',
     answer:
-      'Aplica para restaurantes y negocios gastronómicos en todo el Perú. Al postular, solo eliges tu región, ubicas tu local en el mapa y coordinamos la validación en tu ciudad.'
+      'Aplica para restaurantes y locales gastronómicos en todo el Perú ubicados dentro del radio de atención de hasta 2 horas (terrestre o fluvial) de cualquiera de las 111 agencias oficiales de Caja Trujillo.'
   },
   {
     question: '¿Caja Trujillo se vuelve mi operador de internet?',
     answer:
-      'No. Caja Trujillo no opera ni mantiene tu servicio de internet. Tú sigues con tu proveedor actual (Claro, Movistar, Win, Entel u otro) y recibes un nuevo módem que crea una red separada para tus clientes, mientras Caja Trujillo cubre el 70% de tu recibo mensual.'
+      'No. Caja Trujillo no opera ni mantiene tu servicio de internet. Tú sigues con tu proveedor actual y recibes un router adicional con red separada y segura para tus clientes, mientras la subvención mensual del 70% se abona directo a tu cuenta Caja Trujillo.'
   },
   {
     question: '¿Qué pasa si mi restaurante todavía no tiene internet?',
     answer:
-      'Puedes contratar el servicio con el operador que prefieras para tu local y Caja Trujillo te respalda cubriendo el 70% del costo de instalación inicial y el 70% de tu recibo mensual.'
+      'Puedes solicitar tu alta nueva con Claro mediante el convenio Caja Trujillo + Claro para obtener un 10% de descuento adicional en total, sumado al apoyo del 70% en instalación inicial y mensual, más la entrega del router gestionado sin costo.'
   },
   {
-    question: '¿Mis clientes pueden ver mi contraseña o afectar mi POS?',
+    question: '¿Qué beneficio financiero obtengo al mantenerme afiliado?',
     answer:
-      'Nunca. El módem adicional crea la red pública "Caja Trujillo Gratis" completamente aislada de tu red privada. Tus equipos POS, comandas y clave interna quedan intactos.'
+      'Al cumplir 6 meses de afiliación activa en el programa, tu negocio accede a una tasa preferencial de +0.5% adicional en productos de ahorro pasivo o Depósito a Plazo Fijo sobre el tarifario regular vigente de Caja Trujillo. Este beneficio aplica exclusivamente a productos de ahorro.'
   },
   {
-    question: '¿Cómo protege el programa los datos personales (Ley N° 29733)?',
+    question: '¿Cómo protege el programa los datos personales y la geolocalización (Ley N° 29733)?',
     answer:
-      'Todo el proceso cumple la Ley N° 29733 del Perú: el consentimiento de clientes y negocios aliados es libre, previo, expreso e informado, con casillas desmarcadas por defecto y derecho de revocatoria.'
+      'Todo el proceso cumple la Ley N° 29733 y su actualización sobre geolocalización: se registra únicamente la ubicación del punto de acceso donde se conecta el usuario, con consentimiento previo desmarcado por defecto, trazabilidad auditable y derecho de revocatoria en 1 clic.'
   }
 ]

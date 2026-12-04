@@ -137,6 +137,17 @@
   transform: scale(1.03);
 }
 
+/* Permanent brand-gold editorial highlight (matches selection/hover state) */
+.gold-highlight-hover {
+  display: inline;
+  padding: 0.02em 0.16em;
+  border-radius: 6px;
+  background-color: var(--color-brand-gold);
+  color: var(--color-ink);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 /* Network flow line animation */
 @keyframes flowDash {
   to {
