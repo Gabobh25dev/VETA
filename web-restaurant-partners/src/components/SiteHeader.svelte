@@ -78,6 +78,18 @@
           Cómo funciona
         </a>
         <a
+          href="#pasos"
+          class="no-underline transition-opacity hover:opacity-75"
+        >
+          Pasos
+        </a>
+        <a
+          href="#beneficios"
+          class="no-underline transition-opacity hover:opacity-75"
+        >
+          Beneficios
+        </a>
+        <a
           href="#preguntas"
           class="no-underline transition-opacity hover:opacity-75"
         >

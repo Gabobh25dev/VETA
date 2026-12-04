@@ -213,6 +213,27 @@
                 </span>
               </div>
             </div>
+
+            <a
+              href="https://www.claro.com.pe/empresas/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group mt-3.5 flex items-center gap-3 rounded-[10px] border border-brand-red-cta/25 bg-brand-red-soft/55 px-3.5 py-2.5 text-ink-2 no-underline transition-colors hover:border-brand-red-cta hover:bg-brand-red-soft"
+            >
+              <img
+                src="/assets/logo-claro.svg"
+                alt="Claro"
+                width="28"
+                height="28"
+                class="h-7 w-7 flex-none rounded-full"
+              />
+              <span class="block flex-1 text-xs leading-snug">
+                <strong class="font-bold text-brand-red-deep">Convenio Claro:</strong>
+                si contratas tu alta nueva con Claro mediante el programa,
+                obtienes <strong class="font-bold text-ink">10% de descuento adicional en total</strong>.
+                <span class="ml-1 font-bold text-brand-red-deep underline">Ver Claro</span>
+              </span>
+            </a>
           </div>
         {/if}
 
@@ -230,7 +251,7 @@
             </p>
           </div>
           <span class="text-xs text-muted sm:text-right">
-            Cálculo ilustrativo según tu plan
+            Abono directo en tu cuenta Caja Trujillo
           </span>
         </div>
 

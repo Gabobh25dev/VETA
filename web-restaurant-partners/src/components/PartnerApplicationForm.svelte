@@ -35,6 +35,7 @@
     direccion: string
     aforoEstimado: string
     tieneInternetPropio: boolean
+    interesConvenioClaro?: boolean
     telefono: string
     correo: string | null
     autorizaContactoComercial: boolean
@@ -64,6 +65,7 @@
   let address = $state('')
   let capacity = $state('')
   let hasInternet = $state<InternetStatus>('')
+  let interesConvenioClaro = $state(false)
   let phone = $state('')
   let email = $state('')
   let contactAuthorized = $state(false)
@@ -206,6 +208,7 @@
       direccion: address.trim(),
       aforoEstimado: capacity,
       tieneInternetPropio: hasInternet === 'si',
+      interesConvenioClaro: hasInternet === 'no' ? interesConvenioClaro : false,
       telefono: phone,
       correo: email.trim() || null,
       autorizaContactoComercial: contactAuthorized,
@@ -214,11 +217,25 @@
 
     isSubmitting = true
     try {
-      const response = await fetch(`${API_BASE_URL}/api/partner-applications`, {
+      let response = await fetch(`${API_BASE_URL}/api/partner-applications`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
+
+      // Graceful fallback if deployed backend has not rolled out interesConvenioClaro yet
+      if (response.status === 400) {
+        const errCheck = await response.clone().json().catch(() => null)
+        const errText = JSON.stringify(errCheck || '')
+        if (errText.includes('interesConvenioClaro')) {
+          const { interesConvenioClaro: _omit, ...legacyPayload } = payload
+          response = await fetch(`${API_BASE_URL}/api/partner-applications`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(legacyPayload)
+          })
+        }
+      }
 
       if (!response.ok) {
         const errBody = await response.json().catch(() => null)
@@ -231,7 +248,11 @@
       }
 
       const saved = (await response.json()) as PartnerApplicationPayload
-      submittedData = saved
+      submittedData = {
+        ...saved,
+        interesConvenioClaro:
+          saved.interesConvenioClaro ?? payload.interesConvenioClaro
+      }
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } catch {
       submitError =
@@ -253,6 +274,7 @@
     address = ''
     capacity = ''
     hasInternet = ''
+    interesConvenioClaro = false
     phone = ''
     email = ''
     contactAuthorized = false
@@ -327,6 +349,19 @@
           +51 {submittedData.telefono}
         </dd>
       </div>
+      {#if submittedData.interesConvenioClaro}
+        <div class="flex items-center justify-between gap-4 py-3">
+          <dt class="text-muted">Convenio de alta nueva</dt>
+          <dd class="m-0 inline-flex items-center gap-1.5 font-bold text-brand-red-deep">
+            <img
+              src="/assets/logo-claro.svg"
+              alt="Claro"
+              class="h-4 w-4 rounded-full"
+            />
+            <span>Claro (+10% desc. total)</span>
+          </dd>
+        </div>
+      {/if}
     </dl>
 
     <div class="mt-6 rounded-[14px] border border-line bg-gold-soft/70 p-5">
@@ -334,13 +369,18 @@
         Próximos pasos de tu afiliación
       </p>
       <ol class="mt-2.5 mb-0 list-decimal space-y-1.5 pl-5 text-sm text-ink-2">
-        <li>Validamos la cobertura comercial en tu ciudad y zona.</li>
         <li>
-          Un representante de Caja Trujillo te escribirá por WhatsApp en máximo
-          48 horas hábiles para activar tu apoyo del 70%.
+          Validamos la cobertura de tu local dentro del radio de 2 horas de
+          nuestra agencia más cercana.
         </li>
         <li>
-          Coordinamos la entrega del módem adicional y tu señalética de salón.
+          Abre tu cuenta de ahorros y descarga la app de Caja Trujillo para
+          recibir el abono mensual de tu subvención del 70%.
+        </li>
+        <li>
+          Coordinamos la entrega del router con red separada{submittedData.interesConvenioClaro
+            ? ' y tu alta nueva con Claro (+10% de descuento total)'
+            : ''} y tu cartel acrílico de salón.
         </li>
       </ol>
     </div>
@@ -757,7 +797,10 @@
                     type="button"
                     role="radio"
                     aria-checked={hasInternet === 'si'}
-                    onclick={() => (hasInternet = 'si')}
+                    onclick={() => {
+                      hasInternet = 'si'
+                      interesConvenioClaro = false
+                    }}
                     class={[
                       'flex h-12 items-center justify-center gap-2 rounded-[12px] border-[1.5px] text-sm font-bold transition-colors',
                       hasInternet === 'si'
@@ -772,7 +815,9 @@
                     type="button"
                     role="radio"
                     aria-checked={hasInternet === 'no'}
-                    onclick={() => (hasInternet = 'no')}
+                    onclick={() => {
+                      hasInternet = 'no'
+                    }}
                     class={[
                       'flex h-12 items-center justify-center gap-2 rounded-[12px] border-[1.5px] text-sm font-bold transition-colors',
                       hasInternet === 'no'
@@ -784,6 +829,67 @@
                     <span>Aún no tengo</span>
                   </button>
                 </div>
+
+                {#if hasInternet === 'no'}
+                  <div
+                    class="mt-4 rounded-[14px] border-[1.5px] border-brand-red-cta/35 bg-brand-red-soft/55 p-4 sm:p-5"
+                  >
+                    <a
+                      href="https://www.claro.com.pe/empresas/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex flex-wrap items-center gap-2.5 no-underline transition-opacity hover:opacity-85"
+                    >
+                      <span class="inline-flex items-center rounded-[7px] bg-brand-red-cta px-2 py-1">
+                        <img
+                          src="/assets/logo-caja-trujillo.png"
+                          alt="Caja Trujillo"
+                          width="76"
+                          height="26"
+                          class="block h-4 w-auto"
+                        />
+                      </span>
+                      <span class="text-xs font-extrabold text-muted">+</span>
+                      <img
+                        src="/assets/logo-claro.svg"
+                        alt="Claro"
+                        width="32"
+                        height="32"
+                        class="h-8 w-8 rounded-full"
+                      />
+                      <span class="font-display text-sm font-extrabold text-brand-red-deep underline decoration-brand-red-cta/40 sm:text-base">
+                        Convenio Caja Trujillo + Claro · 10% de descuento total
+                      </span>
+                    </a>
+
+                    <p class="mt-2.5 mb-0 text-[13px] leading-relaxed text-ink-2">
+                      Si realizas tu nueva afiliación de servicio de internet con
+                      <a
+                        href="https://www.claro.com.pe/empresas/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-bold text-brand-red-deep underline"
+                      >Claro</a>
+                      mediante este programa, obtienes un
+                      <strong class="font-bold text-brand-red-deep">10% de descuento adicional en total</strong>,
+                      sumado al esquema de subvención del 70% y a la entrega del
+                      router con portal cautivo gestionado sin costo.
+                    </p>
+
+                    <label class="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-[10px] border border-brand-red-cta/20 bg-surface p-3">
+                      <input
+                        id="interesConvenioClaro"
+                        type="checkbox"
+                        bind:checked={interesConvenioClaro}
+                        class="ct-checkbox mt-0.5"
+                      />
+                      <span class="text-xs leading-snug font-semibold text-ink">
+                        Sí, me interesa coordinar mi alta nueva de internet con
+                        el convenio Claro (+10% de descuento total).
+                      </span>
+                    </label>
+                  </div>
+                {/if}
                 {#if stepAttempted[2] && !internetOk}
                   <p class="mt-1.5 mb-0 text-[13px] font-semibold text-warn">
                     Selecciona una opción para continuar.
@@ -1053,15 +1159,19 @@
           <ul class="mt-3.5 mb-0 list-none space-y-2 p-0 text-xs font-medium text-ink-2">
             <li class="flex items-start gap-2">
               <Check class="mt-0.5 h-3.5 w-3.5 flex-none text-brand-red-deep" strokeWidth={2.8} />
-              <span>Caja Trujillo cubre el 70% de tu recibo mensual.</span>
+              <span>Subvención mensual del 70% directo en tu cuenta Caja Trujillo.</span>
             </li>
             <li class="flex items-start gap-2">
               <Check class="mt-0.5 h-3.5 w-3.5 flex-none text-brand-red-deep" strokeWidth={2.8} />
-              <span>Si aún no tienes internet, cubrimos 70% de instalación inicial.</span>
+              <span>Sin internet: convenio Claro con 10% de descuento total adicional.</span>
             </li>
             <li class="flex items-start gap-2">
               <Check class="mt-0.5 h-3.5 w-3.5 flex-none text-brand-red-deep" strokeWidth={2.8} />
-              <span>Cumplimiento estricto de la Ley N° 29733.</span>
+              <span>Mejor tasa en ahorro pasivo / DPF a partir de los 6 meses (+0.5%).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <Check class="mt-0.5 h-3.5 w-3.5 flex-none text-brand-red-deep" strokeWidth={2.8} />
+              <span>Cobertura verificada ≤ 2h desde agencia y Ley N° 29733.</span>
             </li>
           </ul>
         </div>
