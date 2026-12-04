@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Claro">
+  <circle cx="60" cy="60" r="56" fill="#DA291C"/>
+  <!-- Iconic Claro upper-right signal rays -->
+  <g stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round">
+    <line x1="79" y1="30" x2="79" y2="17"/>
+    <line x1="91" y1="35" x2="100" y2="26"/>
+    <line x1="96" y1="47" x2="108" y2="47"/>
+  </g>
+  <text x="58" y="74" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-weight="800" font-size="33" letter-spacing="-1.2">Claro</text>
+</svg>
