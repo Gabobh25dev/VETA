@@ -1,45 +1,151 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-brand-red: #fe1107;
-  --color-brand-red-pressed: #d40d04;
-  --color-brand-red-text: #c40a02;
-  --color-brand-red-soft: #ffe0de;
-  --color-brand-gold: #ffb800;
-  --color-ink: #1d1d1f;
-  --color-ink-2: #3a3330;
-  --color-muted: #5f6368;
-  --color-line: #d9d2cc;
-  --color-line-soft: #ededef;
-  --color-surface: #f7f6f4;
-  --color-warn: #b45309;
-  --color-ok: #0f766e;
-  --font-sans:
-    -apple-system, 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --color-brand-red: #f81719;
+  --color-brand-red-cta: #d91416;
+  --color-brand-red-pressed: #b80f12;
+  --color-brand-red-deep: #b80f12;
+  --color-brand-red-soft: #fdeceb;
+  --color-brand-gold: #f7b828;
+  --color-gold-soft: #fef6e1;
+  --color-gold-deep: #7a4d00;
+  --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
+  --color-surface-warm: #f3efe9;
+  --color-ink: #1c1615;
+  --color-ink-2: #3a302e;
+  --color-muted: #574b48;
+  --color-line: #dfd8d1;
+  --color-line-soft: #efeae4;
+  --color-ok: #0f6e56;
+  --color-ok-soft: #ebf7f4;
+  --color-warn: #9a3412;
+  --color-warn-soft: #fff1eb;
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Work Sans', system-ui, -apple-system, sans-serif;
 }
 
 @layer base {
   * {
     box-sizing: border-box;
-    letter-spacing: 0;
-    line-height: 1.5;
   }
 
-  html,
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scrollbar-color: var(--color-line) var(--color-canvas);
+    scrollbar-width: thin;
+  }
+
   body {
     margin: 0;
-    min-height: 100%;
-    font-family: var(--font-sans);
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
     color: var(--color-ink);
-    background-color: var(--color-surface);
-    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+    caret-color: var(--color-brand-red-cta);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-gold);
+    color: var(--color-ink);
+  }
+
+  a {
+    text-underline-offset: 0.22em;
+  }
+
+  button,
+  a,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   button {
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
   }
+
+  :focus-visible {
+    outline: 2.5px solid var(--color-brand-red-cta);
+    outline-offset: 2px;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Interactive Savings Range Slider */
+.ct-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--color-line);
+  cursor: pointer;
+}
+
+.ct-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--color-brand-red-cta);
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(28, 22, 21, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ct-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.ct-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: var(--color-brand-red-cta);
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(28, 22, 21, 0.28);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle photo zoom inside clipped frame */
+.photo-frame {
+  overflow: hidden;
+}
+
+.photo-frame img {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.photo-frame:hover img {
+  transform: scale(1.03);
+}
+
+/* Network flow line animation */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.flow-dash {
+  animation: flowDash 1.4s linear infinite;
 }
 
 .ct-checkbox {
@@ -50,18 +156,18 @@
   width: 22px;
   height: 22px;
   margin: 0;
-  background: #fff;
-  border: 1.5px solid #8e8e95;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-muted);
   border-radius: 6px;
   cursor: pointer;
   transition:
-    background 150ms ease-out,
-    border-color 150ms ease-out;
+    background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ct-checkbox:checked {
-  background: var(--color-brand-red);
-  border-color: var(--color-brand-red);
+  background: var(--color-brand-red-cta);
+  border-color: var(--color-brand-red-cta);
 }
 
 .ct-checkbox:checked::after {
@@ -71,7 +177,7 @@
   top: 2px;
   width: 6px;
   height: 11px;
-  border: solid #fff;
+  border: solid #ffffff;
   border-width: 0 2.5px 2.5px 0;
   transform: rotate(45deg);
 }
@@ -81,8 +187,28 @@
   box-shadow: 0 0 0 3px var(--color-brand-red-soft);
 }
 
+details > summary {
+  list-style: none;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
-    transition: none !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .flow-dash {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
