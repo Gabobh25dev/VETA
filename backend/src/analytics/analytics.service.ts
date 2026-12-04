@@ -11,6 +11,24 @@ import {
   SEED_HOTSPOTS,
 } from './analytics.seed';
 
+// Simulación de minutos reales conectados por sesión (el portal solo guarda la ventana
+// autorizada de 2 h u 8 h). Mercados: jornadas largas; restaurantes: lo que dura la comida.
+function simulateMinutosConectados(sessionId: string, tipo: string, appRegistrado: boolean): number {
+  const hash = sessionId.split('').reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) % 100_003, 17);
+  const r = (hash % 1000) / 1000;
+  if (tipo === 'MERCADO') {
+    return Math.round(appRegistrado ? 90 + r * 150 : 35 + r * 85);
+  }
+  return Math.round(18 + r * 47);
+}
+
+// Simulación del cruce con el core de Caja Trujillo: indica si el DNI ya tiene
+// productos vigentes. Solo se consulta para usuarios con consentimiento activo (Ley N° 29733).
+function simulateProductosVigentes(dni: string): boolean {
+  const hash = dni.split('').reduce((acc, ch) => (acc * 37 + ch.charCodeAt(0)) % 1000, 11);
+  return hash % 100 < 34;
+}
+
 function seededRandom(seed: number) {
   let state = seed >>> 0;
   return () => {
@@ -265,7 +283,8 @@ export class AnalyticsService implements OnModuleInit {
         // Distribución sesgada ligeramente hacia los días más recientes (crecimiento orgánico)
         const daysAgo = Math.floor(Math.pow(rand(), 1.25) * 29);
         const hourOffset = 7 + Math.floor(rand() * 13); // 7am - 8pm
-        const ts = new Date(now - daysAgo * 86_400_000 - (20 - hourOffset) * 3_600_000 - Math.floor(rand() * 3_600_000));
+        // Se resta 9 h para que ninguna sesión de semilla figure como conectada ahora.
+        const ts = new Date(now - 9 * 3_600_000 - daysAgo * 86_400_000 - (20 - hourOffset) * 3_600_000 - Math.floor(rand() * 3_600_000));
 
         batch.push(
           this.sessionRepo.create({
@@ -319,6 +338,28 @@ export class AnalyticsService implements OnModuleInit {
 
     const sessions = await qb.orderBy('s.createdAt', 'ASC').getMany();
 
+    // Usuarios conectados ahora (dato real del portal): sesiones cuya ventana (inicio + duración) sigue abierta.
+    const nowMs = Date.now();
+    const liveQb = this.sessionRepo
+      .createQueryBuilder('s')
+      .innerJoin('s.hotspot', 'h')
+      .where('s.createdAt >= :liveSince', { liveSince: new Date(nowMs - 24 * 3_600_000) });
+    if (filters.departamento) {
+      liveQb.andWhere('UPPER(h.departamento) = UPPER(:dep)', { dep: filters.departamento });
+    }
+    if (filters.tipo) {
+      liveQb.andWhere('h.tipo = :tipo', { tipo: filters.tipo });
+    }
+    const liveSessions = await liveQb.getMany();
+    const concurrentDnis = new Set(
+      liveSessions
+        .filter((s) => s.createdAt.getTime() + s.duracionMinutos * 60_000 > nowMs)
+        .map((s) => s.dni),
+    );
+
+    // Minutos conectados por usuario y día (para el dwell time).
+    const minutosPorDia = new Map<string, Map<string, number>>();
+
     const uniqueDnis = new Set<string>();
     const consentDnis = new Set<string>();
     const recurrentDnis = new Set<string>();
@@ -369,6 +410,21 @@ export class AnalyticsService implements OnModuleInit {
       const dayKey = s.createdAt.toISOString().slice(0, 10);
 
       uniqueDnis.add(s.dni);
+
+      const startMs = s.createdAt.getTime();
+      const minutos = Math.max(
+        0,
+        Math.min(
+          simulateMinutosConectados(s.id, h.tipo, s.appCajaTrujilloRegistrado),
+          Math.floor((nowMs - startMs) / 60_000),
+        ),
+      );
+      let usersOfDay = minutosPorDia.get(dayKey);
+      if (!usersOfDay) {
+        usersOfDay = new Map();
+        minutosPorDia.set(dayKey, usersOfDay);
+      }
+      usersOfDay.set(s.dni, (usersOfDay.get(s.dni) || 0) + minutos);
       if (s.consentimientoFinesAdicionales && !s.revocacionSolicitada) {
         if (!consentDnis.has(s.dni)) {
           consentDnis.add(s.dni);
@@ -502,6 +558,21 @@ export class AnalyticsService implements OnModuleInit {
       .sort((a, b) => b.usuariosUnicos - a.usuariosUnicos);
 
     const totalUnicos = uniqueDnis.size;
+
+    // % que no es cliente = usuarios con consentimiento activo sin productos vigentes / con consentimiento activo.
+    let noClientes = 0;
+    for (const dni of consentDnis) {
+      if (!simulateProductosVigentes(dni)) noClientes += 1;
+    }
+
+    // Dwell time = promedio de los días de (minutos totales conectados / usuarios únicos del día).
+    const dwellDiario = Array.from(minutosPorDia.values()).map((users) => {
+      const total = Array.from(users.values()).reduce((acc, m) => acc + m, 0);
+      return users.size ? total / users.size : 0;
+    });
+    const dwellTimePromedioMin = dwellDiario.length
+      ? Math.round(dwellDiario.reduce((acc, v) => acc + v, 0) / dwellDiario.length)
+      : 0;
     return {
       periodoDias: days,
       kpis: {
@@ -518,6 +589,12 @@ export class AnalyticsService implements OnModuleInit {
         registradosAppCajaTrujillo: appDnis.size,
         prospectosCalificadosAAA_A: qualifiedLeadsDnis.size,
         margenPotencialEstimadoSoles: totalMargenPotencial,
+        usuariosConectadosAhora: concurrentDnis.size,
+        usuariosNoClientes: noClientes,
+        porcentajeNoClientesPct: consentDnis.size
+          ? Math.round((noClientes / consentDnis.size) * 100)
+          : 0,
+        dwellTimePromedioMin,
         hotspotsActivos: totalHotspotsActivos,
         solicitudesRestaurantesAliados: totalSolicitudesRestaurantes,
       },

@@ -90,6 +90,10 @@ export interface AnalyticsOverview {
     margenPotencialEstimadoSoles: number
     hotspotsActivos: number
     solicitudesRestaurantesAliados: number
+    usuariosConectadosAhora: number
+    usuariosNoClientes: number
+    porcentajeNoClientesPct: number
+    dwellTimePromedioMin: number
   }
   porDia: Array<{
     fecha: string

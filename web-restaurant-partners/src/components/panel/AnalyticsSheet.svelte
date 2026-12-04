@@ -11,7 +11,6 @@
     createCartoLightStyle,
     formatNumber,
     formatShortDate,
-    formatSoles,
     titleCaseEs,
     type AnalyticsOverview
   } from '@/lib/vetaApi'
@@ -66,6 +65,13 @@
       ? overview.porDia[hoveredDayIdx] ?? null
       : null
   )
+
+  function formatMinutes(min: number) {
+    const h = Math.floor(min / 60)
+    const m = min % 60
+    if (h === 0) return `${m} min`
+    return m === 0 ? `${h} h` : `${h} h ${m} min`
+  }
 
   function syncHeatmapSource() {
     if (!mapInstance || !mapReady || !overview) return
@@ -348,33 +354,43 @@
     </div>
   {/if}
 
-  <!-- KPI Row (5 Crisp Tabular Cards — ZERO pastel icon boxes) -->
-  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
+  <!-- KPI Row: indicadores operativos y comerciales del programa VETA -->
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
     <div class="rounded-[12px] border border-line bg-surface p-4">
       <span class="block text-xs font-semibold text-muted">
-        Sesiones Wi-Fi ({days}d)
+        Usuarios conectados ahora
       </span>
       <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
-        {overview ? formatNumber(overview.kpis.totalSesiones) : '—'}
+        {overview ? formatNumber(overview.kpis.usuariosConectadosAhora) : '—'}
+      </p>
+      <p class="mt-1 mb-0 text-[11px] font-semibold text-ok tabular-nums">
+        {overview ? 'En vivo · concurrentes en la red' : 'Cargando...'}
+      </p>
+    </div>
+
+    <div class="rounded-[12px] border border-line bg-surface p-4">
+      <span class="block text-xs font-semibold text-muted">
+        Usuarios que no son clientes
+      </span>
+      <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
+        {overview ? `${overview.kpis.porcentajeNoClientesPct}%` : '—'}
       </p>
       <p class="mt-1 mb-0 text-[11px] text-muted tabular-nums">
         {overview
-          ? `${formatNumber(overview.porTipo.MERCADO?.sesiones ?? 0)} mercados · ${formatNumber(overview.porTipo.RESTAURANTE?.sesiones ?? 0)} rest.`
+          ? `${formatNumber(overview.kpis.usuariosNoClientes)} de ${formatNumber(overview.kpis.usuariosConConsentimiento)} sin productos vigentes`
           : 'Cargando...'}
       </p>
     </div>
 
     <div class="rounded-[12px] border border-line bg-surface p-4">
       <span class="block text-xs font-semibold text-muted">
-        Usuarios únicos
+        Tiempo promedio de permanencia
       </span>
       <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
-        {overview ? formatNumber(overview.kpis.usuariosUnicos) : '—'}
+        {overview ? formatMinutes(overview.kpis.dwellTimePromedioMin) : '—'}
       </p>
-      <p class="mt-1 mb-0 text-[11px] font-semibold text-ok tabular-nums">
-        {overview
-          ? `${overview.kpis.tasaRecurrenciaPct}% recurrencia (${formatNumber(overview.kpis.usuariosRecurrentes)})`
-          : 'Cargando...'}
+      <p class="mt-1 mb-0 text-[11px] text-muted tabular-nums">
+        {overview ? 'Por usuario único al día' : 'Cargando...'}
       </p>
     </div>
 
@@ -390,38 +406,6 @@
       <p class="mt-1 mb-0 text-[11px] text-muted tabular-nums">
         {overview
           ? `${overview.kpis.tasaConsentimientoPct}% opt-in Ley N° 29733`
-          : 'Cargando...'}
-      </p>
-    </div>
-
-    <div class="rounded-[12px] border border-line bg-surface p-4">
-      <span class="block text-xs font-semibold text-muted">
-        App Caja y Aliados B2B
-      </span>
-      <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
-        {overview
-          ? formatNumber(overview.kpis.registradosAppCajaTrujillo)
-          : '—'}
-      </p>
-      <p class="mt-1 mb-0 text-[11px] text-muted tabular-nums">
-        {overview
-          ? `${overview.kpis.hotspotsActivos} hotspots · ${overview.kpis.solicitudesRestaurantesAliados} postulaciones B2B`
-          : 'Cargando...'}
-      </p>
-    </div>
-
-    <div class="rounded-[12px] border border-brand-red-cta/25 bg-brand-red-soft/50 p-4">
-      <span class="block text-xs font-bold text-brand-red-deep">
-        Prioridad comercial AAA–A
-      </span>
-      <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
-        {overview
-          ? formatNumber(overview.kpis.prospectosCalificadosAAA_A)
-          : '—'}
-      </p>
-      <p class="mt-1 mb-0 text-[11px] font-semibold text-brand-red-deep tabular-nums">
-        {overview
-          ? `Margen est. ${formatSoles(overview.kpis.margenPotencialEstimadoSoles)}`
           : 'Cargando...'}
       </p>
     </div>
