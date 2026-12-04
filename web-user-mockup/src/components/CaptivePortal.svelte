@@ -187,6 +187,9 @@
     isConnected = true
   }
 
+  const PLAY_STORE_WEB_URL =
+    'https://play.google.com/store/apps/details?id=com.appcajatrujillo'
+
   function handleNavigate() {
     window.location.href = 'https://www.google.com'
   }
@@ -463,6 +466,14 @@
             Regístrate en la app oficial de Caja Trujillo y navega sin
             reconectarte cada 2 horas.
           </p>
+          <a
+            href={PLAY_STORE_WEB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-red/30 bg-white px-4 py-2.5 text-sm font-bold text-brand-red-text transition-colors hover:bg-brand-red-soft"
+          >
+            Descargar Caja Trujillo Móvil en Play Store
+          </a>
         </div>
 
         <button
