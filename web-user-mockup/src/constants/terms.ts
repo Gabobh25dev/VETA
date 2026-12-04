@@ -27,7 +27,8 @@ export const TERMS_SECTIONS: TermsSection[] = [
     ],
     bullets: [
       'RENIEC, para validar tu identidad.',
-      'La Central de Riesgos de la SBS y las centrales privadas de información de riesgos, para ver tus deudas, calificación crediticia y score.'
+      'La Central de Riesgos de la SBS y las centrales privadas de información de riesgos, para ver tus deudas, calificación crediticia y score.',
+      'Ubicación del punto de acceso Wi-Fi (mercado o restaurante donde te conectas): conforme a la actualización de la Ley N° 29733 sobre geolocalización como dato personal, registramos únicamente la ubicación fija del punto de acceso donde realizaste la conexión, sin rastreo continuo fuera de la zona.'
     ],
     afterBullets: 'No te pedimos datos sensibles en este paso.'
   },
