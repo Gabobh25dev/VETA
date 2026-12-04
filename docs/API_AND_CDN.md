@@ -29,6 +29,7 @@ Todos los archivos están optimizados y listos para renderizar con **MapLibre GL
 | `/geo/distritos/{ccdd}.geojson` | ~125 KB c/u | Polígonos de distritos del departamento `ccdd` (`01`..`25`, ej. La Libertad = `13.geojson`) con métricas CENAMA por `ubigeo`. |
 | `/points/peru-mercados.geojson` | 283.5 KB | 2,069 puntos reales de mercados geolocalizados (clusters / heatmap desde el inicio). |
 | `/points/peru-restaurantes.geojson` | 2.36 MB *(~450 KB gzip)* | 16,742 puntos reales de restaurantes, pollerías, cafés y patios de comida (clusters / heatmap desde el inicio). |
+| `/points/peru-agencias-cajatrujillo.geojson` | ~22 KB | **111 agencias oficiales de Caja Trujillo** en 21 departamentos (extraídas del portal oficial de Caja Trujillo) para cruzar cobertura y cercanía a mercados/restaurantes. |
 
 ### Esquema de `properties` en cada archivo del CDN
 
@@ -78,6 +79,22 @@ Todos los archivos están optimizados y listos para renderizar con **MapLibre GL
    - `t`: tipo (`"r"` = restaurant, `"f"` = fast_food, `"c"` = cafe, `"p"` = food_court)
    - `d`: departamento
    - `k`: cocina/especialidad (opcional)
+
+5. **`/points/peru-agencias-cajatrujillo.geojson`** (`FeatureCollection` de `Point`):
+   ```json
+   {
+     "n": "Agencia La Hermelinda",
+     "d": "LA LIBERTAD",
+     "dir": "Av. América Norte 1275",
+     "tel": "(044) 47-1000",
+     "maps": "https://goo.gl/maps/GqDboC1e6dHhVBa29"
+   }
+   ```
+   - `n`: nombre oficial de la agencia / sede
+   - `d`: departamento (en mayúsculas, igual que en `departamentos.geojson`)
+   - `dir`: dirección oficial
+   - `tel`: teléfono de agencia
+   - `maps`: enlace de Google Maps (opcional)
 
 ---
 

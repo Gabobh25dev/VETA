@@ -1,0 +1,165 @@
+(Transcrito por TurboScribe. Actualizar a Ilimitado para eliminar este mensaje.)
+
+Habíamos quedado en que Caja Trujillo guarda los datos, la ubicación de sus clientes con longitud y latitud, ¿no? Sí, o sea, eso es de una forma, porque también aparte del mantenimiento de clientes tenemos la dirección del hogar de la persona, del cliente, y también su local de trabajo. Bueno, quería, la pregunta es, el motivo es porque tenemos la pregunta de que nosotros queremos, digamos, acá tenemos algunos cúmulos de datos donde hay negocios, pero como nosotros queremos, nuestro desafío es encontrar nuevas oportunidades. Ah, ok.
+
+O sea, una de las funciones que queremos agregar es de que podamos restar, por ejemplo, si acá tenemos, esto es como un mapa de color, si acá tenemos el mapa de color, queremos restarle donde ya Caja Trujillo ya tiene clientes, para así, de lo que hay, menos lo que ya tiene, encontrar donde no hay. Ahí salen las nuevas. Ajá, y que aparte ahí hay clientes, o sea, podemos hacer esto en la solución, podemos asumir que vamos a contar con esos datos.
+
+O sea, acá no vamos a tener los reales, ¿no? Vamos a meterse en términos, pero queremos saber si de alguna forma ustedes, o sea, poseen esos datos para llegar a ese prestado. Se puede integrar, sí, o sea, tener las soluciones y se podría integrar. Ahora, el temito está, no sé, si les han comentado de repente a alguno de mis otros compañeros, es que, al menos por políticas de atención, cada tienda o cada agencia tiene la restricción de no atender a clientes que estén a más de dos horas.
+
+¿Por qué va eso, por ejemplo? Es por el hecho de que, si bien es cierto, se les puede dar el crédito. O sea, si la sede está acá en Trujillo, en la sede de Trujillo solo puede atender a clientes que están hasta dos horas de… En trayecto terrestre, marítimo, aéreo. ¿Pero y cómo se define en dos horas? ¿A qué velocidad? Es dos horas en el medio, en el medio común.
+
+O sea, puede ser terrestre, marítimo, pero lo general es terrestre, ¿no? Aéreo, pues. Fluvial, perdón. Por ejemplo, tenemos clientes que están en la celda, por ejemplo, ahí bastante sabemos que son fluviales.
+
+Y Caja Trujillo está, es una muy buena información, y Caja Trujillo está en todos los departamentos. Sí, prácticamente ahorita creo que solo había uno o dos departamentos en los que no teníamos presencia, pero prácticamente… ¿Y hay la información pública, un dataset o algo de todas las ubicaciones de Caja Trujillo? Sí, de hecho pueden ingresar a la página de la Caja Trujillo y van a ver en qué departamentos tenemos presencia. ¿De alguna forma lo podríamos más granular? O sea, por mi street, o… Sí, ahí está, de hecho, hasta en la ubicación exacta en Google Maps y todo.
+
+Ah, son un montón de agencias. Sí, claro. Entonces, ya, tenemos que marcarlo.
+
+Ah, o sea, acá en nuestro mapa sería bueno agregar este, o sea, por ejemplo, para esta zona, para esta zona, ¿qué agencia sería la que podría tenerla? Exacto, más esa restricción, por ejemplo, ¿no? ¿Por qué alguien te emite, chicos? O sea, sí, es cierto, se les puede dar dinero a todos quienes no quieren dinero. La cosa es poder hacer la recuperación. Ponte que tú le das a un cliente que está tres, cuatro horas, por X motivos te deja de pagar, ¿qué pasó? Como asesor, ¿te preocuparías por ir a verlo, ver el negocio, qué pasó? O sea, pero ¿les irían dando o no le dan o le bajan la prioridad? No, no se le da, es política de no atención.
+
+Pero bueno, o sea, nosotros, nuestro motivo es encontrar, no, pero ya el hecho de darle crédito, ¿no? Ya lo haría, lo valoraría el asesor con su historia de crédito. Sí, sí, no iría, pero sí iba presencial. ¿Tampoco? El tema es más que nada por la unidad de negocio.
+
+Ah, ya. Exactamente. ¿A qué se refiere comunidad de negocio? La fuente de ingresos, tu negocio, tu puesto en el mercado, tu negocio de batería, no sé, tu lugar de producción.
+
+¿Qué es lo que venden? ¿Ah? O sea, ¿qué es lo que venden? Eh, justamente el local donde se produce, básicamente, la fuente de ingresos. Ya. O sea, hay que insertarlo acá también.
+
+¿De qué venden? Eh, otro dato interesante, ¿cómo es el que nos puede dar? Ah, la métrica. Ah, cierto, ¿qué métricas son las que necesitarían? O sea, ¿qué métrica necesitarían ustedes como mayor indicador, o sea, los indicadores de más fuerza? Eh, principalmente... Pero, o sea, cuando están como explorando, o sea, las cosas de historial creditivo y eso, nosotros no lo podemos ver, si nosotros ya lo vemos en la sesión. Lo que nos interesa a nosotros es encontrar clientes que ustedes no vean.
+
+Entonces, ¿qué indicador les serviría a ustedes para ese tipo de exigencias? Principalmente, lo que se suele enfocar para hacer análisis, por ejemplo, de actividad de tiendas es lo que es la PEA, la población económicamente activa en alguna zona o región. Eso, de hecho, me parece que ya han hecho ese cruce, porque eso es público, es del INE y de diferentes fuertes del Estado. La PEA, ¿cómo dices? Población económicamente activa.
+
+Ah, la población económicamente activa. Se entiende, porque ya son gente que de alguna u otra forma está trabajando, y por algún motivo pueden ser candidatos a un presidente. Ahí llegamos otra vez a lo que planteamos hoy.
+
+Por ejemplo, esa data es pública, o sea, únicamente la tendría gente que declara sus ingresos. Sí, o que esté en planilla, generalmente. Exacto, sino vamos a la población informal, que es la que ustedes tienen.
+
+Exacto. Esa es la que, bueno, en general, creo que es más del 80% del mercado peruano, pero es informal. No tenemos esa data como pública.
+
+Lo que, justamente, la opción que le brindamos a ustedes es esa data, porque ustedes ya saben, más o menos, tienen esa información de cliente, de tasa, saben su economía. Siempre hemos hablado de esos dones económicos que tienen ellos, de que ustedes pueden juntar esa información dentro de nuestro sistema, de que se pueda utilizar esa información. La información pública, formal, que existe con su información de ustedes, de los clientes informales, ¿se podría? O sea, la integración, de hecho, todo se puede.
+
+La cosa es que, al menos acá, en su presentación que ustedes van a hacer, hagan como que un prototipo de cómo sería, integrando la información, todo el feedback que se puede dar con nuestra información, y haciendo el curso con la suya, con toda la data pública que ustedes están obteniendo. ¿Qué tipo de archivo, o sea, una oficina, una licencia está mandando, o sea, cada uno, ¿qué tipo de archivo sería el óptimo? ¿Con qué lo guardan? Todo se amanece en SQL, básicamente, en tablas, losis de datos. O sea, toda la información que mantenemos de clientes, créditos, el crediticio, se maneja en tablas, básicamente.
+
+¿Hay algún indicador que les interese, el PCA, o hay algún otro? La PEA, la PEA. Algo interesante también, que podrían, no sé, tal vez simular así, de alguna manera, hacer el cruce con el tema del RCC, por ejemplo. ¿El qué? El RCC, que es el reporte crediticio de los clientes, ¿no? O sea, cada persona, actualmente... ¿Esos datos son públicos? O sea, son públicos para las instituciones financieras.
+
+Todas las instituciones financieras tienen acceso a esa información. Ahí pueden ver, principalmente, Paul, tú tienes tal crédito en tantas entidades, y tienes tal saldo en cada entidad, ¿no? En base a eso, por ejemplo, el analista ve, escucha, Paul tiene cinco créditos en diferentes entidades. ¿Por qué le voy a dar uno? ¿La renta está ajustada? ¿Quién es el correo? Es la misma... Y aparte, también hay centrales de riesgo que son privadas, ¿no? Como Experian, Centim, que realmente dan cierta información, no solamente de deudas financieras, sino de deudas no financieras.
+
+Ya me pago de servicios y todo eso. Ah, cierto, este... Teníamos la idea, mire, una de las principales ideas es esto de... Es esto de ofrecer lo siguiente. Teníamos la idea de que, por ejemplo, restaurantes, así como, no sé, el de la esquinita ahí, por lo general tienen que tener el suficiente internet como para poder cobrar con POS, pero no ofrecen el internet a sus clientes, entonces lo que se planteaba era de que se les ofrezca, a Hathor Hill les ofrezca como que... le dan una subvención para el 70% del recibo de internet, que te den un módem también, y así es como que le ofrecen a sus clientes... Aparte, es súper privada su módem.
+
+Para darle, promocionarse como que mi local, mi negocio, tiene internet gratis para ti. Entonces, ahí lo que queríamos es ver si se podía hacer una asociación con Claro, por ejemplo, o con el proveedor que se utiliza en la sede de Caja Trujillo, y que les den un descuento para el pago. Por contrato, por ejemplo, hay situaciones en las que hay locales que no tienen internet directamente, entonces, saben lo que es este proveedor, ese proveedor les puede poner el módem.
+
+Ustedes están subvencionando, entonces, por conmemoración, pueden decirle, ok, yo te subvenciono para parte de la subvención, yo te estoy consiguiendo un nuevo cliente que va a estar asociado a ti. O sea, puede ser, chicos, ahí sí el temita está en el impacto económico que se implicaría, ¿no? O sea, es que... ¿Cómo lo están planteando? O sea, eso es lo que... O sea, es una parte de que queríamos saber cómo está, pero la idea que nosotros teníamos es de que cuando ya se le ponga el internet a Caja Trujillo, lo que va a ganar no es dinero, sino datos, o sea, los nuevos clientes. ¿Por qué? Para que se registren en la red pública.
+
+Lo que les conseguimos a ustedes no es tanto el dinero directamente de lo que van a tener, lo que les conseguimos a ustedes son los permisos para poder recoger los datos de todos los clientes que van a visitar. Cada persona que use la red pública tiene que aceptar la política de... Y aceptar que ustedes puedan haberle hecho todo el mapeo de sus datos. Ya, pero eso sería el Wi-Fi por cliente, ¿algo así? Ajá, o sea, cada usuario que se conecta a la red pública del restaurante, por ejemplo, tendría que aceptar... ¿Qué tan frecuente se soluciona? Porque al menos a mí me daría miedo aceptar, escuchar, que me toquen... Pero para eso usted tiene que leer los términos y condiciones.
+
+Y la cantidad de personas que leen los términos y condiciones es muy baja. Entonces legalmente usted está aceptando y no es una idea que no haya funcionado. Es una idea que ha funcionado en Latinoamérica.
+
+¿Hay casos así vigentes? Sí, hay casos así en México y Colombia. Y el único es que no lo han intentado entidades financieras. No porque no funcione, porque no se han empezado a aprobar este método.
+
+¿Saben por qué de repente una estacionadora debería hacer el cruce y ver qué tan rentable es respecto al tema de conseguir data? Por ejemplo, en un restaurante de las 100 personas que llegan en un día, unas 40 se registran. Y de eso ya tienen datos de 42 personas. ¿Y alguna de ellas que les des un crédito? Les comento más o menos porque actualmente si hay un negocio o un rubro dedicado a vender data de clientes, habría que hacer el cruce qué tanto sería el impacto si me conviene comprarlo aparte o si me conviene financiar el wifi.
+
+¿Pero qué tan legal es que ustedes compren data? Es legal, totalmente legal. Se hacen esas compras todas las entidades financieras del trabajo, inclusive empresas de otros rubros. ¿Quién les vende y qué le venden? Por ejemplo, te venden Experian. 
+
+Experian es una central de riesgo ya privada que te vende data de clientes. De hecho, cada consulta, por ejemplo, yo te puedo filtrar aquí. ¿Pero esos son clientes formales, no? No, cualquier persona.
+
+Cualquier persona ya que tiene mayor de 18 años le pueden ver su historial. ¿Y entonces por qué Caja Trujillo no simplemente ha comprado todos? Sí, se compra con frecuencia, solo que el tema está en… Ah, son nombres recurrentes. Es que no somos la única entidad que compra datos.
+
+O sea, lo que te venden a ti no se lo pueden vender a otro. No, también, o sea, se lo venden a todos y ya es un canibalismo ver quién llega, quién le ofrece un mejor producto, un mejor servicio. ¿Cuántos recursos? Tendría que verlo a detalle, no tengo el número, pero por eso justamente habría que hacer el cruce qué te conviene más.
+
+Claro, sí, ahí sí. ¿En qué sentido privado es? ¿Cómo consigue los datos? Hace cruces también con centrales de riesgo, tiene convenios con, por ejemplo, con empresas de servicios, llámese, de telefonía, de agua, y hace un consolidado de esa información. O sea, como nosotros ya autorizamos.
+
+Exactamente, correcto. Sería lo mismo que vamos a hacer. Pero aquí Caja Trujillo tendría el permiso directo del usuario, no por un tercero.
+
+¿Cómo le dices al usuario que has comprado su información del website? Claro, inclusive, por ejemplo, en la central de riesgo que les menciono, yo te filtro a ti y otra entidad puede ver que Caja Trujillo te ha filtrado. Entonces, todos los que tengan ese servicio, como que pueden verse de alguna forma. ¿De qué estado va a arrollar? ¿Quién arrolla? De innovación.
+
+¿Por ahora no? No, es que él era abogado. No sé, a mí me dicen innovación. Está claro.
+
+Ya, por ahí diría, chicos. No, o sea, es una alternativa, de hecho, no les digo que no, pero tendría que hacerse el análisis de qué te conviene más, ¿no? Comprar data aparte, o el mismo Experian, o Wi-Fi. Díganos una cifra.
+
+Los haría patinar, de verdad, porque no tengo el número exacto. ¿Pueden conseguir la cifra? Sí, sí, sí. Si esa data que saben ustedes la saben los directivos, y nosotros presentamos esa idea, no van a decir que pusiéramos la misma data y no tenemos esa data.
+
+O sea, no les podría garantizar, ni siquiera si es confidencial o se puede compartir. Al menos esa es la estimación, ¿no? Sí. Competimos contra un precio que no sabemos cuál es.
+
+Exactamente. Pues esa alternativa existe. Ya te dije, abarate los costos.
+
+Denle una chequeada de repente a Experian Sentinel, y no es la única. Está Equifax. No, pero en realidad ustedes tienen convenios en que les cobren menos.
+
+Exacto. ¿Ya ves? Ajá, están aquí. Yo quería saber si el problema, el desafío que nos dieron es encontrar clientes donde no los vean.
+
+Exacto, porque es que como sabemos, los owners, mirad que ustedes tienen problema de colectar data de forma legal. Entonces, como les están diciendo, no sé, aquí le… Es que ahorita hay un temita con la ley anti-spam, no sé si… Lo que todos están haciendo es justamente lo que tú comentas, ¿no? Ponerle los términos de condición, el uso de datos, ¿ya? Porque actualmente para contactar a un cliente, si no tiene sus permisos, la caja corre el riesgo. Cualquier institución financiera corre el riesgo de caer en una multa, ¿no? Básicamente eso.
+
+Y si es una alternativa, lo de acá, pero habría que hacer el balance porque acá, o sea, a diferencia de comprar data directamente, le estamos pagando el servicio al cliente, ¿no? Y, por lo tanto, evaluando, no sé, la caja de perfil tiene, estimando, suponiendo que tenga 200.000 clientes, un plan de datos regular, cruce que esté 50, 40, 30 soles. Es que sería por clientes, nosotros queremos decir, un solo lugar, conseguir a muchas personas con un plan. Claro, claro, por eso les digo, habría que hacer ese bench de qué tanto impacto sería uno, ¿no? Ahí está, ahí está el reto.
+
+¿Algo más que haría ahora? Teníamos planteado, ¿no?, que, por ejemplo, si quiere contratar un servicio de internet de 90 soles, para el cliente, para el usuario, bueno, para el dueño del restaurante, él solo paga 27. Entonces habría una motivación para contratarlo y para asociarse con Caja Trujillo. El cliente del restaurante gana el internet gratis y Caja Trujillo gana... ...los datos.
+
+Algo que se me ocurre, aparte de eso, no sé, ofrecerle como algo asociado a un producto creditisimo, ¿no? De repente el cliente quiere financiarse, no sé, por ejemplo, el rubro que acepten bastantes clientes, que tengan bastante influjo de gente, y tal vez dentro del producto creditisimo amarrarle, ¿no?, tipo como si fuera un seguro. Oye, quieres asociarte a este plan, lo que dure tu... El pago de tus botas asociada al plan de Wi-Fi, ¿no? Eso sí, supongo. Pero ya va más allá de lo que ustedes, con toda la data que les proporcionamos nosotros, ya al haber aceptado las premisas, ustedes cruzan toda esa data, analizan esa data, analizan al cliente y ya ustedes pueden ver si le mandan un prospecto o nada.
+
+No sé, como, es el producto final, eso, pero eso ya es parte de lo que nos hicieron nosotros cuando hablamos con Wounder, era que ustedes ya tenían analíticos que les proporcionaban eso. Entonces, nosotros tratar de hacer eso no llegaríamos al nivel de los exportos que hubieron ustedes para cruzar la data. No, no, claro.
+
+Lo que nos insistían nosotros era darle la data, darles el permiso para cruzar esa data. Exactamente. No, lo que voy es, por ejemplo, no amarrarlo así, como algo individual el plan, sino de repente asociarlo a una línea de crédito.
+
+Ah, por ejemplo de que, además, si necesitas un crédito, te damos como, pagas un 2% menos o algo. Pagas, no sé, un porcentaje adicional y te financiamos o derramas una parte, ¿no?, y te proveemos con el convenio tipo la línea de internet. Ahí, por ejemplo, podríamos conectar a un cliente con toda la línea que pueda aceptar sus términos y condiciones.
+
+O sea, como una red. ¿Proponen que el cliente que acepte un crédito se le otorga el beneficio de la subvención de internet? No, se le ofrezca, ¿no? ¿O que el cliente que acepta la subvención de internet tenga como que un crédito más favorable? Podría ser también. ¿De ambos lados? Sí.
+
+O sea, puede ser de ambos lados. Se queda el crédito del cliente, ¿no? Ah, ya, o sea, igual acá se podría poner con una parte de un lado y del otro. Claro, no sé, por ejemplo, un crédito para tu negocio con una línea de internet.
+
+Ah, lo vas a hacer en Uber, ¿no? Ah. Podría ser. Y ahí, no solamente estaríamos dando una línea de internet simple, sino ya, de alguna otra forma, renovando el crédito de un cliente, ¿no? Dándole la oportunidad de que agarre un crédito.
+
+Exacto. Ahí podrían agarrar por todos lados. Para el venido del negocio.
+
+Y conseguir data de clientes, ¿no? De potenciales clientes, mejor dicho. Por eso. ¿Alguna cosa más? Acá me voy a este caso de experiencia.
+
+Y menciona que es solo para, o sea, solo lo puedes usar cuando el tipo ya es cliente todo el día y ver su historial de crédito. No es que tengas los datos de un nuevo. Nosotros lo que hacemos es buscar un nuevo cliente.
+
+De hecho, sí se puede hacer el filtro. Si ustedes, de hecho, Experian tiene una app. Porque dice que según la ley 274890, lo único que se puede hacer es evaluar la capacidad de pago.
+
+O sea, se supone que tú solo tienes, o sea, ya es cliente tuyo, pero no conoces cómo es un pagador, ¿no? Entonces Experian te vende sus datos y ahí recién puedes usarlo. Lo que es Experian, tú puedes ver el récord crediticio que tiene el cliente y cómo está actualmente. Y aparte de eso, que es deudas financieras, también las deudas no financieras.
+
+Por ejemplo, el tema de pago de servicio. Sale, inclusive, que tanto atraso tienes con tu recibo de claro o con tu recibo de agua. Ya, pero claro, pero no te da la facultad de poder llamar al cliente y ofrecerle un crédito.
+
+Ah, llamarlo, ¿no? O sea, te hace como una perspectiva de cómo es el cliente en el sistema financiero. Nosotros le damos el consentimiento de que podemos, bueno, podemos contactarlo. O sea, es más que todo para nuevos clientes como nosotros.
+
+Ya, pero entonces en el caso de Experian no podríamos comparar los precios porque Experian no te da nuevos clientes. O sea, quizás por problemas, no sé si se puede. No, es que legalmente no se puede hacerlo.
+
+Ya, no, pero si ahí ya se dedican al tema de venta de datos, ¿no? No creo que sería posible porque hay una ley que protege. ¿Qué pasa en realidad? ¿Ah? ¿Qué pasa en realidad? Eh, lo que es Experian, si ustedes buscan, por ejemplo, el app de Sentiment, ya, dado que cargan en sus celulares, de hecho, ustedes pueden hacerse el filtro ustedes mismos, ¿ah? ¿En serio? ¿En serio? Ya, y les sale cómo está su histórico y hasta pueden pagar por consultas de otros, o sea, pagar individualmente por consultas de otros. Sí, pero no te da la facultad de poder, viendo eso, contactarlo.
+
+A eso me refiero. Ya, pues nosotros lo que sí estamos haciendo es que el cliente está dando el consentimiento de poder contactar. Ah, pero ustedes tendrían que pagar por cada cliente nuevo, ¿no? O sea, por cada cliente evaluado.
+
+Para evaluarlo. Para evaluarlo. Ya, eso es aparte.
+
+Para evaluarlo. O sea, por cada consulta que hagan de una persona. Claro, de hecho, cada consulta tiene un precio.
+
+Ajá. Sí. Información confidencial.
+
+No, detalles sí no lo tengo, porque eso sí lo ve el departamento comercial. No tengo el detalle. Pero sí, de hecho, es información confidencial.
+
+Acá dice que es un paquete de consulta, y solo es 30 por consulta. Ah, pero eso es a nivel persona, ¿verdad? Tampoco, no sé, tú quieres entrar, ver, lo buscas en Sendinelli. Las tiendas financieras no dicen nada.
+
+Ajá. Yo me preguntaba, porque si el problema es conseguir los datos, entonces directamente que le compren los 30 o los no sé cuántos millones que hay en Perú a la empresa y ya está. Sí, pero no puedes usarlo.
+
+El tema, chicos, también es que la caja de truquillos no es la única entidad financiera, ¿no? O sea, la misma data que te pueden de alguna forma hacer llegar a ti individualmente, también se la pueden hacer llegar a otra institución, ¿no? Y ahí ya entra la competencia. O sea, qué tasa es mejor, qué producto es mejor, qué facilidad le vas adquiriendo. Sí, o sea, el chico que truquilla compra algo, otra caja, sin haberlo comprado, lo puede ver.
+
+Muy claro, muy claro. Porque no entiendo eso de que si una caja lo compra, la otra no puede ser competencia, porque se supone que solo compras el dato del cliente tú. Tendría que ver si hay un convenio de confidencialidad, o perdón, de exclusividad más que nada, ¿no? Ahí sí no tengo el detalle de cómo es más que todo eso.
+
+De repente, no sé, te pueden decir, o ya, yo te compro eso, pero no se lo vendas a nadie más. No, me refería más como que yo lo compro, pero cuando yo lo compro ya ahora es visible para todos. ¿Cómo así? O sea, porque como menciona que si evalúa un cliente con sus datos, ya, luego otra caja puede hacer lo mismo o así, pero la otra caja no tiene forma de enterarse que se hizo eso con ese cliente, ¿no? No me queda claro.
+
+O sea, yo lo evalúe. Si usted fuera otra caja, tendría la forma de saber que yo lo evalúa, ¿eh? Ah, que yo lo he evaluado, no. O sea, sí, tu sistema es privado, ¿no? Porque la evaluación por lo general la haces con la información que manejas tú, de la visita que tú has hecho.
+
+O sea, para datos de clientes, datos de personas que no son clientes. O sea, así, los que se compran, pues, de lo que nos falta. No, o sea, si tú lo estás haciendo de forma privada, no tendría un problema saberlo.
+
+Entonces, ¿por qué dice que esta otra caja puede hacer lo mismo? Ah, no, el tema está en que tú tienes la data, no sé, de 10 clientes, ¿verdad? Tú tienes familiares. O sea, viene algún entidad y te dice, oye, quiero ofrecer créditos. O sea, contáctame con ellos o qué sé yo.
+
+Pero viene otra institución y te dice, oye, yo también quiero ofrecer. Si no tienes algún acuerdo de exclusividad, pueden darte esa información. Y ya ahí iría el que más rápido llegue, el que mejor producto o servicio ofrezca.
+
+Sí, pero o sea, yo lo que voy es, ¿por qué simplemente Caja Trujillo? ¿Cuál es el motivo por el que simplemente no compra los datos de todas las personas que hay en el Perú? Habría que ver en detalle. Ahí sí no tengo el detalle, eso lo vemos justamente en la... Esa es mi duda, porque si el problema es obtener los datos de las personas, ¿por qué simplemente no compra todos? Es que en alguna ocasión no están disponibles, ¿sabes? Sobre todo el tema del contacto, que es lo que más importa a la institución. ¿El contacto? Claro, poder llegar al cliente, porque claro, el nombre, el rubro, hasta puede estar en fuentes públicas, ¿no? Pero más que nada el contacto.
+
+¿Cuál es el medio principal por el que se contactan por celular? Celular y la visita a campo. Según lo que me dijeron era visita a campo. Visita a campo y el celular.
+
+Ah, visita a campo y celular. Ahora, no todos te pueden ofrecer eso, ¿no? Bien, tengo entendido. ¿O puede estar desactualizado? O puede estar desactualizado.
+
+Pasa que el cliente cambia de número, le roban al celular, pucha, la data que ya te dieron en su momento no te sirve de nada. Eso sería una limitante también. Esa es buena info para el cliente.
+
+De hecho, eso es algo que se lucha bastante, ¿ah? Porque sobre todo cuando los clientes caen en mora, pucha, un cliente que está moroso y no quiere pagar, pucha, es tan simple como cambiarse el número. Algunos, pucha, hay casos que hasta se cambian de país. Pucha, ¿qué haces ahí? Cuando se cambian de número no pueden ir con claro y decirle, oye, este... Ahí está la chamba, ¿no? Pues tendrías que hacer la búsqueda y todo.
+
+Ah, ¿no es tan simple como simplemente hacer una llamada a clave? ¿O hay que hacer todo un proceso de documento? Es que claro, entiendo que esas empresas de telefonía también tienen acuerdos de confidencialidad. No es que le puedan dar la data cualquiera. Ahí te haría un tema legal, ya que sí, no tengo especialidad en eso.
+
+Entendía que había una limitante ahí, ¿no? Yo creo que eso es todo. Gracias.
+
+(Transcrito por TurboScribe. Actualizar a Ilimitado para eliminar este mensaje.)

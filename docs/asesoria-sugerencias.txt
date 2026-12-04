@@ -1,0 +1,131 @@
+(Transcrito por TurboScribe. Actualizar a Ilimitado para eliminar este mensaje.)
+
+Supongo que lo han vivido, cuando quieren entrar a algo, descargar, tienen el door check, aceptan los términos y aceptan los términos adicionales. Pero nunca está arriba el término adicional. En el término adicional, algunos ponen que todos tus datos pueden ser transferidos a cualquier otra empresa.
+
+Tú le estás dando el check ya. Y ese cualquier otro tratado, y esa cualquier otra empresa, es porque se lo transfieren a Expedia, Expedia los compra, los consolida y los sigue transfiriendo porque tú le has dado el check. Me parece que sí está.
+
+Es legal eso. Es legal porque tú mismo has marcado. Y ellos tienen obviamente registrado dónde, cuándo, en qué momento has dado tus consentimientos.
+
+Expedia no hay problema. Expedia es una transnacional acá. Creo que es dueña de Sentinel, creo que era el ex Equifax, creo.
+
+Son empresas que se dedican a eso. ¿Tiene el dato de cuánto le cuesta a Caja Trojillo obtener la data de un cliente? No, no lo tengo. O sea, obtener te dicen, ¿no? Ajá, porque nos dijeron que puedes comprar los datos de un cliente.
+
+Bueno, no de un cliente, sino de... O sea, los datos de un cliente ya los tienes. De un no cliente, de una persona. Cuánto les cuesta comprar el dato.
+
+Sí, lo que pasa que no es que te cobren por unidad. Muchos de ellos te cobran por... Te dan una bolsa, digamos, unos miles. Y luego, este... Te cobran más por colocación.
+
+¿Por qué están desindicados? Yo compro al cliente, pero puede que lo contacten, ¿no? Porque sucede, ¿no? Yo le compro a Expedia. Expedia me da una lista de 100.000, con sus 100.000 teléfonos. Y yo, por más que lo escribo, lo llamo, lo contestan.
+
+No me doy equivocado. Entonces, hay todo un filtro. Por ejemplo, en los términos de las internet.
+
+Nosotros estamos buscando la ubicación de los clientes. Pero no lo estamos haciendo por la página, sino por el acceso al internet. Eso y de todas maneras... Eso sí, eso sí, ten cuidado, porque... O sea, nosotros estamos mapeando y tenemos una parte de arrastreo.
+
+Y mapa de caledor, y todo eso. Búscate ahí la ley de protección de datos. Me parece que si no es a mediados de año, o a principios de año, se ha actualizado.
+
+Y la ubicación se está consiguiendo a segundo grado personal. Antes no estaba. Entonces, lo tienes que declarar.
+
+Claro. O sea, pero de nuestros clientes. O sea, pero... Ah.
+
+A lo que voy, para que conozcan un poco, es que... Hay que ser transparente. O sea, no es como que se conecten y solo por conectarse tú ya puedas agarrar su ubicación. Es que tú tienes que ver que en este mundo tú sí puedes hacer muchas cosas.
+
+Pero hay entes reguladores. Que si te encuentran, te revisan, y no cumpliste, te multan, y ahí desapareces. Por ejemplo.
+
+¿Qué tal? El Poder Judicial tiene la Autoridad Nacional de Protección de Datos Personales. La Autoridad Nacional de Protección de Datos Personales te dice que... Tú tienes que declarar todos los datos que tu empresa maneja. De tus bancos de datos.
+
+Por ejemplo, aquí. Imaginemos. La solución que ustedes dan, pueden darla a través de una empresa tercera.
+
+Una empresa tercera se encarga de recopilar todos estos datos. Y luego se lo envía a la caja turquía. Es serioso.
+
+No creo que la caja turquía se ponga a ganar su business. A instalar routers en los restaurantes. Podría ser a través de una empresa tercera.
+
+Pero esta empresa tercera, al capturar los datos y capturar la localización. Tiene que crear un banco de datos de clientes que se conecta a internet. Y ese banco de datos, a través de una ficha.
+
+Lo tiene que declarar y mandar a la Autoridad Nacional de Protección de Datos Personales. Inclusive, si tú ese banco de datos no lo guardas en tu servidor local. Si no lo mandas a la web de Amazon.
+
+En tu ficha tú tienes que indicar a qué país y qué programa está fundando. Eso la autoridad le exige a todo el mundo. Todo el mundo lo debe hacer.
+
+Lo que no lo hace, bueno, en algún día les caerá la... ¿Qué tal? Lo revisará y le caerá la punta. Los estéticos y datos... Ah, no sé si lo hemos dicho. Hemos cambiado el enfoque de nosotros no instalarlo.
+
+Sino hacer que... ¿Sí le contamos? Más o menos, más o menos. Cambiamos el enfoque. Cambiamos el enfoque en lugar de hacer que hemos instalarlo.
+
+Instalarlo nosotros mismos. Hacer que el propio usuario contrate su plan. Pero nosotros solamente le llamamos una parte.
+
+Nosotros le llamamos una parte. Prolongado a que cuando se lo den al Wi-Fi. Acepten los datos.
+
+Que nosotros lo necesitamos para la caja. Claro. Que principalmente es el NNI.
+
+Claro. Pero digamos que ese formulario de datos, de datos, ¿de quién es? ¿De la empresa tercera? O ese formulario de datos puede estar en el... En el front de la empresa. Cafetería, etc.
+
+O sea, cuando te conectas a la red. Claro. Disparo una... Un memoriado.
+
+Si, o sea, se conecta a la red. No puede llevar a la red. O sea, nosotros convocamos... ¿Qué tiene que cargar? Nuestro equipo tiene que crear una plataforma.
+
+Que se conecten algunos de esos Wi-Fi para que hayan capturado directamente. Claro, así sería. Porque lo otro es que hay una empresa tercera que existe.
+
+Así que agregue esa figura y nos traigan a la red. No, tendríamos que ser nosotros. Ya.
+
+Entonces ahí tendríamos... Nosotros dos. Comeríamos esos datos personales. Declarar un nuevo banco de datos.
+
+No, pero es un banco de datos que existe ya. Se llama Banco de Datos de Prospectus. Solamente que en su inscripción tienes que... ¿Cómo se llama? Ampliar el alcance.
+
+Claro, ampliar el alcance. Si es directo con nosotros, sí. Cuando te conectas a la red, no tienes internet todavía.
+
+O sea, yo entro acá. No carga nada. Entonces, ¿para qué hay internet? Tienes que loguear acá.
+
+Y después de que... Ah, exacto. Ahora tienes que leerlos para llegar hasta... Oiga, pero técnicamente para lograr eso o necesitas un router especial o necesitas un box intermedio que te manejes. Ahorita con una laptop nada más lo estamos haciendo.
+
+Claro, porque la laptop es como un box intermedio. Pero el restaurante, si no tiene una laptop, van a necesitar todo. Van a tener que tener una laptop intermedio.
+
+Ajá, o sea, les damos el modem y subvencionamos el... ¿Tu modem soporta para que hagas esto? Teóricamente en el convenio con la empresa. No, es que el modem que nos dan en casa no soporta. Claro, por eso tú vas a comprar otro.
+
+Sí, es bueno que lo considere. También estábamos viendo que podríamos, en caso de que el restaurante no tenga un proveedor de internet, como Goza Trujillo también usa el Claro, asociarnos con Claro para que las instalaciones, los diversos restaurantes que se afilan a nosotros, sean de Claro. Y como le proporcionamos clientes al Claro, como que nos da un pequeño descuento también.
+
+Cliente gana internet, este restaurante gana internet para su negocio. Claro gana nuevos clientes y Goza Trujillo gana datos. Sí, me parece interesante el modelo.
+
+Está bien, porque es un modelo fuera de la caja. Sí, es un modelo fuera de la caja porque solamente hay que ver los números. Sí, tienen que tirar números.
+
+Al final, ya que estamos en el día de... Nosotros venimos de un concurso que dijeron que es el Caja Innova, que lo hacemos todos los años al interno para trabajadores. Y cada año se ha puesto un poco más exigente, porque ya la competencia también se ha puesto más exigente. Y en este lo que ha destacado son los números.
+
+O sea, detrás de cada iniciativa, el problema es la dimensión de los números y la proyección también. Números, números. El número va a ser vital para... Si vas a hacer restaurante, tu base es el número de restaurante.
+
+Sí, claro. Lo bueno es que pueden tirar varios números arriba, porque hablas de un mercado, hablas de una cafetería, de una plazuela. Números pueden estar arriba.
+
+Conveniente por las municipalidades, por ejemplo, para que las pequeñas plazas puedan tener... O incluso algo mucho más eficiente. Te vas a un concierto. A un concierto también.
+
+O las plazuelas. Ustedes no sé si viajan en ruta y ven estas plazas pequeñas de los pueblos pequeños. También necesitan internet para que la plaza pueda tener internet.
+
+Primero, no para plazas. O sea, por lo tanto, para restaurantes y mercados. Pero se esconde que la preferencia es que llega a funcionar en el modelo de negocio.
+
+Puedes mandar postulaciones. O sea, puedes mandar a fillar. Se puede ir ampliando el número de rubros.
+
+Aquí estamos comenzando con un nicho pequeño para comprobar realmente que funciona. Y otra, como tip, muestren el Bench. Yo los escuché que se hace en otros países.
+
+En México, perdón. Tenemos tres países donde esto ha funcionado. Es Brasil, México y Colombia.
+
+Muestren el Bench también. Un tip para el tip de hoy. Nos habían dicho que Caja Trujillo solo puede atender a clientes que están a dos horas de distancia.
+
+La ciudad de acá solo... Pero prácticamente abarcamos todo el país. Ah, ya. Quería saber.
+
+También nos sugirieron que, por ejemplo, aparte de darle esta solución a internet, se le podría ofrecer como... Si tú te afilias... O sea, si tú te afilias a esta subvención, si en algún momento necesitas un crédito, Caja Trujillo, por ser afiliado ya de internet, como que te dé un mejor... ¿Cómo se dice? No sé si una mejor tasa, pero te puedo meter al grupo de, no sé, cliente viva o algo así. ¿Cuál sería el beneficio? Ya te vas a creer que no puedo jugar. Depende de dos factores.
+
+Ah, con las tasas no podemos jugar. Con ahorro sí podríamos ver. ¿Ya los tendríamos finalizados? Con ahorro sí. 
+
+Con ahorro puede ser... Primero, lo primero, ¿qué más? Yo convengo a la cafetería, le abro una cuenta de Caja Trujillo para subvencionarle ahí, a través de la cuenta y del app. Voy incentivando que utilicen el app. Ah, o sea, podríamos ponerlo como los pasos.
+
+Por ejemplo, para el empresario, ¿no? Business to business, ¿no? Para el empresario, quieres que te subvencione, abres una cuenta en Caja Trujillo, descárgate el aplicativo móvil y te voy a estar subvencionando por ahí. Y voy teniendo más cuentas además. Y es más, si tú pasas seis meses y seguimos con el convenio contigo y eres rentable, te puedo dar acceso a un plazo fijo especial con una tasa mayor al acto.
+
+Pero ¿no que con las tasas no podemos jugar? No, pero con las tasas de pasivos sí. Con las de ahorro sí, con las tasas de créditos no. Las de activos, los productos activos no.
+
+¿No hay un número concreto que podamos poner ahí o simplemente lo escondemos como... Puedes ver el tarifario de la Caja Trujillo para que veas cuánto tiene de tasa y cuánto es la tasa preferencial. Ah, ya veo. Y es medio punto más que la tasa de... Sí, es que lo que pasa es que la gente se mueve por medio punto o un punto en plazo fijo.
+
+Hace la diferencia. Yo te pago 5.5 y el otro te pago 6. La gente se va en seis. Parece poquito medio punto, ¿no? Pero no lo es.
+
+Oye, Gustavo. ¿Terminamos o no? Sí, sí. Ahorita si te vienes, no pasa nada.
+
+O sea, por las escaleras. Números, números, le dicen que lo miran a él. ¿Por qué, ah? Que él está encargado.
+
+No, no, no. Él no dice nada, pero todos lo miran después. Tiene que resolverlo.
+
+Ese va a ser el truco, ¿verdad? Ya, escucha. Le estamos enseñando...
+
+(Transcrito por TurboScribe. Actualizar a Ilimitado para eliminar este mensaje.)
