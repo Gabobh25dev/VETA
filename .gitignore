@@ -4,3 +4,4 @@ dist/
 .astro/
 .svelte-kit/
 *.log
+__pycache__
