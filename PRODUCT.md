@@ -8,7 +8,7 @@ web
 
 ## Users
 
-- **Dueños y encargados de restaurantes, pollerías, cevicherías, juguerías, cafeterías y negocios gastronómicos en Trujillo y La Libertad (Perú):** personas naturales con negocio (RUC 10 o sin RUC) o empresas (RUC 20) que desean ofrecer Wi-Fi gratuito a sus clientes sin exponer su red privada ni su POS, ahorrando el 70% de su gasto de internet.
+- **Dueños y encargados de restaurantes, pollerías, cevicherías, juguerías, cafeterías y negocios gastronómicos en todo el Perú:** personas naturales con negocio (RUC 10 o sin RUC) o empresas (RUC 20) que desean ofrecer Wi-Fi gratuito a sus clientes sin exponer su red privada ni su POS, pagando solo el 30% de su recibo de internet.
 - **Evaluadores del reto Caja Trujillo:** equipo de Innovación y Datos de Caja Trujillo que evalúa la viabilidad comercial, legal y operativa del programa VETA.
 
 ## Product Purpose
@@ -22,7 +22,7 @@ Caja Trujillo **no opera ni mantiene el servicio de internet** como telco: entre
 ## Operating Context
 
 - **Entorno de uso:** Dueños de restaurantes navegando desde celular o laptop en su local.
-- **Flujo de afiliación:** La landing (`/`) informa con fotografías reales, iconos, calculadora interactiva del 70% y diagrama de red separada; mantiene un botón de llamado a la acción en el hero y otro en la esquina al hacer scroll. Al pulsar el CTA se abre `/afiliacion`, un registro visual en 3 pasos con iconos por rubro y mapa interactivo de Trujillo.
+- **Flujo de afiliación:** La landing (`/`) informa con fotografías reales, ilustración editorial del módem separado y calculadora interactiva del 70%; mantiene un botón de llamado a la acción en el hero y otro en la esquina al hacer scroll. Al pulsar el CTA se abre `/afiliacion`, un registro visual en 3 pasos con iconos por rubro y mapa interactivo de todo el Perú.
 - **Marco legal (Ley N° 29733 — Perú):** Consentimiento explícito desmarcado por defecto y enlace directo a la Política de Privacidad oficial de Caja Trujillo.
 
 ## Capabilities and Constraints

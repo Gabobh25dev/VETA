@@ -94,8 +94,8 @@ La superficie **Restaurantes Aliados** (`web-restaurant-partners`) combina fotog
 
 ## Layout
 
-- Hero fotográfico a pantalla completa (`min-h-[86vh]`) con gradiente lateral cálido para lectura limpia a la izquierda y escena viva del restaurante a la derecha, sin tarjetas incrustadas sobre el titular.
-- Secciones amplias (`py-20 sm:py-28`) alternando la calculadora interactiva del 70%, 3 historias fotográficas alternadas, diagrama animado de red separada, vitrina interactiva de rubros con enlaces preseleccionados a `/afiliacion?rubro=...`, línea de 3 pasos y preguntas frecuentes.
+- Hero fotográfico a pantalla completa (`min-h-dvh`) sin franja blanca inferior, con velos laterales/superiores cálidos para lectura limpia a la izquierda y escena viva del restaurante a la derecha.
+- Secciones amplias (`py-24 sm:py-32`) con la calculadora interactiva del 70%, ilustración editorial a ancho completo del módem separado, 3 historias fotográficas alternadas sin cajitas de iconos sobre los títulos y preguntas frecuentes con cobertura en todo el Perú.
 - Cabecera fija que pasa de transparente sobre el hero a blanca al hacer scroll, acompañada del botón flotante en la esquina inferior derecha (`FloatingCta`).
 
 ## Elevation & Depth
@@ -109,10 +109,9 @@ La superficie **Restaurantes Aliados** (`web-restaurant-partners`) combina fotog
 ## Components
 
 - **`SiteHeader.svelte`:** barra fija transparente sobre el hero que cambia a fondo blanco con sombra sutil al hacer scroll.
-- **`SavingsCalculator.svelte`:** calculadora interactiva del apoyo del 70% mensual (y 70% de instalación inicial si aún no cuentan con internet).
-- **`NetworkFlowVisual.svelte`:** diagrama interactivo con líneas SVG animadas mostrando `Tu operador actual → Nuevo módem aliado → Tu Red Privada (POS) / Caja Trujillo Gratis`.
-- **`RubrosShowcase.svelte`:** 8 tarjetas con iconos `lucide-svelte` que abren `/afiliacion?rubro=...` con el rubro preseleccionado.
-- **`PartnerApplicationForm.svelte` + `TrujilloMapPicker.svelte`:** registro visual en 3 pasos con mapa interactivo Leaflet de Trujillo y consentimiento Ley N° 29733 desmarcado por defecto.
+- **`SavingsCalculator.svelte`:** calculadora interactiva del apoyo del 70% mensual (y 70% de instalación inicial si aún no cuentan con internet), sin cajitas de iconos decorativos.
+- **Ilustración editorial del módem separado (`como-funciona-ilustracion.jpg`):** pieza visual limpia sobre `#FAF8F5` que explica el aislamiento POS vs Wi-Fi de clientes sin bloques técnicos.
+- **`PartnerApplicationForm.svelte` + `PeruMapPicker.svelte`:** registro visual en 3 pasos con selector visual de rubros, mapa interactivo Leaflet de todo el Perú (región + distrito + pin arrastrable) y consentimiento Ley N° 29733 desmarcado por defecto.
 
 ## Do's and Don'ts
 
