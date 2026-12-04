@@ -202,7 +202,8 @@
             Portal Cautivo Wi-Fi · Conexiones y Prospectos
           </h2>
           <p class="mt-0.5 mb-0 text-xs text-muted">
-            Derecho de revocatoria activo conforme a Ley N° 29733
+            Ley N° 29733 · Solo ubicación del punto de acceso (ANPD), fecha/hora
+            auditable y revocatoria en 1 clic
           </p>
         </div>
 
@@ -457,6 +458,16 @@
                     ? 'Ya tiene internet (apoyo 70% mensual)'
                     : 'Sin internet (apoyo 70% instalación + mensual)'}
                 </p>
+                {#if p.interesConvenioClaro}
+                  <div class="mt-1 inline-flex items-center gap-1.5 rounded-md border border-brand-red-cta/25 bg-brand-red-soft/60 px-2 py-0.5 text-[11px] font-bold text-brand-red-deep">
+                    <img
+                      src="/assets/logo-claro.svg"
+                      alt="Claro"
+                      class="h-3.5 w-3.5 rounded-full"
+                    />
+                    <span>Interés en Convenio Claro (+10% desc. total)</span>
+                  </div>
+                {/if}
               </div>
 
               <div class="flex items-center justify-between gap-2 pt-1">

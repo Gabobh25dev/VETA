@@ -1,6 +1,13 @@
 <script lang="ts">
   import {
+    evaluateAgencyCoverage,
+    formatTravelDuration,
+    type AgencyFeature,
+    type AgencyFeatureCollection
+  } from '@/lib/coverageGeo'
+  import {
     API_BASE_URL,
+    CDN_BASE_URL,
     createCartoLightStyle,
     formatNumber,
     formatShortDate,
@@ -27,6 +34,7 @@
   let mapInstance: maplibregl.Map | null = null
   let mapReady = $state(false)
   let activePopup: maplibregl.Popup | null = null
+  let agencies = $state<AgencyFeature[]>([])
 
   const SEGMENT_ORDER = ['AAA', 'AA', 'A', 'B', 'C', 'SIN_HISTORIAL']
   const SEGMENT_COLORS: Record<string, string> = {
@@ -116,6 +124,13 @@
 
   onMount(() => {
     let alive = true
+    void fetch(`${CDN_BASE_URL}/points/peru-agencias-cajatrujillo.geojson`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: AgencyFeatureCollection | null) => {
+        if (alive && data?.features) agencies = data.features
+      })
+      .catch(() => {})
+
     if (mapContainer) {
       maplibregl.setWorkerUrl('/assets/maplibre-gl-worker.mjs')
       const map = new maplibregl.Map({
@@ -208,18 +223,30 @@
         map.on('click', 'veta-points', (e) => {
           const f = e.features?.[0]
           if (!f || f.geometry.type !== 'Point') return
+          const [lon, lat] = f.geometry.coordinates as [number, number]
           const p = f.properties ?? {}
+          const cov = evaluateAgencyCoverage(lon, lat, agencies)
+          const covHtml = cov
+            ? `<div style="margin-top:7px;padding-top:7px;border-top:1px solid #EAE2D9;font-size:11px;">
+                <div style="font-weight:700;color:#1C1615;">Agencia: ${cov.agencyName}</div>
+                <div style="color:#574B48;">${cov.distanceKm} km · ~${formatTravelDuration(cov.travelMinutes)} (${cov.mode})</div>
+                <div style="display:inline-block;margin-top:4px;padding:2px 6px;border-radius:5px;background:${cov.withinPolicy ? '#E6F5F0' : '#FDECEC'};color:${cov.withinPolicy ? '#0F6E56' : '#B80F12'};font-weight:700;">
+                  ${cov.withinPolicy ? 'Dentro de política (≤ 2h)' : 'Fuera de política (> 2h)'}
+                </div>
+              </div>`
+            : ''
           activePopup?.remove()
-          activePopup = new maplibregl.Popup({ offset: 12, maxWidth: '260px' })
-            .setLngLat(f.geometry.coordinates as [number, number])
+          activePopup = new maplibregl.Popup({ offset: 12, maxWidth: '275px' })
+            .setLngLat([lon, lat])
             .setHTML(
               `<div style="font-family:'Work Sans',sans-serif;color:#1C1615;">
-                <div style="font-size:11px;font-weight:700;color:#B80F12;">${p.tipo} · ${titleCaseEs(p.departamento || '')}</div>
+                <div style="font-size:11px;font-weight:700;color:#B80F12;">${p.tipo} · ${titleCaseEs(String(p.departamento || ''))}</div>
                 <div style="font-size:13px;font-weight:700;margin-top:2px;">${p.nombre || p.codigo}</div>
                 <div style="font-size:12px;color:#3A302E;margin-top:6px;">
                   Sesiones: <strong>${p.sesiones}</strong> · Consent.: <strong>${p.tasaConsentimientoPct}%</strong><br/>
                   Recurrencia: <strong>${p.tasaRecurrenciaPct}%</strong>
                 </div>
+                ${covHtml}
               </div>`
             )
             .addTo(map)
@@ -604,6 +631,7 @@
           <thead>
             <tr class="border-b border-line bg-canvas text-[11px] font-bold text-muted uppercase">
               <th class="px-4 py-2.5">Hotspot / Zona</th>
+              <th class="px-3 py-2.5">Agencia / ≤ 2h</th>
               <th class="px-3 py-2.5">Canal</th>
               <th class="px-3 py-2.5 text-right">Sesiones</th>
               <th class="px-3 py-2.5 text-right">Consent.</th>
@@ -614,12 +642,34 @@
           <tbody class="divide-y divide-line-soft">
             {#if overview && overview.topHotspots.length > 0}
               {#each overview.topHotspots as hs (hs.codigo)}
+                {@const cov = evaluateAgencyCoverage(hs.lon, hs.lat, agencies)}
                 <tr class="hover:bg-canvas/70">
                   <td class="px-4 py-2.5">
                     <span class="block font-bold text-ink">{hs.nombre}</span>
                     <span class="text-[11px] text-muted">
                       {titleCaseEs(hs.distrito)}, {titleCaseEs(hs.departamento)}
                     </span>
+                  </td>
+                  <td class="px-3 py-2.5">
+                    {#if cov}
+                      <span class="block text-[11px] font-bold text-ink">
+                        {cov.agencyName}
+                      </span>
+                      <span
+                        class={[
+                          'inline-block rounded px-1.5 py-0.5 text-[10px] font-bold',
+                          cov.withinPolicy
+                            ? 'bg-ok-soft text-ok'
+                            : 'bg-warn-soft text-warn'
+                        ]}
+                      >
+                        {cov.withinPolicy
+                          ? `≤ 2h (${cov.mode})`
+                          : '> 2h fuera'}
+                      </span>
+                    {:else}
+                      <span class="text-[11px] text-muted">—</span>
+                    {/if}
                   </td>
                   <td class="px-3 py-2.5">
                     <span
@@ -649,7 +699,7 @@
               {/each}
             {:else}
               <tr>
-                <td colspan="6" class="px-4 py-8 text-center text-muted">
+                <td colspan="7" class="px-4 py-8 text-center text-muted">
                   {loading
                     ? 'Cargando hotspots...'
                     : 'No hay hotspots para los filtros elegidos.'}
