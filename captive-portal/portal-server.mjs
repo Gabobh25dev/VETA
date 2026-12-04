@@ -32,7 +32,7 @@ const authorizedNames = new Map();
 function execAsync(cmd, args) {
   return new Promise((resolve) => {
     execFile(cmd, args, { timeout: 2000 }, (err, stdout) => {
-      resolve(err ? '' : String(stdout || ''));
+      resolve({ ok: !err, stdout: err ? '' : String(stdout || '') });
     });
   });
 }
@@ -49,18 +49,23 @@ async function getLiveActiveClients() {
   if (authorizedUntil.size === 0) return [];
 
   // Verifica qué estaciones siguen físicamente conectadas al Wi-Fi (iw station dump + tabla ARP)
-  const [stationOut, neighOut] = await Promise.all([
+  const [stationRes, neighRes] = await Promise.all([
     execAsync('iw', ['dev', AP_IFACE, 'station', 'dump']),
     execAsync('ip', ['neigh', 'show', 'dev', AP_IFACE]),
   ]);
 
   const associatedMacs = new Set();
-  for (const m of stationOut.matchAll(/Station\s+([0-9a-f:]{17})/gi)) {
+  for (const m of stationRes.stdout.matchAll(/Station\s+([0-9a-f:]{17})/gi)) {
     associatedMacs.add(m[1].toLowerCase());
   }
 
+  // Si iw respondió bien y hay 0 estaciones asociadas al Wi-Fi, no hay nadie conectado ahora
+  if (stationRes.ok && associatedMacs.size === 0) {
+    return [];
+  }
+
   const ipToMac = new Map();
-  for (const line of neighOut.split('\n')) {
+  for (const line of neighRes.stdout.split('\n')) {
     const m = /^(\d+\.\d+\.\d+\.\d+)\s+.*lladdr\s+([0-9a-f:]{17})/i.exec(line.trim());
     if (m) ipToMac.set(m[1], m[2].toLowerCase());
   }
@@ -69,10 +74,7 @@ async function getLiveActiveClients() {
   for (const ip of authorizedUntil.keys()) {
     const mac = ipToMac.get(ip);
     // Si tenemos la MAC y ya no aparece en iw station dump, el celular apagó el Wi-Fi / se desconectó
-    if (stationOut && mac && !associatedMacs.has(mac)) {
-      continue;
-    }
-    if (stationOut && associatedMacs.size === 0) {
+    if (stationRes.ok && mac && !associatedMacs.has(mac)) {
       continue;
     }
     clients.push({ ip, nombre: authorizedNames.get(ip) || undefined });
