@@ -1,0 +1,914 @@
+{
+  "totales": {
+    "departamentos": 25,
+    "mercadosCenama": 2612,
+    "puestosFijos": 328946,
+    "puestosActivos": 273733,
+    "mercadosOsm": 2069,
+    "restaurantesOsm": 16742
+  },
+  "departamentos": [
+    {
+      "ccdd": "15",
+      "departamento": "LIMA",
+      "mercadosCenama": 1232,
+      "puestosFijos": 132716,
+      "puestosActivos": 110229,
+      "mercadosOsm": 964,
+      "restaurantesOsm": 6836,
+      "bbox": [
+        -77.8863,
+        -13.3231,
+        -75.5075,
+        -10.2773
+      ],
+      "distritosUrl": "geo/distritos/15.geojson"
+    },
+    {
+      "ccdd": "13",
+      "departamento": "LA LIBERTAD",
+      "mercadosCenama": 160,
+      "puestosFijos": 22816,
+      "puestosActivos": 17705,
+      "mercadosOsm": 79,
+      "restaurantesOsm": 1114,
+      "bbox": [
+        -79.6906,
+        -8.9692,
+        -76.9012,
+        -6.9415
+      ],
+      "distritosUrl": "geo/distritos/13.geojson"
+    },
+    {
+      "ccdd": "02",
+      "departamento": "ANCASH",
+      "mercadosCenama": 109,
+      "puestosFijos": 19065,
+      "puestosActivos": 15018,
+      "mercadosOsm": 77,
+      "restaurantesOsm": 1138,
+      "bbox": [
+        -78.6585,
+        -10.7864,
+        -76.726,
+        -8.0509
+      ],
+      "distritosUrl": "geo/distritos/02.geojson"
+    },
+    {
+      "ccdd": "14",
+      "departamento": "LAMBAYEQUE",
+      "mercadosCenama": 63,
+      "puestosFijos": 14640,
+      "puestosActivos": 13998,
+      "mercadosOsm": 50,
+      "restaurantesOsm": 291,
+      "bbox": [
+        -80.6271,
+        -7.1771,
+        -79.1209,
+        -5.481
+      ],
+      "distritosUrl": "geo/distritos/14.geojson"
+    },
+    {
+      "ccdd": "07",
+      "departamento": "CALLAO",
+      "mercadosCenama": 171,
+      "puestosFijos": 16979,
+      "puestosActivos": 13614,
+      "mercadosOsm": 123,
+      "restaurantesOsm": 482,
+      "bbox": [
+        -77.188,
+        -12.0795,
+        -77.0779,
+        -11.8182
+      ],
+      "distritosUrl": "geo/distritos/07.geojson"
+    },
+    {
+      "ccdd": "20",
+      "departamento": "PIURA",
+      "mercadosCenama": 76,
+      "puestosFijos": 15696,
+      "puestosActivos": 13290,
+      "mercadosOsm": 52,
+      "restaurantesOsm": 443,
+      "bbox": [
+        -81.3281,
+        -6.3721,
+        -79.21,
+        -4.0829
+      ],
+      "distritosUrl": "geo/distritos/20.geojson"
+    },
+    {
+      "ccdd": "08",
+      "departamento": "CUSCO",
+      "mercadosCenama": 72,
+      "puestosFijos": 12096,
+      "puestosActivos": 11931,
+      "mercadosOsm": 106,
+      "restaurantesOsm": 1600,
+      "bbox": [
+        -73.9722,
+        -15.4571,
+        -70.3458,
+        -11.2123
+      ],
+      "distritosUrl": "geo/distritos/08.geojson"
+    },
+    {
+      "ccdd": "04",
+      "departamento": "AREQUIPA",
+      "mercadosCenama": 118,
+      "puestosFijos": 16454,
+      "puestosActivos": 11294,
+      "mercadosOsm": 118,
+      "restaurantesOsm": 1095,
+      "bbox": [
+        -75.0733,
+        -17.285,
+        -70.8041,
+        -14.6406
+      ],
+      "distritosUrl": "geo/distritos/04.geojson"
+    },
+    {
+      "ccdd": "12",
+      "departamento": "JUNIN",
+      "mercadosCenama": 121,
+      "puestosFijos": 9987,
+      "puestosActivos": 7864,
+      "mercadosOsm": 34,
+      "restaurantesOsm": 467,
+      "bbox": [
+        -76.519,
+        -12.6833,
+        -73.3551,
+        -10.6529
+      ],
+      "distritosUrl": "geo/distritos/12.geojson"
+    },
+    {
+      "ccdd": "21",
+      "departamento": "PUNO",
+      "mercadosCenama": 50,
+      "puestosFijos": 8738,
+      "puestosActivos": 7066,
+      "mercadosOsm": 72,
+      "restaurantesOsm": 305,
+      "bbox": [
+        -71.1181,
+        -17.2955,
+        -68.8142,
+        -13.0107
+      ],
+      "distritosUrl": "geo/distritos/21.geojson"
+    },
+    {
+      "ccdd": "11",
+      "departamento": "ICA",
+      "mercadosCenama": 35,
+      "puestosFijos": 7740,
+      "puestosActivos": 7047,
+      "mercadosOsm": 41,
+      "restaurantesOsm": 695,
+      "bbox": [
+        -76.3965,
+        -15.4434,
+        -74.6462,
+        -12.9665
+      ],
+      "distritosUrl": "geo/distritos/11.geojson"
+    },
+    {
+      "ccdd": "22",
+      "departamento": "SAN MARTIN",
+      "mercadosCenama": 46,
+      "puestosFijos": 6691,
+      "puestosActivos": 6271,
+      "mercadosOsm": 21,
+      "restaurantesOsm": 151,
+      "bbox": [
+        -77.7751,
+        -8.7855,
+        -75.4872,
+        -5.4069
+      ],
+      "distritosUrl": "geo/distritos/22.geojson"
+    },
+    {
+      "ccdd": "06",
+      "departamento": "CAJAMARCA",
+      "mercadosCenama": 62,
+      "puestosFijos": 6777,
+      "puestosActivos": 6071,
+      "mercadosOsm": 33,
+      "restaurantesOsm": 194,
+      "bbox": [
+        -79.4586,
+        -7.7635,
+        -77.7414,
+        -4.6277
+      ],
+      "distritosUrl": "geo/distritos/06.geojson"
+    },
+    {
+      "ccdd": "23",
+      "departamento": "TACNA",
+      "mercadosCenama": 44,
+      "puestosFijos": 7719,
+      "puestosActivos": 5761,
+      "mercadosOsm": 60,
+      "restaurantesOsm": 396,
+      "bbox": [
+        -71.1394,
+        -18.3509,
+        -69.4673,
+        -16.7704
+      ],
+      "distritosUrl": "geo/distritos/23.geojson"
+    },
+    {
+      "ccdd": "05",
+      "departamento": "AYACUCHO",
+      "mercadosCenama": 38,
+      "puestosFijos": 5575,
+      "puestosActivos": 4702,
+      "mercadosOsm": 56,
+      "restaurantesOsm": 469,
+      "bbox": [
+        -75.1398,
+        -15.63,
+        -72.8468,
+        -12.175
+      ],
+      "distritosUrl": "geo/distritos/05.geojson"
+    },
+    {
+      "ccdd": "10",
+      "departamento": "HUANUCO",
+      "mercadosCenama": 37,
+      "puestosFijos": 5241,
+      "puestosActivos": 4643,
+      "mercadosOsm": 23,
+      "restaurantesOsm": 204,
+      "bbox": [
+        -77.3175,
+        -10.4888,
+        -74.5254,
+        -8.3052
+      ],
+      "distritosUrl": "geo/distritos/10.geojson"
+    },
+    {
+      "ccdd": "25",
+      "departamento": "UCAYALI",
+      "mercadosCenama": 28,
+      "puestosFijos": 4598,
+      "puestosActivos": 3390,
+      "mercadosOsm": 17,
+      "restaurantesOsm": 201,
+      "bbox": [
+        -75.9479,
+        -11.4483,
+        -70.4959,
+        -7.262
+      ],
+      "distritosUrl": "geo/distritos/25.geojson"
+    },
+    {
+      "ccdd": "16",
+      "departamento": "LORETO",
+      "mercadosCenama": 32,
+      "puestosFijos": 3379,
+      "puestosActivos": 2988,
+      "mercadosOsm": 28,
+      "restaurantesOsm": 132,
+      "bbox": [
+        -77.826,
+        -8.7152,
+        -69.9496,
+        -0.0386
+      ],
+      "distritosUrl": "geo/distritos/16.geojson"
+    },
+    {
+      "ccdd": "01",
+      "departamento": "AMAZONAS",
+      "mercadosCenama": 26,
+      "puestosFijos": 3076,
+      "puestosActivos": 2414,
+      "mercadosOsm": 17,
+      "restaurantesOsm": 112,
+      "bbox": [
+        -78.7123,
+        -6.9868,
+        -77.1323,
+        -2.9861
+      ],
+      "distritosUrl": "geo/distritos/01.geojson"
+    },
+    {
+      "ccdd": "03",
+      "departamento": "APURIMAC",
+      "mercadosCenama": 23,
+      "puestosFijos": 2137,
+      "puestosActivos": 2093,
+      "mercadosOsm": 14,
+      "restaurantesOsm": 149,
+      "bbox": [
+        -73.8474,
+        -14.8426,
+        -72.0512,
+        -13.1744
+      ],
+      "distritosUrl": "geo/distritos/03.geojson"
+    },
+    {
+      "ccdd": "17",
+      "departamento": "MADRE DE DIOS",
+      "mercadosCenama": 17,
+      "puestosFijos": 1997,
+      "puestosActivos": 1997,
+      "mercadosOsm": 14,
+      "restaurantesOsm": 50,
+      "bbox": [
+        -72.4287,
+        -13.3417,
+        -68.6523,
+        -9.8734
+      ],
+      "distritosUrl": "geo/distritos/17.geojson"
+    },
+    {
+      "ccdd": "18",
+      "departamento": "MOQUEGUA",
+      "mercadosCenama": 14,
+      "puestosFijos": 1574,
+      "puestosActivos": 1452,
+      "mercadosOsm": 36,
+      "restaurantesOsm": 49,
+      "bbox": [
+        -71.4908,
+        -17.8214,
+        -69.9953,
+        -15.976
+      ],
+      "distritosUrl": "geo/distritos/18.geojson"
+    },
+    {
+      "ccdd": "19",
+      "departamento": "PASCO",
+      "mercadosCenama": 19,
+      "puestosFijos": 1205,
+      "puestosActivos": 1041,
+      "mercadosOsm": 11,
+      "restaurantesOsm": 90,
+      "bbox": [
+        -76.7302,
+        -11.1558,
+        -74.1327,
+        -9.4473
+      ],
+      "distritosUrl": "geo/distritos/19.geojson"
+    },
+    {
+      "ccdd": "24",
+      "departamento": "TUMBES",
+      "mercadosCenama": 10,
+      "puestosFijos": 1134,
+      "puestosActivos": 1015,
+      "mercadosOsm": 14,
+      "restaurantesOsm": 44,
+      "bbox": [
+        -81.0419,
+        -4.2319,
+        -80.1272,
+        -3.3818
+      ],
+      "distritosUrl": "geo/distritos/24.geojson"
+    },
+    {
+      "ccdd": "09",
+      "departamento": "HUANCAVELICA",
+      "mercadosCenama": 9,
+      "puestosFijos": 916,
+      "puestosActivos": 839,
+      "mercadosOsm": 9,
+      "restaurantesOsm": 35,
+      "bbox": [
+        -75.8097,
+        -14.1299,
+        -74.2715,
+        -11.9852
+      ],
+      "distritosUrl": "geo/distritos/09.geojson"
+    }
+  ],
+  "topDistritosCenama": [
+    {
+      "ubigeo": "150132",
+      "mercadosCenama": 123,
+      "puestosFijos": 10981,
+      "puestosActivos": 8932,
+      "socios": 10072,
+      "distrito": "SAN JUAN DE LURIGANCHO",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "021801",
+      "mercadosCenama": 33,
+      "puestosFijos": 10699,
+      "puestosActivos": 7944,
+      "socios": 7671,
+      "distrito": "CHIMBOTE",
+      "provincia": "SANTA",
+      "departamento": "ANCASH"
+    },
+    {
+      "ubigeo": "130101",
+      "mercadosCenama": 42,
+      "puestosFijos": 9064,
+      "puestosActivos": 7502,
+      "socios": 4525,
+      "distrito": "TRUJILLO",
+      "provincia": "TRUJILLO",
+      "departamento": "LA LIBERTAD"
+    },
+    {
+      "ubigeo": "150115",
+      "mercadosCenama": 34,
+      "puestosFijos": 9170,
+      "puestosActivos": 7343,
+      "socios": 2064,
+      "distrito": "LA VICTORIA",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150142",
+      "mercadosCenama": 51,
+      "puestosFijos": 8190,
+      "puestosActivos": 7329,
+      "socios": 7764,
+      "distrito": "VILLA EL SALVADOR",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150135",
+      "mercadosCenama": 118,
+      "puestosFijos": 10749,
+      "puestosActivos": 7205,
+      "socios": 8428,
+      "distrito": "SAN MARTIN DE PORRES",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "070101",
+      "mercadosCenama": 77,
+      "puestosFijos": 8132,
+      "puestosActivos": 6666,
+      "socios": 6073,
+      "distrito": "CALLAO",
+      "provincia": "CALLAO",
+      "departamento": "CALLAO"
+    },
+    {
+      "ubigeo": "150112",
+      "mercadosCenama": 20,
+      "puestosFijos": 6459,
+      "puestosActivos": 5884,
+      "socios": 4619,
+      "distrito": "INDEPENDENCIA",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150133",
+      "mercadosCenama": 64,
+      "puestosFijos": 5716,
+      "puestosActivos": 5161,
+      "socios": 4324,
+      "distrito": "SAN JUAN DE MIRAFLORES",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "070107",
+      "mercadosCenama": 62,
+      "puestosFijos": 6340,
+      "puestosActivos": 5115,
+      "socios": 4737,
+      "distrito": "MI PERU",
+      "provincia": "CALLAO",
+      "departamento": "CALLAO"
+    },
+    {
+      "ubigeo": "150110",
+      "mercadosCenama": 47,
+      "puestosFijos": 6945,
+      "puestosActivos": 4982,
+      "socios": 5776,
+      "distrito": "COMAS",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150143",
+      "mercadosCenama": 58,
+      "puestosFijos": 5619,
+      "puestosActivos": 4966,
+      "socios": 4732,
+      "distrito": "VILLA MARIA DEL TRIUNFO",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150117",
+      "mercadosCenama": 56,
+      "puestosFijos": 5183,
+      "puestosActivos": 4890,
+      "socios": 4420,
+      "distrito": "LOS OLIVOS",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150101",
+      "mercadosCenama": 54,
+      "puestosFijos": 5416,
+      "puestosActivos": 4771,
+      "socios": 2834,
+      "distrito": "LIMA",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "200101",
+      "mercadosCenama": 17,
+      "puestosFijos": 5706,
+      "puestosActivos": 4682,
+      "socios": 2984,
+      "distrito": "PIURA",
+      "provincia": "PIURA",
+      "departamento": "PIURA"
+    },
+    {
+      "ubigeo": "140105",
+      "mercadosCenama": 6,
+      "puestosFijos": 4270,
+      "puestosActivos": 4270,
+      "socios": 347,
+      "distrito": "JOSE LEONARDO ORTIZ",
+      "provincia": "CHICLAYO",
+      "departamento": "LAMBAYEQUE"
+    },
+    {
+      "ubigeo": "150103",
+      "mercadosCenama": 69,
+      "puestosFijos": 4953,
+      "puestosActivos": 4087,
+      "socios": 4457,
+      "distrito": "ATE",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150125",
+      "mercadosCenama": 30,
+      "puestosFijos": 5090,
+      "puestosActivos": 3867,
+      "socios": 4926,
+      "distrito": "PUENTE PIEDRA",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150108",
+      "mercadosCenama": 54,
+      "puestosFijos": 4629,
+      "puestosActivos": 3866,
+      "socios": 3313,
+      "distrito": "CHORRILLOS",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "040129",
+      "mercadosCenama": 19,
+      "puestosFijos": 5996,
+      "puestosActivos": 3822,
+      "socios": 4467,
+      "distrito": "JOSE LUIS BUSTAMANTE Y RIVERO",
+      "provincia": "AREQUIPA",
+      "departamento": "AREQUIPA"
+    },
+    {
+      "ubigeo": "230101",
+      "mercadosCenama": 13,
+      "puestosFijos": 4051,
+      "puestosActivos": 3821,
+      "socios": 2416,
+      "distrito": "TACNA",
+      "provincia": "TACNA",
+      "departamento": "TACNA"
+    },
+    {
+      "ubigeo": "150137",
+      "mercadosCenama": 31,
+      "puestosFijos": 3316,
+      "puestosActivos": 3046,
+      "socios": 2134,
+      "distrito": "SANTA ANITA",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "140101",
+      "mercadosCenama": 17,
+      "puestosFijos": 3057,
+      "puestosActivos": 2930,
+      "socios": 82,
+      "distrito": "CHICLAYO",
+      "provincia": "CHICLAYO",
+      "departamento": "LAMBAYEQUE"
+    },
+    {
+      "ubigeo": "050101",
+      "mercadosCenama": 14,
+      "puestosFijos": 3077,
+      "puestosActivos": 2903,
+      "socios": 670,
+      "distrito": "AYACUCHO",
+      "provincia": "HUAMANGA",
+      "departamento": "AYACUCHO"
+    },
+    {
+      "ubigeo": "211101",
+      "mercadosCenama": 13,
+      "puestosFijos": 3071,
+      "puestosActivos": 2837,
+      "socios": 20,
+      "distrito": "JULIACA",
+      "provincia": "SAN ROMAN",
+      "departamento": "PUNO"
+    },
+    {
+      "ubigeo": "110101",
+      "mercadosCenama": 8,
+      "puestosFijos": 2753,
+      "puestosActivos": 2753,
+      "socios": 2305,
+      "distrito": "ICA",
+      "provincia": "ICA",
+      "departamento": "ICA"
+    },
+    {
+      "ubigeo": "150201",
+      "mercadosCenama": 16,
+      "puestosFijos": 2825,
+      "puestosActivos": 2600,
+      "socios": 357,
+      "distrito": "BARRANCA",
+      "provincia": "BARRANCA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150140",
+      "mercadosCenama": 34,
+      "puestosFijos": 2774,
+      "puestosActivos": 2517,
+      "socios": 1610,
+      "distrito": "SANTIAGO DE SURCO",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150105",
+      "mercadosCenama": 22,
+      "puestosFijos": 2452,
+      "puestosActivos": 2369,
+      "socios": 1830,
+      "distrito": "BREÑA",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "120101",
+      "mercadosCenama": 19,
+      "puestosFijos": 2839,
+      "puestosActivos": 2351,
+      "socios": 1968,
+      "distrito": "HUANCAYO",
+      "provincia": "HUANCAYO",
+      "departamento": "JUNIN"
+    },
+    {
+      "ubigeo": "250101",
+      "mercadosCenama": 9,
+      "puestosFijos": 3227,
+      "puestosActivos": 2331,
+      "socios": 809,
+      "distrito": "CALLERIA",
+      "provincia": "CORONEL PORTILLO",
+      "departamento": "UCAYALI"
+    },
+    {
+      "ubigeo": "080108",
+      "mercadosCenama": 3,
+      "puestosFijos": 2320,
+      "puestosActivos": 2290,
+      "socios": 522,
+      "distrito": "WANCHAQ",
+      "provincia": "CUSCO",
+      "departamento": "CUSCO"
+    },
+    {
+      "ubigeo": "080101",
+      "mercadosCenama": 8,
+      "puestosFijos": 2175,
+      "puestosActivos": 2171,
+      "socios": 39,
+      "distrito": "CUSCO",
+      "provincia": "CUSCO",
+      "departamento": "CUSCO"
+    },
+    {
+      "ubigeo": "021809",
+      "mercadosCenama": 21,
+      "puestosFijos": 2947,
+      "puestosActivos": 2094,
+      "socios": 2272,
+      "distrito": "NUEVO CHIMBOTE",
+      "provincia": "SANTA",
+      "departamento": "ANCASH"
+    },
+    {
+      "ubigeo": "130105",
+      "mercadosCenama": 19,
+      "puestosFijos": 3117,
+      "puestosActivos": 2058,
+      "socios": 2705,
+      "distrito": "LA ESPERANZA",
+      "provincia": "TRUJILLO",
+      "departamento": "LA LIBERTAD"
+    },
+    {
+      "ubigeo": "150601",
+      "mercadosCenama": 9,
+      "puestosFijos": 2844,
+      "puestosActivos": 2020,
+      "socios": 2688,
+      "distrito": "HUARAL",
+      "provincia": "HUARAL",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "210101",
+      "mercadosCenama": 5,
+      "puestosFijos": 1948,
+      "puestosActivos": 1944,
+      "socios": 5,
+      "distrito": "PUNO",
+      "provincia": "PUNO",
+      "departamento": "PUNO"
+    },
+    {
+      "ubigeo": "040101",
+      "mercadosCenama": 8,
+      "puestosFijos": 2388,
+      "puestosActivos": 1918,
+      "socios": 508,
+      "distrito": "AREQUIPA",
+      "provincia": "AREQUIPA",
+      "departamento": "AREQUIPA"
+    },
+    {
+      "ubigeo": "020101",
+      "mercadosCenama": 5,
+      "puestosFijos": 1813,
+      "puestosActivos": 1798,
+      "socios": 1580,
+      "distrito": "HUARAZ",
+      "provincia": "HUARAZ",
+      "departamento": "ANCASH"
+    },
+    {
+      "ubigeo": "150801",
+      "mercadosCenama": 19,
+      "puestosFijos": 1917,
+      "puestosActivos": 1770,
+      "socios": 1266,
+      "distrito": "HUACHO",
+      "provincia": "HUAURA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "100101",
+      "mercadosCenama": 6,
+      "puestosFijos": 2088,
+      "puestosActivos": 1701,
+      "socios": 1408,
+      "distrito": "HUANUCO",
+      "provincia": "HUANUCO",
+      "departamento": "HUANUCO"
+    },
+    {
+      "ubigeo": "170101",
+      "mercadosCenama": 7,
+      "puestosFijos": 1691,
+      "puestosActivos": 1691,
+      "socios": 1299,
+      "distrito": "TAMBOPATA",
+      "provincia": "TAMBOPATA",
+      "departamento": "MADRE DE DIOS"
+    },
+    {
+      "ubigeo": "150141",
+      "mercadosCenama": 14,
+      "puestosFijos": 2066,
+      "puestosActivos": 1598,
+      "socios": 1390,
+      "distrito": "SURQUILLO",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "150128",
+      "mercadosCenama": 27,
+      "puestosFijos": 1965,
+      "puestosActivos": 1562,
+      "socios": 1305,
+      "distrito": "RIMAC",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "130102",
+      "mercadosCenama": 11,
+      "puestosFijos": 1663,
+      "puestosActivos": 1445,
+      "socios": 654,
+      "distrito": "EL PORVENIR",
+      "provincia": "TRUJILLO",
+      "departamento": "LA LIBERTAD"
+    },
+    {
+      "ubigeo": "200701",
+      "mercadosCenama": 4,
+      "puestosFijos": 1415,
+      "puestosActivos": 1375,
+      "socios": 4,
+      "distrito": "PARIÑAS",
+      "provincia": "TALARA",
+      "departamento": "PIURA"
+    },
+    {
+      "ubigeo": "220901",
+      "mercadosCenama": 5,
+      "puestosFijos": 1518,
+      "puestosActivos": 1368,
+      "socios": 5,
+      "distrito": "TARAPOTO",
+      "provincia": "SAN MARTIN",
+      "departamento": "SAN MARTIN"
+    },
+    {
+      "ubigeo": "150119",
+      "mercadosCenama": 14,
+      "puestosFijos": 1389,
+      "puestosActivos": 1342,
+      "socios": 1215,
+      "distrito": "LURIN",
+      "provincia": "LIMA",
+      "departamento": "LIMA"
+    },
+    {
+      "ubigeo": "220101",
+      "mercadosCenama": 6,
+      "puestosFijos": 1373,
+      "puestosActivos": 1308,
+      "socios": 6,
+      "distrito": "MOYOBAMBA",
+      "provincia": "MOYOBAMBA",
+      "departamento": "SAN MARTIN"
+    },
+    {
+      "ubigeo": "110201",
+      "mercadosCenama": 3,
+      "puestosFijos": 1435,
+      "puestosActivos": 1302,
+      "socios": 3,
+      "distrito": "CHINCHA ALTA",
+      "provincia": "CHINCHA",
+      "departamento": "ICA"
+    }
+  ]
+}
