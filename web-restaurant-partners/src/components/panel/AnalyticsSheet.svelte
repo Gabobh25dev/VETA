@@ -24,6 +24,8 @@
   let selectedTipo = $state<string>('')
 
   let overview = $state<AnalyticsOverview | null>(null)
+  let liveCount = $state<number | null>(null)
+  let liveHotspotsOnline = $state<number>(0)
   let availableDepartments = $state<string[]>([])
   let loading = $state(true)
   let errorMsg = $state('')
@@ -94,6 +96,31 @@
     }
   }
 
+  async function fetchLivePresence() {
+    try {
+      const params = new URLSearchParams()
+      if (selectedDept) params.set('departamento', selectedDept)
+      if (selectedTipo) params.set('tipo', selectedTipo)
+      const qs = params.toString()
+      const res = await fetch(
+        `${API_BASE_URL}/api/analytics/live-presence${qs ? `?${qs}` : ''}`
+      )
+      if (!res.ok) return
+      const data = (await res.json()) as {
+        totalConectadosAhora?: number
+        hotspotsOnline?: number
+      }
+      if (typeof data.totalConectadosAhora === 'number') {
+        liveCount = data.totalConectadosAhora
+      }
+      if (typeof data.hotspotsOnline === 'number') {
+        liveHotspotsOnline = data.hotspotsOnline
+      }
+    } catch {
+      // Silencioso en polling para no interrumpir la vista
+    }
+  }
+
   async function fetchOverview() {
     loading = true
     errorMsg = ''
@@ -108,6 +135,7 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`)
       const data = (await res.json()) as AnalyticsOverview
       overview = data
+      liveCount = data.kpis.usuariosConectadosAhora
 
       if (availableDepartments.length === 0 && data.porDepartamento.length > 0) {
         availableDepartments = data.porDepartamento.map((d) => d.departamento)
@@ -269,8 +297,14 @@
       }
     }
 
+    const liveTimer = window.setInterval(() => {
+      if (alive) void fetchLivePresence()
+    }, 4000)
+    void fetchLivePresence()
+
     return () => {
       alive = false
+      window.clearInterval(liveTimer)
       activePopup?.remove()
       mapInstance?.remove()
       mapInstance = null
@@ -361,10 +395,23 @@
         Usuarios conectados ahora
       </span>
       <p class="mt-1.5 mb-0 font-display text-3xl font-extrabold text-ink tabular-nums">
-        {overview?.kpis.usuariosConectadosAhora != null ? formatNumber(overview.kpis.usuariosConectadosAhora) : '—'}
+        {liveCount != null
+          ? formatNumber(liveCount)
+          : overview?.kpis.usuariosConectadosAhora != null
+            ? formatNumber(overview.kpis.usuariosConectadosAhora)
+            : '—'}
       </p>
-      <p class="mt-1 mb-0 text-[11px] font-semibold text-ok tabular-nums">
-        {overview ? 'En vivo · concurrentes en la red' : 'Cargando...'}
+      <p
+        class={[
+          'mt-1 mb-0 text-[11px] font-semibold tabular-nums',
+          liveHotspotsOnline > 0 ? 'text-ok' : 'text-muted'
+        ]}
+      >
+        {liveCount != null || overview
+          ? liveHotspotsOnline > 0
+            ? `En vivo · ${liveHotspotsOnline} hotspot activo`
+            : 'En vivo · sin hotspots activos'
+          : 'Cargando...'}
       </p>
     </div>
 
