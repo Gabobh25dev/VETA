@@ -44,6 +44,7 @@ export class PartnerApplicationsService {
       direccion: dto.direccion.trim(),
       aforoEstimado: dto.aforoEstimado,
       tieneInternetPropio: dto.tieneInternetPropio,
+      interesConvenioClaro: !dto.tieneInternetPropio && Boolean(dto.interesConvenioClaro),
       telefono: dto.telefono.trim(),
       correo: dto.correo?.trim() || null,
       autorizaContactoComercial: dto.autorizaContactoComercial,
@@ -94,18 +95,21 @@ export class PartnerApplicationsService {
     const porDistrito: Record<string, number> = {};
     const porRubro: Record<string, number> = {};
     let conInternetPropio = 0;
+    let conInteresClaro = 0;
 
     for (const item of all) {
       porEstado[item.estado] = (porEstado[item.estado] || 0) + 1;
       porDistrito[item.distrito] = (porDistrito[item.distrito] || 0) + 1;
       porRubro[item.rubro] = (porRubro[item.rubro] || 0) + 1;
       if (item.tieneInternetPropio) conInternetPropio++;
+      if (item.interesConvenioClaro) conInteresClaro++;
     }
 
     return {
       total: all.length,
       conInternetPropio,
       sinInternetPropio: all.length - conInternetPropio,
+      conInteresClaro,
       porEstado,
       porDistrito,
       porRubro,

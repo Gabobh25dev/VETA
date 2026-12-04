@@ -44,6 +44,9 @@ export class PartnerApplication {
   @Column({ name: 'tiene_internet_propio', type: 'boolean' })
   tieneInternetPropio: boolean;
 
+  @Column({ name: 'interes_convenio_claro', type: 'boolean', default: false })
+  interesConvenioClaro: boolean;
+
   @Column({ type: 'varchar', length: 15 })
   telefono: string;
 

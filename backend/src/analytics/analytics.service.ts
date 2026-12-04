@@ -1,6 +1,7 @@
 import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import { ExistingClient } from '../existing-clients/existing-client.entity';
 import { Hotspot, type HotspotType } from '../hotspots/hotspot.entity';
 import { PartnerApplication } from '../partner-applications/partner-application.entity';
 import { type RiskSegment, WifiSession } from '../wifi-sessions/wifi-session.entity';
@@ -18,6 +19,31 @@ function seededRandom(seed: number) {
   };
 }
 
+const EXISTING_CLIENT_HUBS = [
+  { agencia: 'Sede Institucional', departamento: 'LA LIBERTAD', lat: -8.112123, lon: -79.02803, count: 68, spread: 0.032 },
+  { agencia: 'Agencia La Hermelinda', departamento: 'LA LIBERTAD', lat: -8.0958, lon: -79.0193, count: 44, spread: 0.022 },
+  { agencia: 'Agencia Chepén', departamento: 'LA LIBERTAD', lat: -7.2266, lon: -79.4292, count: 16, spread: 0.022 },
+  { agencia: 'Agencia Chiclayo', departamento: 'LAMBAYEQUE', lat: -6.773076, lon: -79.838537, count: 42, spread: 0.032 },
+  { agencia: 'Agencia Piura', departamento: 'PIURA', lat: -5.195301, lon: -80.625953, count: 36, spread: 0.032 },
+  { agencia: 'Agencia Chimbote', departamento: 'ANCASH', lat: -9.0745, lon: -78.5936, count: 28, spread: 0.026 },
+  { agencia: 'Agencia Cajamarca', departamento: 'CAJAMARCA', lat: -7.165421, lon: -78.496649, count: 24, spread: 0.024 },
+  { agencia: 'Agencia San Isidro', departamento: 'LIMA', lat: -12.092265, lon: -77.027206, count: 28, spread: 0.04 },
+  { agencia: 'Agencia Los Olivos', departamento: 'LIMA', lat: -11.9767, lon: -77.0715, count: 24, spread: 0.035 },
+  { agencia: 'Agencia Tarapoto', departamento: 'SAN MARTIN', lat: -6.487215, lon: -76.359728, count: 8, spread: 0.018 },
+  { agencia: 'Agencia Yurimaguas', departamento: 'LORETO', lat: -5.894358, lon: -76.105379, count: 6, spread: 0.014 },
+];
+
+const CLIENT_RUBROS = [
+  'Restaurante / Menú',
+  'Pollería',
+  'Cevichería',
+  'Puesto de abarrotes',
+  'Juguería / Sanguchería',
+  'Distribuidora mercado',
+  'Chifa / Comida criolla',
+  'Panadería y cafetería',
+];
+
 @Injectable()
 export class AnalyticsService implements OnModuleInit {
   private readonly logger = new Logger(AnalyticsService.name);
@@ -29,10 +55,104 @@ export class AnalyticsService implements OnModuleInit {
     private readonly sessionRepo: Repository<WifiSession>,
     @InjectRepository(PartnerApplication)
     private readonly partnerRepo: Repository<PartnerApplication>,
+    @InjectRepository(ExistingClient)
+    private readonly existingClientRepo: Repository<ExistingClient>,
   ) {}
 
   async onModuleInit() {
     await this.seedIfEmpty();
+    await this.seedExistingClientsIfEmpty();
+  }
+
+  async seedExistingClientsIfEmpty() {
+    const existingCount = await this.existingClientRepo.count();
+    if (existingCount > 0) {
+      return { seeded: false, total: existingCount };
+    }
+
+    const rand = seededRandom(20261205);
+    const batch: ExistingClient[] = [];
+    let seq = 1;
+
+    for (const hub of EXISTING_CLIENT_HUBS) {
+      for (let i = 0; i < hub.count; i++) {
+        // Gaussian-like jitter around agency commercial core
+        const angle = rand() * Math.PI * 2;
+        const radius = Math.pow(rand(), 0.72) * hub.spread;
+        const latNegocio = Number((hub.lat + Math.sin(angle) * radius).toFixed(6));
+        const lonNegocio = Number((hub.lon + Math.cos(angle) * radius).toFixed(6));
+        const latDomicilio = Number((latNegocio + (rand() - 0.5) * 0.018).toFixed(6));
+        const lonDomicilio = Number((lonNegocio + (rand() - 0.5) * 0.018).toFixed(6));
+
+        const rubro = CLIENT_RUBROS[Math.floor(rand() * CLIENT_RUBROS.length)];
+        const fn = SAMPLE_FIRST_NAMES[Math.floor(rand() * SAMPLE_FIRST_NAMES.length)];
+        const ln = SAMPLE_LAST_NAMES[Math.floor(rand() * SAMPLE_LAST_NAMES.length)];
+        const segRoll = rand();
+        const segmentoRiesgo: 'AAA' | 'AA' | 'A' | 'B' =
+          segRoll < 0.28 ? 'AAA' : segRoll < 0.6 ? 'AA' : segRoll < 0.86 ? 'A' : 'B';
+
+        batch.push(
+          this.existingClientRepo.create({
+            codigoCliente: `CT-CLI-${String(seq).padStart(5, '0')}`,
+            dni: String(18000000 + seq * 317 + Math.floor(rand() * 90)).slice(0, 8),
+            nombreNegocio: `${rubro.split(' / ')[0]} ${fn} ${ln}`,
+            rubro,
+            latNegocio,
+            lonNegocio,
+            latDomicilio,
+            lonDomicilio,
+            agenciaAsignada: hub.agencia,
+            departamento: hub.departamento,
+            segmentoRiesgo,
+          }),
+        );
+        seq++;
+      }
+    }
+
+    await this.existingClientRepo.save(batch, { chunk: 100 });
+    this.logger.log(`Seed completado: ${batch.length} clientes actuales simulados (SQL unidad de negocio).`);
+    return { seeded: true, total: batch.length };
+  }
+
+  async getExistingClientsGeoJson(departamento?: string) {
+    await this.seedExistingClientsIfEmpty();
+
+    const qb = this.existingClientRepo.createQueryBuilder('c');
+    if (departamento) {
+      qb.where('UPPER(c.departamento) = UPPER(:dep)', { dep: departamento });
+    }
+    const clients = await qb.getMany();
+
+    const porDepartamento: Record<string, number> = {};
+    for (const c of clients) {
+      porDepartamento[c.departamento] = (porDepartamento[c.departamento] || 0) + 1;
+    }
+
+    return {
+      simulado: true,
+      fuente: 'Base interna simulada Caja Trujillo (SQL unidad de negocio)',
+      total: clients.length,
+      porDepartamento,
+      geojson: {
+        type: 'FeatureCollection' as const,
+        features: clients.map((c) => ({
+          type: 'Feature' as const,
+          properties: {
+            codigo: c.codigoCliente,
+            nombre: c.nombreNegocio,
+            rubro: c.rubro,
+            agencia: c.agenciaAsignada,
+            departamento: c.departamento,
+            segmento: c.segmentoRiesgo,
+          },
+          geometry: {
+            type: 'Point' as const,
+            coordinates: [c.lonNegocio, c.latNegocio] as [number, number],
+          },
+        })),
+      },
+    };
   }
 
   async seedIfEmpty(force = false) {

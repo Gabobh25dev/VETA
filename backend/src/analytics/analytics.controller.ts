@@ -24,6 +24,11 @@ export class AnalyticsController {
     return this.service.listHotspots();
   }
 
+  @Get('existing-clients')
+  getExistingClients(@Query('departamento') departamento?: string) {
+    return this.service.getExistingClientsGeoJson(departamento);
+  }
+
   @Post('seed')
   seed() {
     return this.service.seedIfEmpty(false);

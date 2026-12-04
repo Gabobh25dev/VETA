@@ -85,6 +85,10 @@ export class CreatePartnerApplicationDto {
   @IsBoolean()
   tieneInternetPropio: boolean;
 
+  @IsOptional()
+  @IsBoolean()
+  interesConvenioClaro?: boolean;
+
   @IsString()
   @Matches(/^9\d{8}$/, {
     message: 'El teléfono debe tener 9 dígitos e iniciar con 9',
