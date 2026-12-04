@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PartnerApplicationForm from '@/components/PartnerApplicationForm.svelte'
-import { PRIVACY_POLICY_URL } from '@/constants/partners'
+import SiteFooter from '@/components/SiteFooter.astro'
 ---
 
 <BaseLayout
@@ -50,19 +50,5 @@ import { PRIVACY_POLICY_URL } from '@/constants/partners'
     <PartnerApplicationForm client:load />
   </main>
 
-  <footer class='border-t border-line bg-canvas py-6'>
-    <div
-      class='mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 text-xs text-muted sm:px-8'
-    >
-      <span>Programa de Restaurantes Aliados VETA · Caja Trujillo</span>
-      <a
-        href={PRIVACY_POLICY_URL}
-        target='_blank'
-        rel='noopener noreferrer'
-        class='font-semibold text-brand-red-deep underline'
-      >
-        Política de Privacidad
-      </a>
-    </div>
-  </footer>
+  <SiteFooter maxWidth='max-w-5xl' />
 </BaseLayout>

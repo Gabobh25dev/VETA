@@ -2,7 +2,8 @@
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import SavingsCalculator from '@/components/SavingsCalculator.svelte'
 import SiteHeader from '@/components/SiteHeader.svelte'
-import { PARTNER_FAQS, PRIVACY_POLICY_URL } from '@/constants/partners'
+import SiteFooter from '@/components/SiteFooter.astro'
+import { PARTNER_FAQS } from '@/constants/partners'
 ---
 
 <BaseLayout
@@ -375,22 +376,5 @@ import { PARTNER_FAQS, PRIVACY_POLICY_URL } from '@/constants/partners'
     </section>
   </main>
 
-  <footer class='border-t border-line bg-canvas py-10'>
-    <div
-      class='mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 text-xs text-muted sm:flex-row sm:items-center sm:px-8'
-    >
-      <p class='m-0'>
-        Programa de Restaurantes Aliados VETA · Caja Trujillo · Cobertura en
-        todo el Perú · Ley N° 29733
-      </p>
-      <a
-        href={PRIVACY_POLICY_URL}
-        target='_blank'
-        rel='noopener noreferrer'
-        class='font-semibold text-brand-red-deep underline'
-      >
-        Política de Privacidad de Caja Trujillo
-      </a>
-    </div>
-  </footer>
+  <SiteFooter maxWidth='max-w-6xl' />
 </BaseLayout>
