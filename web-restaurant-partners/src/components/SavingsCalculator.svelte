@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { ArrowRight, Percent, Router, Sparkles, Wifi } from 'lucide-svelte'
+  import { ArrowRight, Percent, Router, Wifi } from 'lucide-svelte'
 
   let hasInternet = $state<boolean>(true)
   let monthlyBill = $state<number>(120)
@@ -18,12 +18,12 @@
     <h2
       class="m-0 font-display text-3xl leading-[1.08] font-extrabold text-ink sm:text-5xl"
     >
-      Caja Trujillo cubre el 70% de tu internet
+      Caja Trujillo cubre el 70% de tu recibo mensual
     </h2>
 
     <p class="mt-4 mb-0 max-w-[50ch] text-base leading-relaxed text-muted sm:text-lg">
-      Mueve el monto según tu plan actual o el servicio que planeas contratar y
-      comprueba cuánto ahorra tu restaurante cada año.
+      Ajusta el monto de tu plan actual o del servicio que vas a contratar y
+      calcula cuánto menos paga tu restaurante al año.
     </p>
 
     <!-- Situation switch -->
@@ -106,7 +106,7 @@
               Costo estimado de instalación inicial del operador
             </label>
             <span
-              class="font-display text-xl font-extrabold text-ink tabular-nums"
+              class="shrink-0 whitespace-nowrap font-display text-xl font-extrabold text-ink tabular-nums"
             >
               S/ {installCost}
             </span>
@@ -132,7 +132,7 @@
     </div>
   </div>
 
-  <!-- Right: Live breakdown visual card -->
+  <!-- Right: Live breakdown card (ZERO AI-slop icon square!) -->
   <div class="lg:col-span-6">
     <div
       class="overflow-hidden rounded-[16px] bg-surface shadow-[0_24px_54px_rgba(28,22,21,0.12)]"
@@ -180,7 +180,7 @@
       <div class="space-y-5 p-6 sm:p-8">
         {#if !hasInternet}
           <div
-            class="flex items-start justify-between gap-4 rounded-[14px] bg-gold-soft p-4"
+            class="flex items-start justify-between gap-4 rounded-[12px] bg-gold-soft p-4"
           >
             <div>
               <p class="m-0 text-sm font-bold text-ink">
@@ -191,31 +191,25 @@
               </p>
             </div>
             <span
-              class="font-display text-lg font-extrabold text-gold-deep tabular-nums"
+              class="shrink-0 whitespace-nowrap font-display text-lg font-extrabold text-gold-deep tabular-nums"
             >
               -S/ {installSupport}
             </span>
           </div>
         {/if}
 
-        <div class="flex flex-col gap-3 border-b border-line-soft pb-5 sm:flex-row sm:items-center sm:justify-between">
-          <div class="flex items-center gap-3">
-            <span
-              class="flex h-11 w-11 flex-none items-center justify-center rounded-[12px] bg-ok-soft text-ok"
-              aria-hidden="true"
+        <div
+          class="flex flex-col gap-2 border-b border-line-soft pb-5 sm:flex-row sm:items-end sm:justify-between"
+        >
+          <div>
+            <p class="m-0 text-xs font-bold tracking-wide text-muted uppercase">
+              Ahorro estimado el primer año
+            </p>
+            <p
+              class="mt-1 mb-0 font-display text-3xl leading-none font-extrabold text-ok tabular-nums"
             >
-              <Sparkles class="h-5 w-5" strokeWidth={2.2} />
-            </span>
-            <div>
-              <p class="m-0 text-xs font-semibold text-muted">
-                Ahorro estimado el primer año
-              </p>
-              <p
-                class="m-0 font-display text-2xl font-extrabold text-ok tabular-nums"
-              >
-                S/ {annualSavings.toLocaleString('es-PE')}
-              </p>
-            </div>
+              S/ {annualSavings.toLocaleString('es-PE')}
+            </p>
           </div>
           <span class="text-xs text-muted sm:text-right">
             Cálculo ilustrativo según tu plan

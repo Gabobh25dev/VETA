@@ -21,8 +21,9 @@ export interface BusinessCategoryMeta {
   icon: CategoryIconKey
 }
 
-export interface DistrictMeta {
+export interface PeruRegionMeta {
   name: string
+  capital: string
   lat: number
   lng: number
   zoom: number
@@ -41,33 +42,6 @@ export interface PartnerFaq {
 
 export const PRIVACY_POLICY_URL =
   'https://zonasegura.cajatrujillo.com.pe/atencionalcliente_politicadatospersonales.html'
-
-export const PARTNER_BENEFITS: PartnerBenefit[] = [
-  {
-    id: 'subsidy-70',
-    title: 'Caja Trujillo cubre el 70% de tu internet',
-    description:
-      'Reduces tu gasto mensual todos los meses. Si aún no tienes internet en el local, también cubrimos el 70% de la instalación inicial.'
-  },
-  {
-    id: 'separate-modem',
-    title: 'Nuevo módem con red separada para tus clientes',
-    description:
-      'Te entregamos un equipo adicional que se conecta a tu proveedor actual sin tocar tu red privada, tu clave ni tu POS.'
-  },
-  {
-    id: 'branded-signage',
-    title: 'Cartel oficial para tus mesas y salón',
-    description:
-      'Tus comensales identifican al instante el Wi-Fi gratuito y se conectan sin interrumpir a tus mozos pidiendo contraseñas.'
-  },
-  {
-    id: 'keep-provider',
-    title: 'Conservas a tu operador de siempre',
-    description:
-      'Caja Trujillo no opera ni reemplaza tu servicio de internet: tú sigues con tu proveedor preferido y nosotros financiamos el 70%.'
-  }
-]
 
 export const BUSINESS_CATEGORIES = [
   'Restaurante / Menú',
@@ -131,30 +105,24 @@ export const BUSINESS_CATEGORIES_META: BusinessCategoryMeta[] = [
   }
 ]
 
-export const TRUJILLO_DISTRICTS = [
-  'Trujillo (Cercado)',
-  'Víctor Larco Herrera',
-  'La Esperanza',
-  'El Porvenir',
-  'Florencia de Mora',
-  'Huanchaco',
-  'Moche',
-  'Laredo',
-  'Salaverry',
-  'Otro distrito de La Libertad'
-] as const
-
-export const TRUJILLO_DISTRICTS_META: DistrictMeta[] = [
-  { name: 'Trujillo (Cercado)', lat: -8.1116, lng: -79.0287, zoom: 15 },
-  { name: 'Víctor Larco Herrera', lat: -8.1338, lng: -79.0449, zoom: 15 },
-  { name: 'La Esperanza', lat: -8.0757, lng: -79.0429, zoom: 15 },
-  { name: 'El Porvenir', lat: -8.0812, lng: -79.0005, zoom: 15 },
-  { name: 'Florencia de Mora', lat: -8.0825, lng: -79.0226, zoom: 15 },
-  { name: 'Huanchaco', lat: -8.0797, lng: -79.1205, zoom: 15 },
-  { name: 'Moche', lat: -8.1704, lng: -79.0091, zoom: 15 },
-  { name: 'Laredo', lat: -8.0894, lng: -78.9597, zoom: 15 },
-  { name: 'Salaverry', lat: -8.2225, lng: -78.9769, zoom: 15 },
-  { name: 'Otro distrito de La Libertad', lat: -8.1116, lng: -79.0287, zoom: 12 }
+export const PERU_REGIONS: PeruRegionMeta[] = [
+  { name: 'Lima', capital: 'Lima', lat: -12.0464, lng: -77.0428, zoom: 13 },
+  { name: 'La Libertad', capital: 'Trujillo', lat: -8.1116, lng: -79.0287, zoom: 14 },
+  { name: 'Arequipa', capital: 'Arequipa', lat: -16.409, lng: -71.5375, zoom: 14 },
+  { name: 'Lambayeque', capital: 'Chiclayo', lat: -6.7714, lng: -79.8409, zoom: 14 },
+  { name: 'Piura', capital: 'Piura', lat: -5.1945, lng: -80.6328, zoom: 14 },
+  { name: 'Cusco', capital: 'Cusco', lat: -13.532, lng: -71.9675, zoom: 14 },
+  { name: 'Áncash', capital: 'Chimbote', lat: -9.0745, lng: -78.5936, zoom: 14 },
+  { name: 'Cajamarca', capital: 'Cajamarca', lat: -7.1617, lng: -78.5128, zoom: 14 },
+  { name: 'Junín', capital: 'Huancayo', lat: -12.0651, lng: -75.2049, zoom: 14 },
+  { name: 'Ica', capital: 'Ica', lat: -14.0678, lng: -75.7286, zoom: 14 },
+  { name: 'San Martín', capital: 'Tarapoto', lat: -6.4825, lng: -76.3727, zoom: 14 },
+  { name: 'Loreto', capital: 'Iquitos', lat: -3.7437, lng: -73.2516, zoom: 14 },
+  { name: 'Tacna', capital: 'Tacna', lat: -18.0146, lng: -70.2536, zoom: 14 },
+  { name: 'Puno', capital: 'Puno', lat: -15.8402, lng: -70.0219, zoom: 14 },
+  { name: 'Ucayali', capital: 'Pucallpa', lat: -8.3791, lng: -74.5539, zoom: 14 },
+  { name: 'Callao', capital: 'Callao', lat: -12.0566, lng: -77.1181, zoom: 14 },
+  { name: 'Otra región del Perú', capital: 'Perú', lat: -9.19, lng: -75.0152, zoom: 6 }
 ]
 
 export const CAPACITY_OPTIONS: CapacityMeta[] = [
@@ -166,24 +134,24 @@ export const CAPACITY_OPTIONS: CapacityMeta[] = [
 
 export const PARTNER_FAQS: PartnerFaq[] = [
   {
+    question: '¿El programa aplica en todo el Perú o solo en Trujillo?',
+    answer:
+      'Aplica para restaurantes y negocios gastronómicos en todo el Perú. Al postular, solo eliges tu región, ubicas tu local en el mapa y coordinamos la validación en tu ciudad.'
+  },
+  {
     question: '¿Caja Trujillo se vuelve mi operador de internet?',
     answer:
-      'No. Caja Trujillo no opera ni mantiene el servicio de internet. Tú mantienes tu proveedor actual (Claro, Movistar, Win, Entel u otro) y recibes un nuevo módem que crea una red separada para tus clientes, mientras Caja Trujillo cubre el 70% de tu gasto mensual.'
+      'No. Caja Trujillo no opera ni mantiene tu servicio de internet. Tú sigues con tu proveedor actual (Claro, Movistar, Win, Entel u otro) y recibes un nuevo módem que crea una red separada para tus clientes, mientras Caja Trujillo cubre el 70% de tu recibo mensual.'
   },
   {
     question: '¿Qué pasa si mi restaurante todavía no tiene internet?',
     answer:
-      'No hay problema. Puedes contratar el servicio con el operador que prefieras para tu local y Caja Trujillo te apoya cubriendo el 70% del costo de instalación inicial y el 70% de tu mensualidad.'
+      'Puedes contratar el servicio con el operador que prefieras para tu local y Caja Trujillo te respalda cubriendo el 70% del costo de instalación inicial y el 70% de tu recibo mensual.'
   },
   {
-    question: '¿Mis clientes pueden acceder a mi clave privada o afectar mi POS?',
+    question: '¿Mis clientes pueden ver mi contraseña o afectar mi POS?',
     answer:
-      'Nunca. El módem adicional crea la red pública "Caja Trujillo Gratis" completamente aislada de tu red privada. Tus equipos POS, comandas y contraseña interna permanecen protegidos.'
-  },
-  {
-    question: '¿Cuánto cuesta recibir el módem y la señalética para mis mesas?',
-    answer:
-      'La entrega e instalación del módem adicional y el cartel oficial de salón no tienen costo adicional para el restaurante aliado.'
+      'Nunca. El módem adicional crea la red pública "Caja Trujillo Gratis" completamente aislada de tu red privada. Tus equipos POS, comandas y clave interna quedan intactos.'
   },
   {
     question: '¿Cómo protege el programa los datos personales (Ley N° 29733)?',

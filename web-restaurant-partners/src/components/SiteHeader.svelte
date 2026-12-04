@@ -66,22 +66,16 @@
         ]}
       >
         <a
-          href="#ahorro"
+          href="#apoyo"
           class="no-underline transition-opacity hover:opacity-75"
         >
-          Ahorro 70%
+          Apoyo 70%
         </a>
         <a
           href="#como-funciona"
           class="no-underline transition-opacity hover:opacity-75"
         >
           Cómo funciona
-        </a>
-        <a
-          href="#rubros"
-          class="no-underline transition-opacity hover:opacity-75"
-        >
-          Rubros
         </a>
         <a
           href="#preguntas"

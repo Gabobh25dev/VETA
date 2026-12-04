@@ -1,19 +1,20 @@
 <script lang="ts">
-  import { TRUJILLO_DISTRICTS_META } from '@/constants/partners'
+  import { PERU_REGIONS } from '@/constants/partners'
   import { LocateFixed, MapPin, Navigation } from 'lucide-svelte'
   import { onMount } from 'svelte'
 
   interface Props {
-    selectedDistrict: string
+    selectedRegion: string
     onLocationPicked: (payload: {
       lat: number
       lng: number
       suggestedAddress?: string
       suggestedDistrict?: string
+      suggestedRegion?: string
     }) => void
   }
 
-  let { selectedDistrict, onLocationPicked }: Props = $props()
+  let { selectedRegion, onLocationPicked }: Props = $props()
 
   let mapContainer = $state<HTMLDivElement | null>(null)
   let pinLat = $state<number | null>(null)
@@ -26,20 +27,20 @@
   let mapInstance: import('leaflet').Map | null = null
   let markerInstance: import('leaflet').Marker | null = null
 
-  function findClosestDistrict(lat: number, lng: number): string {
-    const candidates = TRUJILLO_DISTRICTS_META.filter(
-      (d) => d.name !== 'Otro distrito de La Libertad'
-    )
-    let best = candidates[0]
-    let minDist = Infinity
-    for (const d of candidates) {
-      const dist = Math.hypot(d.lat - lat, d.lng - lng)
-      if (dist < minDist) {
-        minDist = dist
-        best = d
-      }
+  function matchPeruRegion(stateText?: string): string | undefined {
+    if (!stateText) return undefined
+    const norm = stateText
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+    for (const r of PERU_REGIONS) {
+      const rn = r.name
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+      if (norm.includes(rn)) return r.name
     }
-    return minDist > 0.18 ? 'Otro distrito de La Libertad' : best.name
+    return undefined
   }
 
   function createPinIcon(L: typeof import('leaflet')) {
@@ -53,7 +54,6 @@
 
   async function reverseGeocode(lat: number, lng: number) {
     lookupStatus = 'Buscando dirección aproximada...'
-    const fallbackDistrict = findClosestDistrict(lat, lng)
     try {
       const res = await fetch(
         `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&accept-language=es`,
@@ -63,24 +63,31 @@
       const data = await res.json()
       const addr = data?.address ?? {}
       const road = [addr.road, addr.house_number].filter(Boolean).join(' ')
-      const area = addr.neighbourhood || addr.suburb || addr.quarter || ''
+      const area = addr.neighbourhood || addr.quarter || ''
       const suggestedAddress = [road, area].filter(Boolean).join(', ')
+      const suggestedDistrict =
+        addr.city_district || addr.suburb || addr.town || addr.city || ''
+      const suggestedRegion = matchPeruRegion(
+        addr.state || addr.region || addr.city
+      )
+
       lookupStatus = suggestedAddress
-        ? `Punto marcado cerca de ${suggestedAddress}`
-        : `Coordenadas marcadas en ${fallbackDistrict}`
+        ? `Ubicado cerca de ${suggestedAddress}`
+        : suggestedDistrict
+          ? `Ubicado en ${suggestedDistrict}`
+          : 'Punto marcado en el mapa. Ajusta tu dirección abajo si deseas.'
+
       onLocationPicked({
         lat,
         lng,
         suggestedAddress: suggestedAddress || undefined,
-        suggestedDistrict: fallbackDistrict
+        suggestedDistrict: suggestedDistrict || undefined,
+        suggestedRegion
       })
     } catch {
-      lookupStatus = `Punto marcado en ${fallbackDistrict}. Puedes ajustar tu dirección exacta abajo.`
-      onLocationPicked({
-        lat,
-        lng,
-        suggestedDistrict: fallbackDistrict
-      })
+      lookupStatus =
+        'Punto marcado en el mapa. Completa o ajusta tu dirección exacta abajo.'
+      onLocationPicked({ lat, lng })
     }
   }
 
@@ -142,8 +149,11 @@
       leafletLib = L
 
       const initial =
-        TRUJILLO_DISTRICTS_META.find((d) => d.name === selectedDistrict) ??
-        TRUJILLO_DISTRICTS_META[0]
+        PERU_REGIONS.find((r) => r.name === selectedRegion) ?? {
+          lat: -9.19,
+          lng: -75.0152,
+          zoom: 5
+        }
 
       mapInstance = L.map(mapContainer, {
         center: [initial.lat, initial.lng],
@@ -170,12 +180,10 @@
   })
 
   $effect(() => {
-    if (!mapInstance || !selectedDistrict) return
-    const found = TRUJILLO_DISTRICTS_META.find(
-      (d) => d.name === selectedDistrict
-    )
+    if (!mapInstance || !selectedRegion) return
+    const found = PERU_REGIONS.find((r) => r.name === selectedRegion)
     if (found) {
-      mapInstance.flyTo([found.lat, found.lng], found.zoom, { duration: 0.6 })
+      mapInstance.flyTo([found.lat, found.lng], found.zoom, { duration: 0.65 })
     }
   })
 </script>
@@ -184,7 +192,7 @@
   <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
     <div class="flex items-center gap-2 text-sm font-bold text-ink">
       <MapPin class="h-4 w-4 text-brand-red-deep" strokeWidth={2.3} />
-      <span>Ubica tu restaurante en el mapa de Trujillo</span>
+      <span>Ubica tu restaurante en el mapa del Perú</span>
     </div>
     <button
       type="button"
@@ -199,8 +207,8 @@
 
   <div
     bind:this={mapContainer}
-    class="h-[250px] w-full overflow-hidden rounded-[10px] border border-line bg-surface-warm sm:h-[280px]"
-    aria-label="Mapa interactivo de Trujillo para marcar la ubicación del restaurante"
+    class="h-[260px] w-full overflow-hidden rounded-[10px] border border-line bg-surface-warm sm:h-[290px]"
+    aria-label="Mapa interactivo del Perú para marcar la ubicación del restaurante"
   ></div>
 
   <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -210,8 +218,8 @@
         {#if lookupStatus}
           {lookupStatus}
         {:else}
-          Haz clic en el mapa o arrastra el pin para completar tu dirección
-          automáticamente.
+          Elige tu región arriba o toca el mapa para completar distrito y
+          dirección automáticamente.
         {/if}
       </span>
     </p>

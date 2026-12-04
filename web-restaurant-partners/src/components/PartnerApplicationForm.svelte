@@ -2,8 +2,8 @@
   import {
     BUSINESS_CATEGORIES_META,
     CAPACITY_OPTIONS,
+    PERU_REGIONS,
     PRIVACY_POLICY_URL,
-    TRUJILLO_DISTRICTS,
     type CategoryIconKey
   } from '@/constants/partners'
   import {
@@ -27,7 +27,7 @@
     WifiOff
   } from 'lucide-svelte'
   import { onMount } from 'svelte'
-  import TrujilloMapPicker from './TrujilloMapPicker.svelte'
+  import PeruMapPicker from './PeruMapPicker.svelte'
 
   type DocumentType = 'RUC' | 'DNI'
   type InternetStatus = 'si' | 'no' | ''
@@ -67,6 +67,7 @@
   })
   let docNumber = $state('')
   let ownerName = $state('')
+  let region = $state('')
   let district = $state('')
   let address = $state('')
   let capacity = $state('')
@@ -98,12 +99,13 @@
   )
   const step1Valid = $derived(businessNameOk && categoryOk && docNumberOk)
 
-  const districtOk = $derived(district !== '')
+  const regionOk = $derived(region !== '')
+  const districtOk = $derived(district.trim().length >= 2)
   const addressOk = $derived(address.trim().length >= 6)
   const capacityOk = $derived(capacity !== '')
   const internetOk = $derived(hasInternet === 'si' || hasInternet === 'no')
   const step2Valid = $derived(
-    districtOk && addressOk && capacityOk && internetOk
+    regionOk && districtOk && addressOk && capacityOk && internetOk
   )
 
   const ownerNameOk = $derived(
@@ -147,8 +149,12 @@
     lng: number
     suggestedAddress?: string
     suggestedDistrict?: string
+    suggestedRegion?: string
   }) {
-    if (payload.suggestedDistrict && !district) {
+    if (payload.suggestedRegion && !region) {
+      region = payload.suggestedRegion
+    }
+    if (payload.suggestedDistrict) {
       district = payload.suggestedDistrict
     }
     if (payload.suggestedAddress) {
@@ -194,6 +200,8 @@
       return
     }
 
+    const combinedDistrict = `${district.trim()}, ${region}`.slice(0, 100)
+
     const payload: PartnerApplicationPayload = {
       codigoSolicitud: buildRequestCode(),
       nombreComercial: businessName.trim(),
@@ -201,7 +209,7 @@
       tipoDocumento: docType,
       numeroDocumento: docNumber,
       nombreTitular: ownerName.trim(),
-      distrito: district,
+      distrito: combinedDistrict,
       direccion: address.trim(),
       aforoEstimado: capacity,
       tieneInternetPropio: hasInternet === 'si',
@@ -247,6 +255,7 @@
     docType = 'RUC'
     docNumber = ''
     ownerName = ''
+    region = ''
     district = ''
     address = ''
     capacity = ''
@@ -343,14 +352,13 @@
         Próximos pasos de tu afiliación
       </p>
       <ol class="mt-2.5 mb-0 list-decimal space-y-1.5 pl-5 text-sm text-ink-2">
-        <li>Validamos la cobertura comercial en tu zona de Trujillo.</li>
+        <li>Validamos la cobertura comercial en tu ciudad y zona.</li>
         <li>
           Un representante de Caja Trujillo te escribirá por WhatsApp en máximo
-          48 horas hábiles.
+          48 horas hábiles para activar tu apoyo del 70%.
         </li>
         <li>
-          Coordinamos la instalación sin costo del equipo y tu señalética de
-          salón.
+          Coordinamos la entrega del módem adicional y tu señalética de salón.
         </li>
       </ol>
     </div>
@@ -602,48 +610,75 @@
             </div>
           </div>
         {:else if step === 2}
-          <!-- STEP 2: Interactive Trujillo Map + Location + Capacity + Internet -->
+          <!-- STEP 2: Interactive Peru Map + Region + District + Capacity + Internet -->
           <div>
             <h1 class="m-0 font-display text-2xl font-extrabold text-ink sm:text-3xl">
               Ubicación y capacidad de tu local
             </h1>
             <p class="mt-1.5 mb-0 text-sm text-muted">
-              Selecciona tu distrito y toca el mapa para ubicar tu restaurante en
-              Trujillo.
+              Selecciona tu región del Perú y toca el mapa para marcar tu
+              restaurante.
             </p>
 
             <div class="mt-6 space-y-6">
-              <div>
-                <label
-                  for="district"
-                  class="mb-1.5 block text-sm font-bold text-ink"
-                >
-                  Distrito
-                </label>
-                <select
-                  id="district"
-                  name="district"
-                  bind:value={district}
-                  aria-invalid={stepAttempted[2] && !districtOk
-                    ? 'true'
-                    : 'false'}
-                  class="h-12 w-full rounded-[12px] border border-line bg-surface px-4 text-base text-ink outline-none transition-colors focus:border-brand-red-cta aria-[invalid=true]:border-warn"
-                >
-                  <option value="" disabled>Selecciona el distrito</option>
-                  {#each TRUJILLO_DISTRICTS as item}
-                    <option value={item}>{item}</option>
-                  {/each}
-                </select>
-                {#if stepAttempted[2] && !districtOk}
-                  <p class="mt-1.5 mb-0 text-[13px] font-semibold text-warn">
-                    Selecciona el distrito donde está tu local.
-                  </p>
-                {/if}
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    for="region"
+                    class="mb-1.5 block text-sm font-bold text-ink"
+                  >
+                    Región / Departamento
+                  </label>
+                  <select
+                    id="region"
+                    name="region"
+                    bind:value={region}
+                    aria-invalid={stepAttempted[2] && !regionOk
+                      ? 'true'
+                      : 'false'}
+                    class="h-12 w-full rounded-[12px] border border-line bg-surface px-4 text-base text-ink outline-none transition-colors focus:border-brand-red-cta aria-[invalid=true]:border-warn"
+                  >
+                    <option value="" disabled>Selecciona tu región</option>
+                    {#each PERU_REGIONS as item}
+                      <option value={item.name}>{item.name}</option>
+                    {/each}
+                  </select>
+                  {#if stepAttempted[2] && !regionOk}
+                    <p class="mt-1.5 mb-0 text-[13px] font-semibold text-warn">
+                      Selecciona tu región.
+                    </p>
+                  {/if}
+                </div>
+
+                <div>
+                  <label
+                    for="district"
+                    class="mb-1.5 block text-sm font-bold text-ink"
+                  >
+                    Distrito o ciudad
+                  </label>
+                  <input
+                    id="district"
+                    name="district"
+                    type="text"
+                    placeholder="Ej. Miraflores, Trujillo, Yanahuara"
+                    bind:value={district}
+                    aria-invalid={stepAttempted[2] && !districtOk
+                      ? 'true'
+                      : 'false'}
+                    class="h-12 w-full rounded-[12px] border border-line bg-surface px-4 text-base text-ink outline-none transition-colors placeholder:text-muted focus:border-brand-red-cta aria-[invalid=true]:border-warn"
+                  />
+                  {#if stepAttempted[2] && !districtOk}
+                    <p class="mt-1.5 mb-0 text-[13px] font-semibold text-warn">
+                      Ingresa tu distrito o ciudad.
+                    </p>
+                  {/if}
+                </div>
               </div>
 
-              <!-- Interactive Leaflet Map of Trujillo -->
-              <TrujilloMapPicker
-                selectedDistrict={district}
+              <!-- Interactive Leaflet Map of Peru -->
+              <PeruMapPicker
+                selectedRegion={region}
                 onLocationPicked={handleMapLocation}
               />
 
@@ -988,9 +1023,11 @@
             <div class="flex items-start gap-2.5">
               <MapPin class="mt-0.5 h-4 w-4 flex-none text-brand-red-deep" />
               <div>
-                <dt class="text-xs text-muted">Ubicación en Trujillo</dt>
+                <dt class="text-xs text-muted">Ubicación en Perú</dt>
                 <dd class="m-0 font-bold text-ink">
-                  {district || 'Sin distrito seleccionado'}
+                  {district.trim() && region
+                    ? `${district.trim()}, ${region}`
+                    : region || 'Sin ubicación seleccionada'}
                   {#if address.trim()}
                     <span class="block text-xs font-medium text-muted">
                       {address.trim()}
