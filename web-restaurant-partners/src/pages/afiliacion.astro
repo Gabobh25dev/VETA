@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PartnerApplicationForm from '@/components/PartnerApplicationForm.svelte'
+import { PRIVACY_POLICY_URL } from '@/constants/partners'
+---
+
+<BaseLayout
+  title='Postular mi restaurante · Wi-Fi Aliado Caja Trujillo'
+  description='Completa tu postulación en 3 pasos con mapa interactivo de Trujillo para sumarte al programa de Restaurantes Aliados de Caja Trujillo.'
+  includeLeafletCss={true}
+>
+  <header class='bg-brand-red-cta text-white border-b-4 border-brand-gold'>
+    <div
+      class='mx-auto flex max-w-5xl items-center justify-between gap-4 px-5 py-4 sm:px-8'
+    >
+      <a
+        href='/'
+        class='inline-flex items-center gap-2 rounded-[10px] border border-white/35 px-3.5 py-2 text-sm font-bold text-white no-underline transition-colors hover:bg-white/10 focus-visible:outline-white'
+      >
+        <svg
+          width='16'
+          height='16'
+          viewBox='0 0 24 24'
+          fill='none'
+          stroke='currentColor'
+          stroke-width='2.4'
+          stroke-linecap='round'
+          stroke-linejoin='round'
+          aria-hidden='true'
+        >
+          <path d='M19 12H5'></path>
+          <path d='m12 19-7-7 7-7'></path>
+        </svg>
+        <span>Volver a información</span>
+      </a>
+
+      <a href='/' class='inline-flex items-center gap-2.5 no-underline'>
+        <img
+          src='/assets/logo-caja-trujillo.png'
+          alt='Caja Trujillo'
+          width='120'
+          height='48'
+          class='block h-9 w-auto'
+        />
+      </a>
+    </div>
+  </header>
+
+  <main class='mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12'>
+    <PartnerApplicationForm client:load />
+  </main>
+
+  <footer class='border-t border-line bg-canvas py-6'>
+    <div
+      class='mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-5 text-xs text-muted sm:px-8'
+    >
+      <span>Programa de Restaurantes Aliados VETA · Caja Trujillo</span>
+      <a
+        href={PRIVACY_POLICY_URL}
+        target='_blank'
+        rel='noopener noreferrer'
+        class='font-semibold text-brand-red-deep underline'
+      >
+        Política de Privacidad
+      </a>
+    </div>
+  </footer>
+</BaseLayout>

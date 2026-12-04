@@ -1,9 +1,556 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
+import FloatingCta from '@/components/FloatingCta.svelte'
+import NetworkFlowVisual from '@/components/NetworkFlowVisual.svelte'
+import RubrosShowcase from '@/components/RubrosShowcase.svelte'
+import SavingsCalculator from '@/components/SavingsCalculator.svelte'
+import SiteHeader from '@/components/SiteHeader.svelte'
+import {
+  PARTNER_FAQS,
+  PRIVACY_POLICY_URL,
+  TRUJILLO_DISTRICTS
+} from '@/constants/partners'
 
-import PartnerApplicationForm from '@/components/PartnerApplicationForm.svelte'
+const coverageDistricts = TRUJILLO_DISTRICTS.filter(
+  (d) => d !== 'Otro distrito de La Libertad'
+)
 ---
 
-<BaseLayout title='Restaurantes Aliados · Wi-Fi Caja Trujillo'>
-  <PartnerApplicationForm client:load />
+<BaseLayout
+  title='Restaurantes Aliados · Wi-Fi Gratis Caja Trujillo'
+  description='Ofrece Wi-Fi gratis en tu restaurante con un nuevo módem en red separada sobre tu proveedor actual. Caja Trujillo cubre el 70% de tu internet.'
+>
+  <SiteHeader client:load />
+
+  <!-- FULL-BLEED PHOTOGRAPHIC HERO (Spacious, zero cramped boxes, zero dots) -->
+  <section
+    id='hero'
+    class='relative flex min-h-[86vh] items-center overflow-hidden bg-ink pt-28 pb-20 sm:min-h-[90vh] sm:pt-36 sm:pb-28'
+  >
+    <img
+      src='/assets/hero-restaurante-trujillo.jpg'
+      alt='Salón cálido de pollería en Trujillo con comensales disfrutando pollo a la brasa y usando su celular en la mesa'
+      width='1408'
+      height='768'
+      fetchpriority='high'
+      class='pointer-events-none absolute inset-0 h-full w-full object-cover object-center'
+    />
+
+    <!-- Editorial warm scrim for crisp WCAG AA+ readability on mobile, top nav, and left desktop -->
+    <div
+      class='pointer-events-none absolute inset-0 bg-ink/45 lg:bg-transparent'
+      aria-hidden='true'
+    ></div>
+    <div
+      class='pointer-events-none absolute inset-x-0 top-0 h-32'
+      style='background: linear-gradient(180deg, rgba(20, 14, 12, 0.78) 0%, rgba(20, 14, 12, 0.3) 65%, rgba(20, 14, 12, 0) 100%);'
+      aria-hidden='true'
+    ></div>
+    <div
+      class='pointer-events-none absolute inset-0'
+      style='background: linear-gradient(95deg, rgba(20, 14, 12, 0.94) 0%, rgba(20, 14, 12, 0.8) 46%, rgba(20, 14, 12, 0.25) 100%);'
+      aria-hidden='true'
+    ></div>
+
+    <div class='relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8'>
+      <div class='max-w-2xl'>
+        <h1
+          class='m-0 font-display text-[40px] leading-[1.03] font-extrabold text-white sm:text-[58px] lg:text-[66px]'
+        >
+          Wi-Fi gratis para tus clientes. Ahorra el 70% de tu internet.
+        </h1>
+
+        <p class='mt-6 mb-0 max-w-[48ch] text-lg leading-relaxed text-white/95 sm:text-xl'>
+          Conservas tu operador actual con un nuevo módem en red separada que
+          protege tu POS, y Caja Trujillo cubre el 70% de tu gasto mensual.
+        </p>
+
+        <div
+          id='hero-cta-sentinel'
+          class='mt-10 flex flex-wrap items-center gap-4'
+        >
+          <a
+            href='/afiliacion'
+            class='group inline-flex items-center gap-3 rounded-[12px] bg-brand-red-cta px-7 py-4 text-base font-bold text-white no-underline shadow-[0_14px_30px_rgba(0,0,0,0.3)] transition-colors hover:bg-brand-red-pressed focus-visible:outline-white sm:px-8 sm:text-[17px]'
+          >
+            <span>Afiliar mi restaurante</span>
+            <svg
+              width='18'
+              height='18'
+              viewBox='0 0 24 24'
+              fill='none'
+              stroke='currentColor'
+              stroke-width='2.4'
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              class='transition-transform duration-150 group-hover:translate-x-0.5'
+              aria-hidden='true'
+            >
+              <path d='M5 12h14'></path>
+              <path d='m12 5 7 7-7 7'></path>
+            </svg>
+          </a>
+
+          <a
+            href='#ahorro'
+            class='inline-flex items-center gap-2 rounded-[12px] border-[1.5px] border-white/55 px-6 py-4 text-[15px] font-semibold text-white no-underline transition-colors hover:border-white hover:bg-white/10 focus-visible:outline-white sm:text-base'
+          >
+            <span>Calcular mi ahorro</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class='pointer-events-none absolute inset-x-0 bottom-0 h-1.5 bg-brand-gold'
+      aria-hidden='true'
+    ></div>
+  </section>
+
+  <main>
+    <!-- SECTION 1: INTERACTIVE 70% SAVINGS CALCULATOR -->
+    <section
+      id='ahorro'
+      class='border-b border-line bg-canvas py-20 sm:py-28'
+    >
+      <div class='mx-auto max-w-6xl px-5 sm:px-8'>
+        <SavingsCalculator client:load />
+      </div>
+    </section>
+
+    <!-- SECTION 2: THREE EDITORIAL PHOTO STORIES (Spacious, visual, alternating rhythm) -->
+    <section class='bg-surface py-20 sm:py-28'>
+      <div class='mx-auto max-w-6xl space-y-24 px-5 sm:space-y-32 sm:px-8'>
+        <!-- Story 1: POS & Private Password Protection -->
+        <div class='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14'>
+          <div class='photo-frame rounded-[18px] border border-line lg:col-span-6'>
+            <img
+              src='/assets/dueno-pos-seguro.jpg'
+              alt='Dueño de restaurante en Trujillo cobrando con tarjeta en un terminal POS en su barra de madera'
+              width='1408'
+              height='768'
+              loading='lazy'
+              class='block aspect-[16/11] w-full object-cover'
+            />
+          </div>
+
+          <div class='lg:col-span-6'>
+            <span
+              class='inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-brand-red-soft text-brand-red-deep'
+              aria-hidden='true'
+            >
+              <svg
+                width='24'
+                height='24'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2.1'
+                stroke-linecap='round'
+                stroke-linejoin='round'
+              >
+                <path d='M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z' />
+                <path d='m9 12 2 2 4-4' />
+              </svg>
+            </span>
+
+            <h2
+              class='mt-5 mb-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
+            >
+              Tu POS y tu clave privada nunca se exponen
+            </h2>
+
+            <p class='mt-4 mb-0 max-w-[50ch] text-base leading-relaxed text-muted sm:text-lg'>
+              Caja Trujillo no opera ni reemplaza tu internet. Te entregamos un
+              nuevo módem que trabaja sobre tu proveedor actual creando una red
+              exclusiva para clientes, completamente separada de tu caja y tus
+              cobros.
+            </p>
+          </div>
+        </div>
+
+        <!-- Story 2: Better Dining Experience for Customers -->
+        <div class='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14'>
+          <div class='order-2 lg:order-1 lg:col-span-6'>
+            <span
+              class='inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-gold-soft text-gold-deep'
+              aria-hidden='true'
+            >
+              <svg
+                width='24'
+                height='24'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2.1'
+                stroke-linecap='round'
+                stroke-linejoin='round'
+              >
+                <path d='M12 20h.01' />
+                <path d='M2 8.82a15 15 0 0 1 20 0' />
+                <path d='M5 12.859a10 10 0 0 1 14 0' />
+                <path d='M8.5 16.429a5 5 0 0 1 7 0' />
+              </svg>
+            </span>
+
+            <h2
+              class='mt-5 mb-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
+            >
+              Tus comensales se conectan al instante y disfrutan más tu salón
+            </h2>
+
+            <p class='mt-4 mb-0 max-w-[50ch] text-base leading-relaxed text-muted sm:text-lg'>
+              Sin pedir contraseñas en cada mesa. Tus clientes ven la red
+              <strong class='font-semibold text-ink'>Caja Trujillo Gratis</strong>,
+              aceptan las condiciones bajo la Ley N° 29733 y navegan cómodos
+              mientras disfrutan tu carta.
+            </p>
+          </div>
+
+          <div class='photo-frame order-1 rounded-[18px] border border-line lg:order-2 lg:col-span-6'>
+            <img
+              src='/assets/clientes-cevicheria-mesa.jpg'
+              alt='Tres amigos en una cevichería luminosa de Trujillo compartiendo ceviche, chicha morada y revisando un celular en la mesa'
+              width='1408'
+              height='768'
+              loading='lazy'
+              class='block aspect-[16/11] w-full object-cover'
+            />
+          </div>
+        </div>
+
+        <!-- Story 3: Tabletop Signage + Support Even Without Internet -->
+        <div class='grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14'>
+          <div class='photo-frame rounded-[18px] border border-line lg:col-span-6'>
+            <img
+              src='/assets/restaurante-aliado-salon.jpg'
+              alt='Mesa de madera en restaurante aliado con cartel acrílico en tonos rojo y dorado junto a un café y un smartphone'
+              width='1408'
+              height='768'
+              loading='lazy'
+              class='block aspect-[16/11] w-full object-cover'
+            />
+          </div>
+
+          <div class='lg:col-span-6'>
+            <span
+              class='inline-flex h-12 w-12 items-center justify-center rounded-[12px] bg-ok-soft text-ok'
+              aria-hidden='true'
+            >
+              <svg
+                width='24'
+                height='24'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2.1'
+                stroke-linecap='round'
+                stroke-linejoin='round'
+              >
+                <rect width='20' height='8' x='2' y='14' rx='2' />
+                <path d='M6.01 18H6' />
+                <path d='M10.01 18H10' />
+                <path d='M15 10v4' />
+                <path d='M17.84 7.17a4 4 0 0 0-5.66 0' />
+                <path d='M20.66 4.34a8 8 0 0 0-11.31 0' />
+              </svg>
+            </span>
+
+            <h2
+              class='mt-5 mb-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
+            >
+              ¿Aún no tienes internet en tu local? También te respaldamos
+            </h2>
+
+            <p class='mt-4 mb-0 max-w-[50ch] text-base leading-relaxed text-muted sm:text-lg'>
+              Contrata el servicio con el operador de tu preferencia y Caja
+              Trujillo cubre el <strong class='font-semibold text-ink'>70% del costo de instalación inicial</strong>
+              y el <strong class='font-semibold text-ink'>70% de tu pago mensual</strong>,
+              además de entregarte el módem adicional y el cartel acrílico para
+              tus mesas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE ANIMATED NETWORK TOPOLOGY (Spacious, outside hero!) -->
+    <section
+      id='como-funciona'
+      class='border-y border-line bg-surface-warm py-20 sm:py-28'
+    >
+      <div class='mx-auto max-w-6xl px-5 sm:px-8'>
+        <div class='max-w-2xl'>
+          <h2
+            class='m-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
+          >
+            Así funciona el módem adicional sobre tu proveedor actual
+          </h2>
+          <p class='mt-3 mb-0 text-base leading-relaxed text-muted sm:text-lg'>
+            Una conexión limpia y directa: tu proveedor sigue brindando el
+            servicio y el nuevo equipo divide el acceso en dos mundos aparte.
+          </p>
+        </div>
+
+        <div class='mt-10'>
+          <NetworkFlowVisual client:load />
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE RUBROS SHOWCASE (Clicks prefill /afiliacion!) -->
+    <section id='rubros' class='bg-canvas py-20 sm:py-28'>
+      <div class='mx-auto max-w-6xl px-5 sm:px-8'>
+        <div
+          class='flex flex-col items-start justify-between gap-4 md:flex-row md:items-end'
+        >
+          <div class='max-w-2xl'>
+            <h2
+              class='m-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
+            >
+              Elige el rubro de tu local para empezar
+            </h2>
+            <p class='mt-3 mb-0 text-base text-muted sm:text-lg'>
+              Haz clic en tu tipo de negocio y te llevamos directo al registro
+              con tu rubro ya seleccionado.
+            </p>
+          </div>
+
+          <a
+            href='/afiliacion'
+            class='inline-flex items-center gap-2 text-sm font-bold text-brand-red-deep no-underline hover:underline'
+          >
+            <span>Ir al formulario completo</span>
+            <svg
+              width='16'
+              height='16'
+              viewBox='0 0 24 24'
+              fill='none'
+              stroke='currentColor'
+              stroke-width='2.4'
+              stroke-linecap='round'
+              stroke-linejoin='round'
+              aria-hidden='true'
+            >
+              <path d='M5 12h14'></path>
+              <path d='m12 5 7 7-7 7'></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class='mt-10'>
+          <RubrosShowcase client:load />
+        </div>
+
+        <!-- Clean Trujillo coverage row -->
+        <div class='mt-14 border-t border-line pt-10'>
+          <div class='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between'>
+            <div class='flex items-center gap-2.5'>
+              <svg
+                width='20'
+                height='20'
+                viewBox='0 0 24 24'
+                fill='none'
+                stroke='currentColor'
+                stroke-width='2.2'
+                stroke-linecap='round'
+                stroke-linejoin='round'
+                class='text-brand-red-deep'
+                aria-hidden='true'
+              >
+                <path d='M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0' />
+                <circle cx='12' cy='10' r='3' />
+              </svg>
+              <h3 class='m-0 font-display text-lg font-extrabold text-ink'>
+                Disponible en toda la provincia de Trujillo
+              </h3>
+            </div>
+
+            <div class='flex flex-wrap gap-2'>
+              {
+                coverageDistricts.map((dist) => (
+                  <span class='inline-flex items-center rounded-full bg-surface-warm px-3.5 py-1.5 text-xs font-semibold text-ink-2'>
+                    {dist}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 3-STEP JOURNEY + FAQ -->
+    <section class='border-t border-line bg-surface py-20 sm:py-28'>
+      <div class='mx-auto max-w-6xl px-5 sm:px-8'>
+        <div class='max-w-2xl'>
+          <h2
+            class='m-0 font-display text-3xl leading-[1.1] font-extrabold text-ink sm:text-4xl'
+          >
+            Tu restaurante conectado en tres pasos
+          </h2>
+        </div>
+
+        <ol
+          class='mt-12 mb-0 grid list-none grid-cols-1 gap-10 p-0 md:grid-cols-3 md:gap-12'
+        >
+          <li>
+            <div class='flex items-center gap-3'>
+              <span
+                class='flex h-11 w-11 items-center justify-center rounded-full bg-brand-red-cta font-display text-lg font-extrabold text-white tabular-nums'
+              >
+                1
+              </span>
+              <div class='h-px flex-1 bg-line' aria-hidden='true'></div>
+            </div>
+            <h3 class='mt-5 mb-0 font-display text-xl font-extrabold text-ink'>
+              Ubica tu local en el mapa
+            </h3>
+            <p class='mt-2 mb-0 text-[15px] leading-relaxed text-muted'>
+              Completa el registro en 2 minutos marcando tu dirección exacta en
+              Trujillo e indicando si ya cuentas con internet.
+            </p>
+          </li>
+
+          <li>
+            <div class='flex items-center gap-3'>
+              <span
+                class='flex h-11 w-11 items-center justify-center rounded-full bg-brand-red-cta font-display text-lg font-extrabold text-white tabular-nums'
+              >
+                2
+              </span>
+              <div class='h-px flex-1 bg-line' aria-hidden='true'></div>
+            </div>
+            <h3 class='mt-5 mb-0 font-display text-xl font-extrabold text-ink'>
+              Coordinación por WhatsApp
+            </h3>
+            <p class='mt-2 mb-0 text-[15px] leading-relaxed text-muted'>
+              Un asesor de Caja Trujillo valida tu zona en menos de 48 horas
+              hábiles y activa tu convenio de apoyo del 70%.
+            </p>
+          </li>
+
+          <li>
+            <div class='flex items-center gap-3'>
+              <span
+                class='flex h-11 w-11 items-center justify-center rounded-full bg-brand-red-cta font-display text-lg font-extrabold text-white tabular-nums'
+              >
+                3
+              </span>
+              <div class='h-px flex-1 bg-line' aria-hidden='true'></div>
+            </div>
+            <h3 class='mt-5 mb-0 font-display text-xl font-extrabold text-ink'>
+              Recibe tu módem y cartel
+            </h3>
+            <p class='mt-2 mb-0 text-[15px] leading-relaxed text-muted'>
+              Conectamos el nuevo módem en red separada sobre tu proveedor y te
+              entregamos tu señalética oficial lista para tus mesas.
+            </p>
+          </li>
+        </ol>
+
+        <!-- FAQs -->
+        <div
+          id='preguntas'
+          class='mt-24 grid grid-cols-1 gap-10 border-t border-line pt-20 lg:grid-cols-12'
+        >
+          <div class='lg:col-span-4'>
+            <h2
+              class='m-0 font-display text-3xl leading-[1.1] font-extrabold text-ink'
+            >
+              Preguntas frecuentes
+            </h2>
+            <p class='mt-3 mb-0 text-base text-muted'>
+              Todo claro sobre el apoyo del 70%, el módem adicional y el manejo
+              de datos personales.
+            </p>
+          </div>
+
+          <div class='divide-y divide-line border-y border-line lg:col-span-8'>
+            {
+              PARTNER_FAQS.map((faq) => (
+                <details class='group py-5'>
+                  <summary class='flex cursor-pointer items-center justify-between gap-4 font-display text-lg font-bold text-ink'>
+                    <span>{faq.question}</span>
+                    <span
+                      class='flex h-8 w-8 flex-none items-center justify-center rounded-full border border-line text-ink transition-transform duration-200 group-open:rotate-45'
+                      aria-hidden='true'
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p class='mt-3 mb-0 max-w-[62ch] text-[15px] leading-relaxed text-muted'>
+                    {faq.answer}
+                  </p>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CONVERSION BAND -->
+    <section class='border-t-4 border-brand-gold bg-ink text-white'>
+      <div
+        class='mx-auto flex max-w-6xl flex-col items-start justify-between gap-8 px-5 py-20 sm:px-8 md:flex-row md:items-center'
+      >
+        <div class='max-w-xl'>
+          <h2
+            class='m-0 font-display text-3xl leading-[1.08] font-extrabold text-white sm:text-4xl'
+          >
+            Empieza a ahorrar el 70% de tu internet este mes
+          </h2>
+          <p class='mt-3 mb-0 text-base text-white/80 sm:text-lg'>
+            Postula tu restaurante en 2 minutos con el mapa interactivo de
+            Trujillo y ofrece Wi-Fi seguro a todos tus clientes.
+          </p>
+        </div>
+
+        <a
+          href='/afiliacion'
+          class='group inline-flex items-center gap-2.5 rounded-[12px] bg-brand-red-cta px-8 py-4 text-base font-bold text-white no-underline transition-colors hover:bg-brand-red-pressed focus-visible:outline-white'
+        >
+          <span>Afiliar mi restaurante</span>
+          <svg
+            width='18'
+            height='18'
+            viewBox='0 0 24 24'
+            fill='none'
+            stroke='currentColor'
+            stroke-width='2.4'
+            stroke-linecap='round'
+            stroke-linejoin='round'
+            class='transition-transform duration-150 group-hover:translate-x-0.5'
+            aria-hidden='true'
+          >
+            <path d='M5 12h14'></path>
+            <path d='m12 5 7 7-7 7'></path>
+          </svg>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class='border-t border-line bg-canvas py-10'>
+    <div
+      class='mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-5 text-xs text-muted sm:flex-row sm:items-center sm:px-8'
+    >
+      <p class='m-0'>
+        Programa de Restaurantes Aliados VETA · Caja Trujillo · Cumplimiento Ley
+        N° 29733
+      </p>
+      <a
+        href={PRIVACY_POLICY_URL}
+        target='_blank'
+        rel='noopener noreferrer'
+        class='font-semibold text-brand-red-deep underline'
+      >
+        Política de Privacidad de Caja Trujillo
+      </a>
+    </div>
+  </footer>
+
+  <!-- Corner Floating CTA when Hero CTA scrolls out of view -->
+  <FloatingCta client:load />
 </BaseLayout>
