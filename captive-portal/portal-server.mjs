@@ -354,7 +354,11 @@ const server = http.createServer(async (req, res) => {
     const authed = isAuthorized(clientIp);
     const body = JSON.stringify(
       authed
-        ? { captive: false, 'seconds-remaining': Math.max(0, Math.floor((authorizedUntil.get(clientIp) - Date.now()) / 1000)) }
+        ? {
+            captive: false,
+            'seconds-remaining': Math.max(0, Math.floor((authorizedUntil.get(clientIp) - Date.now()) / 1000)),
+            'venue-info-url': 'https://play.google.com/store/apps/details?id=com.appcajatrujillo',
+          }
         : { captive: true, 'user-portal-url': `http://${GATEWAY_IP}:${PORT}/` }
     );
     res.writeHead(200, {
