@@ -92,6 +92,7 @@
   }
 
   let isSubmitting = $state(false)
+  let serverError = $state('')
 
   async function handleSubmit(event: SubmitEvent) {
     event.preventDefault()
@@ -120,19 +121,26 @@
     }
 
     isSubmitting = true
+    serverError = ''
     try {
-      await fetch('/api/authorize', {
+      const res = await fetch('/api/authorize', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
       })
+      const result = await res.json().catch(() => ({}))
+      if (!res.ok || !result.ok) {
+        serverError =
+          result.error || 'No pudimos validar tus datos. Inténtalo otra vez.'
+        return
+      }
     } catch (err) {
+      // Sin portal-server (pnpm dev): se mantiene el modo demo.
       console.warn('No se pudo contactar /api/authorize (modo standalone):', err)
     } finally {
       isSubmitting = false
     }
 
-    console.log('Datos del portal:', payload)
     isConnected = true
   }
 
@@ -321,12 +329,21 @@
             </p>
           {/if}
 
+          {#if serverError}
+            <p
+              role="alert"
+              class="mt-4 mb-0 rounded-[12px] border border-warn/40 bg-warn/10 px-3.5 py-2.5 text-[13px] font-medium text-warn"
+            >
+              {serverError}
+            </p>
+          {/if}
+
           <button
             type="submit"
             disabled={isSubmitting}
             class="mt-6 h-[54px] w-full rounded-[14px] border-0 bg-brand-red text-[17px] font-bold text-white transition-all duration-150 ease-out active:scale-[0.97] active:bg-brand-red-pressed focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-red-soft disabled:opacity-60"
           >
-            {isSubmitting ? 'Conectando...' : 'Conectarme'}
+            {isSubmitting ? 'Validando DNI...' : 'Conectarme'}
           </button>
         </form>
 
