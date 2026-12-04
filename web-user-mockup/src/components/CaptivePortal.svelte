@@ -34,10 +34,43 @@
     return d.toISOString().slice(0, 10)
   })()
 
+  function parseBirthDateToIso(value: string): string | null {
+    const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim())
+    if (!m) return null
+    const day = Number(m[1])
+    const month = Number(m[2])
+    const year = Number(m[3])
+    if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1910) return null
+    const probe = new Date(year, month - 1, day)
+    if (
+      probe.getFullYear() !== year ||
+      probe.getMonth() !== month - 1 ||
+      probe.getDate() !== day
+    ) {
+      return null
+    }
+    const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`
+    return iso <= maxAdultDate ? iso : null
+  }
+
+  function handleBirthDateInput(event: Event) {
+    const target = event.currentTarget as HTMLInputElement
+    const digits = target.value.replace(/\D/g, '').slice(0, 8)
+    let formatted = digits
+    if (digits.length > 4) {
+      formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`
+    } else if (digits.length > 2) {
+      formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`
+    }
+    birthDate = formatted
+    if (target.value !== formatted) {
+      target.value = formatted
+    }
+  }
+
   const dniOk = $derived(/^\d{8}$/.test(dni))
-  const birthDateOk = $derived(
-    /^\d{4}-\d{2}-\d{2}$/.test(birthDate) && birthDate <= maxAdultDate
-  )
+  const birthDateIso = $derived(parseBirthDateToIso(birthDate))
+  const birthDateOk = $derived(birthDateIso !== null)
 
   const showDniError = $derived(attempted && !dniOk)
   const showBirthDateError = $derived(attempted && !birthDateOk)
@@ -121,7 +154,7 @@
 
     const payload: PortalPayload = {
       dni,
-      fechaNacimiento: birthDate,
+      fechaNacimiento: birthDateIso!,
       terminos: true,
       publicidad: marketingOptIn,
       fecha: new Date().toISOString()
@@ -289,20 +322,23 @@
               bind:this={birthInputEl}
               id="birthDate"
               name="birthDate"
-              type="date"
-              max={maxAdultDate}
+              type="text"
+              inputmode="numeric"
               autocomplete="bday"
-              bind:value={birthDate}
+              maxlength={10}
+              placeholder="DD/MM/AAAA (ej. 15/05/1990)"
+              value={birthDate}
+              oninput={handleBirthDateInput}
               aria-describedby="birthDateError"
               aria-invalid={showBirthDateError ? 'true' : 'false'}
-              class="h-[52px] w-full rounded-xl border border-line bg-white px-4 text-[17px] text-ink outline-none transition-all duration-150 ease-out focus:border-brand-red focus:ring-3 focus:ring-brand-red-soft aria-[invalid=true]:border-warn"
+              class="h-[52px] w-full rounded-xl border border-line bg-white px-4 text-[17px] text-ink outline-none transition-all duration-150 ease-out placeholder:text-[#76767D] focus:border-brand-red focus:ring-3 focus:ring-brand-red-soft aria-[invalid=true]:border-warn"
             />
             {#if showBirthDateError}
               <p
                 id="birthDateError"
                 class="mt-1.5 mb-0 text-[13px] font-medium text-warn"
               >
-                Ingresa tu fecha de nacimiento (debes ser mayor de 18 años).
+                Ingresa una fecha válida en formato DD/MM/AAAA (mayor de 18 años).
               </p>
             {/if}
           </div>
