@@ -10,6 +10,8 @@ const DIST_DIR = process.env.DIST_DIR || path.resolve(__dirname, '../web-user-mo
 const PORT = Number(process.env.PORTAL_PORT || 8080);
 const GATEWAY_IP = process.env.GATEWAY_IP || '10.42.0.1';
 const SESSION_TIMEOUT = process.env.SESSION_TIMEOUT || '2h';
+const VETA_API_URL = (process.env.VETA_API_URL || 'https://caja-api.eddux.dev').replace(/\/$/, '');
+const HOTSPOT_CODE = process.env.HOTSPOT_CODE || 'HS-TRU-HERM-01';
 
 const IPV4_SUBNET_RE = /^10\.42\.0\.(\d{1,3})$/;
 
@@ -146,6 +148,24 @@ const server = http.createServer(async (req, res) => {
       console.log(
         `[AUTH OK] IP=${targetIp} | Nombre="${data.nombre || ''}" | DNI=${data.dni || ''} | Terminos=${Boolean(data.terminos)} | Publicidad=${Boolean(data.publicidad)} | Timeout=${SESSION_TIMEOUT}`
       );
+
+      // Reenvía el evento en vivo al backend de Caja Trujillo (sin bloquear la liberación del Wi-Fi)
+      if (data.dni && data.nombre) {
+        fetch(`${VETA_API_URL}/api/wifi-sessions`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            hotspotCodigo: HOTSPOT_CODE,
+            dni: String(data.dni),
+            nombre: String(data.nombre),
+            fechaNacimiento: data.fecha_nacimiento || data.fechaNacimiento || null,
+            terminos: Boolean(data.terminos ?? true),
+            publicidad: Boolean(data.publicidad ?? data.consentimiento),
+          }),
+        })
+          .then((r) => console.log(`[API SYNC] POST /api/wifi-sessions -> ${r.status}`))
+          .catch((e) => console.warn(`[API SYNC WARN] ${e.message}`));
+      }
 
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ ok: true, ip: targetIp, timeout: SESSION_TIMEOUT }));
