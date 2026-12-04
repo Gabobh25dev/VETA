@@ -186,6 +186,30 @@ Devuelve todos los datos agregados para la Vista 2 en una sola petición.
   }
   ```
 
+### `GET /api/analytics/live-presence`
+Devuelve el conteo **en vivo real** de usuarios conectados al Wi-Fi (reportado por el hotspot cada 5s + eventos instantáneos de conexión/desconexión/apagado, con **TTL automático de 15 segundos** si el router se apaga sin avisar). También alimenta directamente `kpis.usuariosConectadosAhora` en `GET /api/analytics/overview`.
+- **Query params opcionales:** `departamento`, `tipo` (`MERCADO` | `RESTAURANTE`)
+- **Respuesta (`200 OK`):**
+  ```json
+  {
+    "totalConectadosAhora": 2,
+    "hotspotsOnline": 1,
+    "ttlSegundos": 15,
+    "hotspots": [
+      {
+        "hotspotCodigo": "HS-TRU-HERM-01",
+        "departamento": "LA LIBERTAD",
+        "tipo": "MERCADO",
+        "online": true,
+        "activeConnections": 2,
+        "clients": [{ "ip": "10.42.0.25", "nombre": "María" }],
+        "lastSeen": "2026-12-04T17:45:00.000Z"
+      }
+    ],
+    "timestamp": "2026-12-04T17:45:02.000Z"
+  }
+  ```
+
 ### `GET /api/analytics/hotspots`
 Lista los hotspots activos desplegados (`id`, `codigo`, `nombre`, `tipo`, `departamento`, `provincia`, `distrito`, `ubigeo`, `lat`, `lon`, `partnerTelco`, `activo`).
 

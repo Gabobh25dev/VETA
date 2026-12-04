@@ -16,6 +16,15 @@ fi
 
 echo "==> Deteniendo servicios del portal cautivo..."
 
+# Reportar al instante al backend que el hotspot se apagó (0 usuarios conectados)
+VETA_API_URL="${VETA_API_URL:-https://caja-api.eddux.dev}"
+HOTSPOT_CODE="${HOTSPOT_CODE:-HS-TRU-HERM-01}"
+if command -v curl >/dev/null 2>&1; then
+  curl -sS --max-time 3 -X POST "${VETA_API_URL}/api/analytics/live-presence" \
+    -H "Content-Type: application/json" \
+    -d "{\"hotspotCodigo\":\"${HOTSPOT_CODE}\",\"online\":false,\"activeConnections\":0,\"clients\":[]}" >/dev/null 2>&1 || true
+fi
+
 for pidfile in "$DIR/.run/ap.pid" "$DIR/.run/hostapd.pid" "$DIR/.run/dnsmasq.pid" "$DIR/.run/portal.pid"; do
   if [[ -f "$pidfile" ]]; then
     PID="$(cat "$pidfile")"

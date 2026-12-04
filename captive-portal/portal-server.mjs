@@ -25,7 +25,79 @@ const FACTILIZA_TOKEN = process.env.FACTILIZA_TOKEN || '';
 const FACTILIZA_TIMEOUT_MS = Number(process.env.FACTILIZA_TIMEOUT_MS || 6000);
 
 const IPV4_SUBNET_RE = /^10\.42\.0\.(\d{1,3})$/;
+const AP_IFACE = process.env.AP_IFACE || 'wlan0';
 const authorizedUntil = new Map();
+const authorizedNames = new Map();
+
+function execAsync(cmd, args) {
+  return new Promise((resolve) => {
+    execFile(cmd, args, { timeout: 2000 }, (err, stdout) => {
+      resolve(err ? '' : String(stdout || ''));
+    });
+  });
+}
+
+async function getLiveActiveClients() {
+  const now = Date.now();
+  for (const [ip, exp] of authorizedUntil.entries()) {
+    if (now >= exp) {
+      authorizedUntil.delete(ip);
+      authorizedNames.delete(ip);
+    }
+  }
+
+  if (authorizedUntil.size === 0) return [];
+
+  // Verifica qué estaciones siguen físicamente conectadas al Wi-Fi (iw station dump + tabla ARP)
+  const [stationOut, neighOut] = await Promise.all([
+    execAsync('iw', ['dev', AP_IFACE, 'station', 'dump']),
+    execAsync('ip', ['neigh', 'show', 'dev', AP_IFACE]),
+  ]);
+
+  const associatedMacs = new Set();
+  for (const m of stationOut.matchAll(/Station\s+([0-9a-f:]{17})/gi)) {
+    associatedMacs.add(m[1].toLowerCase());
+  }
+
+  const ipToMac = new Map();
+  for (const line of neighOut.split('\n')) {
+    const m = /^(\d+\.\d+\.\d+\.\d+)\s+.*lladdr\s+([0-9a-f:]{17})/i.exec(line.trim());
+    if (m) ipToMac.set(m[1], m[2].toLowerCase());
+  }
+
+  const clients = [];
+  for (const ip of authorizedUntil.keys()) {
+    const mac = ipToMac.get(ip);
+    // Si tenemos la MAC y ya no aparece en iw station dump, el celular apagó el Wi-Fi / se desconectó
+    if (stationOut && mac && !associatedMacs.has(mac)) {
+      continue;
+    }
+    if (stationOut && associatedMacs.size === 0) {
+      continue;
+    }
+    clients.push({ ip, nombre: authorizedNames.get(ip) || undefined });
+  }
+  return clients;
+}
+
+async function pushLivePresence(online = true) {
+  try {
+    const clients = online ? await getLiveActiveClients() : [];
+    await fetch(`${VETA_API_URL}/api/analytics/live-presence`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        hotspotCodigo: HOTSPOT_CODE,
+        online,
+        activeConnections: online ? clients.length : 0,
+        clients,
+      }),
+      signal: AbortSignal.timeout(4000),
+    });
+  } catch {
+    // No interrumpir el portal si falla el heartbeat temporalmente
+  }
+}
 
 function parseTimeoutMs(spec) {
   const m = /^(\d+)([smhd])$/.exec(spec.trim());
@@ -320,6 +392,8 @@ const server = http.createServer(async (req, res) => {
 
       const targetIp = isJson && data.ip ? data.ip : clientIp;
       await authorizeIp(targetIp);
+      authorizedNames.set(targetIp, verified.primerNombre || verified.nombre);
+      pushLivePresence(true);
 
       console.log(
         `[AUTH OK] IP=${targetIp} | DNI=${maskDni(data.dni)} validado en RENIEC (fecha nac.) | Terminos=${Boolean(data.terminos)} | Publicidad=${Boolean(data.publicidad)} | Timeout=${SESSION_TIMEOUT}`
@@ -364,6 +438,8 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'POST' && url.pathname === '/api/revoke') {
     try {
       await revokeIp(clientIp);
+      authorizedNames.delete(clientIp);
+      pushLivePresence(true);
       console.log(`[REVOKED] IP=${clientIp}`);
       res.writeHead(200, { 'Content-Type': 'application/json' });
       return res.end(JSON.stringify({ ok: true, ip: clientIp }));
@@ -396,4 +472,18 @@ if (!FACTILIZA_TOKEN) {
 
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`[PORTAL] Sirviendo web-user-mockup (${DIST_DIR}) en http://${GATEWAY_IP}:${PORT}/ (timeout=${SESSION_TIMEOUT})`);
+  pushLivePresence(true);
 });
+
+const heartbeatTimer = setInterval(() => {
+  pushLivePresence(true);
+}, 5000);
+
+async function handleShutdown() {
+  clearInterval(heartbeatTimer);
+  await pushLivePresence(false);
+  process.exit(0);
+}
+
+process.on('SIGTERM', handleShutdown);
+process.on('SIGINT', handleShutdown);
