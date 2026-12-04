@@ -30,6 +30,8 @@ Aforo estimado de clientes y si el local ya cuenta con internet propio.
 
 Teléfono y, si lo ingresas, correo electrónico. 
 
+Datos técnicos y de geolocalización de tu dispositivo y del módem instalado para verificar que el servicio opere en la dirección declarada.
+
 No te pedimos datos sensibles en este paso. 
 
 # 4. Para qué los usamos 
@@ -39,6 +41,8 @@ Validar que el documento ingresado corresponde al titular o a la empresa, y prev
 Evaluar si tu local cumple las condiciones del programa y calcular el apoyo que te corresponde. 
 
 Contactarte por teléfono, WhatsApp o correo para coordinar la evaluación, la visita técnica y la instalación del módem. 
+
+Mapear las zonas de cobertura del programa, verificar la operatividad del módem en el punto afiliado y realizar análisis estadísticos de afluencia en el establecimiento.
 
 Cumplir obligaciones legales ante la SBS y la Unidad de Inteligencia Financiera (UIF), incluida la prevención del lavado de activos y del financiamiento del terrorismo. Este control lo hacemos por obligación legal y no depende de tu autorización. 
 
@@ -58,7 +62,7 @@ Los datos del local, el documento, el nombre del titular, la ubicación y el tel
 
 # 7. Los clientes de tu local 
 
-Las personas que se conecten a la red "Caja Trujillo Gratis" aceptan sus propios Términos y Condiciones en el portal de conexión. Tu local no recibe ni guarda los datos que esas personas ingresan. 
+Las personas que se conecten a la red "Caja Trujillo Gratis" aceptan sus propios Términos y Condiciones en el portal de conexión, autorizando a Caja Trujillo a recopilar sus datos de registro y su ubicación (geolocalización) a cambio del acceso gratuito a internet. Tu local no recibe, accede ni guarda los datos personales ni la ubicación que esas personas comparten.
 
 # 8. Con quién compartimos tus datos 
 
@@ -72,12 +76,4 @@ Si tu local se afilia, los conservamos mientras dure la afiliación y, al termin
 
 # 10. Tus derechos 
 
-Puedes ejercer tus derechos de acceso, rectificación, cancelación, oposición y portabilidad, y retirar tu consentimiento en cualquier momento. Presenta tu solicitud en cualquier agencia de Caja Trujillo o escribe a atencionderechosarco@cajatrujillo.com.pe. Retirar tu consentimiento no afecta el tratamiento que ya se hizo antes. Para consultas sobre protección de datos, escribe al Oficial de Datos Personales: ODP@cajatrujillo.com.pe. Si consideras que no atendimos bien tu solicitud, puedes presentar un reclamo ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos. 
-
-# 11. Mayoría de edad y representación 
-
-Declaras que eres mayor de 18 años y que eres el titular del negocio o que tienes facultades para representarlo. 
-
-☐ (Obligatoria) Soy mayor de 18 años y titular o representante del negocio. He leído los Términos y Condiciones y autorizo a Caja Trujillo a validar el documento ingresado y a contactarme por teléfono, WhatsApp o correo para evaluar la afiliación de mi local al Programa de Restaurantes Aliados VETA. 
-
-☐ (Opcional) Autorizo a Caja Trujillo a usar mis datos para enviarme ofertas, promociones y publicidad de sus productos por medios digitales o telefónicos.
+Puedes ejercer tus derechos de acceso, rectificación, cancelación, oposición y portabilidad, y retirar tu consentimiento en cualquier momento. Presenta tu solicitud en cualquier agencia de Caja Trujillo o escribe a atencionderechosarco@cajatrujillo.com.pe. Retirar tu consentimiento no afecta el tratamiento que ya se hizo antes. Para consultas sobre protección de datos, escribe al Oficial de Datos Personales: ODP@cajatrujillo.com.pe. Si consideras que no atendimos bien tu solicitud, puedes presentar un reclamo ante la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.
