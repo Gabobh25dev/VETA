@@ -14,6 +14,20 @@ export interface SeedHotspotDef {
   pesoTrafico: number;
 }
 
+export const UPAO_DEMO_HOTSPOT: SeedHotspotDef = {
+  codigo: 'HS-TRU-UPAO-01',
+  nombre: 'Patio UPAO — Punto Demo Cajatón',
+  tipo: 'RESTAURANTE',
+  departamento: 'LA LIBERTAD',
+  provincia: 'TRUJILLO',
+  distrito: 'TRUJILLO',
+  ubigeo: '130101',
+  lat: -8.12714,
+  lon: -79.03152,
+  partnerTelco: 'Claro (Demo en vivo)',
+  pesoTrafico: 0,
+};
+
 // 18 puntos reales geolocalizados en todo el Perú (foco fuerte en Trujillo / Norte + Lima / Sur)
 export const SEED_HOTSPOTS: SeedHotspotDef[] = [
   // LA LIBERTAD (Trujillo - foco principal de Caja Trujillo)

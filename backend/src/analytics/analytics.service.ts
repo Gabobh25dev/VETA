@@ -9,6 +9,7 @@ import {
   SAMPLE_FIRST_NAMES,
   SAMPLE_LAST_NAMES,
   SEED_HOTSPOTS,
+  UPAO_DEMO_HOTSPOT,
 } from './analytics.seed';
 
 // Simulación de minutos reales conectados por sesión (el portal solo guarda la ventana
@@ -182,7 +183,30 @@ export class AnalyticsService implements OnModuleInit {
 
   async onModuleInit() {
     await this.seedIfEmpty();
+    await this.ensureDemoHotspot();
     await this.seedExistingClientsIfEmpty();
+  }
+
+  async ensureDemoHotspot() {
+    const exists = await this.hotspotRepo.findOneBy({ codigo: UPAO_DEMO_HOTSPOT.codigo });
+    if (!exists) {
+      await this.hotspotRepo.save(
+        this.hotspotRepo.create({
+          codigo: UPAO_DEMO_HOTSPOT.codigo,
+          nombre: UPAO_DEMO_HOTSPOT.nombre,
+          tipo: UPAO_DEMO_HOTSPOT.tipo,
+          departamento: UPAO_DEMO_HOTSPOT.departamento,
+          provincia: UPAO_DEMO_HOTSPOT.provincia,
+          distrito: UPAO_DEMO_HOTSPOT.distrito,
+          ubigeo: UPAO_DEMO_HOTSPOT.ubigeo,
+          lat: UPAO_DEMO_HOTSPOT.lat,
+          lon: UPAO_DEMO_HOTSPOT.lon,
+          partnerTelco: UPAO_DEMO_HOTSPOT.partnerTelco,
+          activo: true,
+        }),
+      );
+      this.logger.log(`Hotspot demo creado: ${UPAO_DEMO_HOTSPOT.codigo} (${UPAO_DEMO_HOTSPOT.nombre})`);
+    }
   }
 
   async seedExistingClientsIfEmpty() {
