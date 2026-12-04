@@ -1,0 +1,202 @@
+[
+  {
+    "departamento": "LIMA",
+    "mercadosCenama": 1232,
+    "puestosFijos": 132716,
+    "puestosActivos": 110229,
+    "mercadosOsm": 964,
+    "restaurantesOsm": 6836
+  },
+  {
+    "departamento": "LA LIBERTAD",
+    "mercadosCenama": 160,
+    "puestosFijos": 22816,
+    "puestosActivos": 17705,
+    "mercadosOsm": 79,
+    "restaurantesOsm": 1114
+  },
+  {
+    "departamento": "ANCASH",
+    "mercadosCenama": 109,
+    "puestosFijos": 19065,
+    "puestosActivos": 15018,
+    "mercadosOsm": 77,
+    "restaurantesOsm": 1138
+  },
+  {
+    "departamento": "LAMBAYEQUE",
+    "mercadosCenama": 63,
+    "puestosFijos": 14640,
+    "puestosActivos": 13998,
+    "mercadosOsm": 50,
+    "restaurantesOsm": 291
+  },
+  {
+    "departamento": "CALLAO",
+    "mercadosCenama": 171,
+    "puestosFijos": 16979,
+    "puestosActivos": 13614,
+    "mercadosOsm": 123,
+    "restaurantesOsm": 482
+  },
+  {
+    "departamento": "PIURA",
+    "mercadosCenama": 76,
+    "puestosFijos": 15696,
+    "puestosActivos": 13290,
+    "mercadosOsm": 52,
+    "restaurantesOsm": 443
+  },
+  {
+    "departamento": "CUSCO",
+    "mercadosCenama": 72,
+    "puestosFijos": 12096,
+    "puestosActivos": 11931,
+    "mercadosOsm": 106,
+    "restaurantesOsm": 1600
+  },
+  {
+    "departamento": "AREQUIPA",
+    "mercadosCenama": 118,
+    "puestosFijos": 16454,
+    "puestosActivos": 11294,
+    "mercadosOsm": 118,
+    "restaurantesOsm": 1095
+  },
+  {
+    "departamento": "JUNIN",
+    "mercadosCenama": 121,
+    "puestosFijos": 9987,
+    "puestosActivos": 7864,
+    "mercadosOsm": 34,
+    "restaurantesOsm": 467
+  },
+  {
+    "departamento": "PUNO",
+    "mercadosCenama": 50,
+    "puestosFijos": 8738,
+    "puestosActivos": 7066,
+    "mercadosOsm": 72,
+    "restaurantesOsm": 305
+  },
+  {
+    "departamento": "ICA",
+    "mercadosCenama": 35,
+    "puestosFijos": 7740,
+    "puestosActivos": 7047,
+    "mercadosOsm": 41,
+    "restaurantesOsm": 695
+  },
+  {
+    "departamento": "SAN MARTIN",
+    "mercadosCenama": 46,
+    "puestosFijos": 6691,
+    "puestosActivos": 6271,
+    "mercadosOsm": 21,
+    "restaurantesOsm": 151
+  },
+  {
+    "departamento": "CAJAMARCA",
+    "mercadosCenama": 62,
+    "puestosFijos": 6777,
+    "puestosActivos": 6071,
+    "mercadosOsm": 33,
+    "restaurantesOsm": 194
+  },
+  {
+    "departamento": "TACNA",
+    "mercadosCenama": 44,
+    "puestosFijos": 7719,
+    "puestosActivos": 5761,
+    "mercadosOsm": 60,
+    "restaurantesOsm": 396
+  },
+  {
+    "departamento": "AYACUCHO",
+    "mercadosCenama": 38,
+    "puestosFijos": 5575,
+    "puestosActivos": 4702,
+    "mercadosOsm": 56,
+    "restaurantesOsm": 469
+  },
+  {
+    "departamento": "HUANUCO",
+    "mercadosCenama": 37,
+    "puestosFijos": 5241,
+    "puestosActivos": 4643,
+    "mercadosOsm": 23,
+    "restaurantesOsm": 204
+  },
+  {
+    "departamento": "UCAYALI",
+    "mercadosCenama": 28,
+    "puestosFijos": 4598,
+    "puestosActivos": 3390,
+    "mercadosOsm": 17,
+    "restaurantesOsm": 201
+  },
+  {
+    "departamento": "LORETO",
+    "mercadosCenama": 32,
+    "puestosFijos": 3379,
+    "puestosActivos": 2988,
+    "mercadosOsm": 28,
+    "restaurantesOsm": 132
+  },
+  {
+    "departamento": "AMAZONAS",
+    "mercadosCenama": 26,
+    "puestosFijos": 3076,
+    "puestosActivos": 2414,
+    "mercadosOsm": 17,
+    "restaurantesOsm": 112
+  },
+  {
+    "departamento": "APURIMAC",
+    "mercadosCenama": 23,
+    "puestosFijos": 2137,
+    "puestosActivos": 2093,
+    "mercadosOsm": 14,
+    "restaurantesOsm": 149
+  },
+  {
+    "departamento": "MADRE DE DIOS",
+    "mercadosCenama": 17,
+    "puestosFijos": 1997,
+    "puestosActivos": 1997,
+    "mercadosOsm": 14,
+    "restaurantesOsm": 50
+  },
+  {
+    "departamento": "MOQUEGUA",
+    "mercadosCenama": 14,
+    "puestosFijos": 1574,
+    "puestosActivos": 1452,
+    "mercadosOsm": 36,
+    "restaurantesOsm": 49
+  },
+  {
+    "departamento": "PASCO",
+    "mercadosCenama": 19,
+    "puestosFijos": 1205,
+    "puestosActivos": 1041,
+    "mercadosOsm": 11,
+    "restaurantesOsm": 90
+  },
+  {
+    "departamento": "TUMBES",
+    "mercadosCenama": 10,
+    "puestosFijos": 1134,
+    "puestosActivos": 1015,
+    "mercadosOsm": 14,
+    "restaurantesOsm": 44
+  },
+  {
+    "departamento": "HUANCAVELICA",
+    "mercadosCenama": 9,
+    "puestosFijos": 916,
+    "puestosActivos": 839,
+    "mercadosOsm": 9,
+    "restaurantesOsm": 35
+  }
+]
